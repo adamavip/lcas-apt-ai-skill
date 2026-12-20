@@ -1,0 +1,29 @@
+check,variable,n_records,action
+records received,-,15212,none
+variable missing from file,planting_date_dsr,15212,analysis continues without it
+variable missing from file,harvest_date_calc,15212,analysis continues without it
+variable missing from file,apt_main_constraint,15212,analysis continues without it
+variable missing from file,apt_support_wanted,15212,analysis continues without it
+outside 0 to 2000,seed_amount,1,set to missing
+outside 0 to 5000,fym_applied_qty,299,set to missing
+outside 0 to 2000,total_dap_applied,3,set to missing
+code not in dictionary,ADM1,2138,kept as recorded
+code not in dictionary,ADM2,805,kept as recorded
+code not in dictionary,llu,3,kept as recorded
+code not in dictionary,ownership,2833,kept as recorded
+code not in dictionary,drainage_class,221,kept as recorded
+code not in dictionary,previous_crop,1,kept as recorded
+code not in dictionary,variety_type,843,kept as recorded
+code not in dictionary,ce_method,14404,kept as recorded
+code not in dictionary,seed_source,10,kept as recorded
+code not in dictionary,grade_npk,253,kept as recorded
+code not in dictionary,crop_residue,8675,kept as recorded
+crop duration outside 60 to 240 days,harvest_date,79,both dates set to missing
+GPS accuracy worse than 50 m,gps,173,"kept, flagged"
+records kept,-,15212,none
+yield outside plausible range for the crop,yield_t_ha,3,yield set to missing
+NPK applied but grade unknown,grade_npk,173,grade 12:32:16 assumed
+rate above 400 kg/ha,n_kg_ha,18,set to missing
+rate above 250 kg/ha,p2o5_kg_ha,22,set to missing
+rate above 250 kg/ha,k2o_kg_ha,10,set to missing
+sowing more than 90 days from the state median,sowing_dev_days,179,set to missing

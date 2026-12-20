@@ -1,0 +1,7 @@
+upstream-lcas/
+outputs/*/analysis_data.csv
+outputs/test_lean_sample/
+form/check.xml
+.Rhistory
+.RData
+__pycache__/

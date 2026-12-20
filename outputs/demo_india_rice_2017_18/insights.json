@@ -1,0 +1,1277 @@
+{
+  "meta": {
+    "input_file": "india_rice_17_18.csv",
+    "source_format": "legacy LCAS harmonized file",
+    "run_date": "2026-12-20",
+    "pipeline_version": "1.0.0",
+    "r_version": "R version 4.6.1 (2026-06-24 ucrt)",
+    "n_received": 15212,
+    "n_kept": 15212,
+    "crops": "Rice",
+    "min_n": 100
+  },
+  "units": {
+    "yield": "t/ha, self-reported, at farmer-reported moisture",
+    "nutrients": "kg/ha of N, P2O5, K2O",
+    "expected_gain_t_ha": "t/ha, model-predicted average change",
+    "share": "percent of plots"
+  },
+  "caveats": ["Yields are self-reported by farmers for their largest plot, not measured by crop cut.", "The driver ranking shows associations in survey data. It does not prove that changing a practice causes the yield change shown.", "Expected gain is the model's average predicted change if every plot moved to the best commonly observed level, with all other recorded factors unchanged. It is an upper guide for ranking, not a forecast.", "Attainable yield is the 90th percentile of farmer yields in the same area, so the yield gap is relative to the best local farmers, not to a research-station potential.", "Constraint yield differences compare plots within the same district. Stress and management can be related, so they should be read as indicative.", "Results describe the surveyed plots. They represent the wider area only as far as the sampling does."],
+  "qc": [
+    {
+      "check": "records received",
+      "variable": "-",
+      "n_records": 15212,
+      "action": "none"
+    },
+    {
+      "check": "variable missing from file",
+      "variable": "planting_date_dsr",
+      "n_records": 15212,
+      "action": "analysis continues without it"
+    },
+    {
+      "check": "variable missing from file",
+      "variable": "harvest_date_calc",
+      "n_records": 15212,
+      "action": "analysis continues without it"
+    },
+    {
+      "check": "variable missing from file",
+      "variable": "apt_main_constraint",
+      "n_records": 15212,
+      "action": "analysis continues without it"
+    },
+    {
+      "check": "variable missing from file",
+      "variable": "apt_support_wanted",
+      "n_records": 15212,
+      "action": "analysis continues without it"
+    },
+    {
+      "check": "outside 0 to 2000",
+      "variable": "seed_amount",
+      "n_records": 1,
+      "action": "set to missing"
+    },
+    {
+      "check": "outside 0 to 5000",
+      "variable": "fym_applied_qty",
+      "n_records": 299,
+      "action": "set to missing"
+    },
+    {
+      "check": "outside 0 to 2000",
+      "variable": "total_dap_applied",
+      "n_records": 3,
+      "action": "set to missing"
+    },
+    {
+      "check": "code not in dictionary",
+      "variable": "ADM1",
+      "n_records": 2138,
+      "action": "kept as recorded"
+    },
+    {
+      "check": "code not in dictionary",
+      "variable": "ADM2",
+      "n_records": 805,
+      "action": "kept as recorded"
+    },
+    {
+      "check": "code not in dictionary",
+      "variable": "llu",
+      "n_records": 3,
+      "action": "kept as recorded"
+    },
+    {
+      "check": "code not in dictionary",
+      "variable": "ownership",
+      "n_records": 2833,
+      "action": "kept as recorded"
+    },
+    {
+      "check": "code not in dictionary",
+      "variable": "drainage_class",
+      "n_records": 221,
+      "action": "kept as recorded"
+    },
+    {
+      "check": "code not in dictionary",
+      "variable": "previous_crop",
+      "n_records": 1,
+      "action": "kept as recorded"
+    },
+    {
+      "check": "code not in dictionary",
+      "variable": "variety_type",
+      "n_records": 843,
+      "action": "kept as recorded"
+    },
+    {
+      "check": "code not in dictionary",
+      "variable": "ce_method",
+      "n_records": 14404,
+      "action": "kept as recorded"
+    },
+    {
+      "check": "code not in dictionary",
+      "variable": "seed_source",
+      "n_records": 10,
+      "action": "kept as recorded"
+    },
+    {
+      "check": "code not in dictionary",
+      "variable": "grade_npk",
+      "n_records": 253,
+      "action": "kept as recorded"
+    },
+    {
+      "check": "code not in dictionary",
+      "variable": "crop_residue",
+      "n_records": 8675,
+      "action": "kept as recorded"
+    },
+    {
+      "check": "crop duration outside 60 to 240 days",
+      "variable": "harvest_date",
+      "n_records": 79,
+      "action": "both dates set to missing"
+    },
+    {
+      "check": "GPS accuracy worse than 50 m",
+      "variable": "gps",
+      "n_records": 173,
+      "action": "kept, flagged"
+    },
+    {
+      "check": "records kept",
+      "variable": "-",
+      "n_records": 15212,
+      "action": "none"
+    },
+    {
+      "check": "yield outside plausible range for the crop",
+      "variable": "yield_t_ha",
+      "n_records": 3,
+      "action": "yield set to missing"
+    },
+    {
+      "check": "NPK applied but grade unknown",
+      "variable": "grade_npk",
+      "n_records": 173,
+      "action": "grade 12:32:16 assumed"
+    },
+    {
+      "check": "rate above 400 kg/ha",
+      "variable": "n_kg_ha",
+      "n_records": 18,
+      "action": "set to missing"
+    },
+    {
+      "check": "rate above 250 kg/ha",
+      "variable": "p2o5_kg_ha",
+      "n_records": 22,
+      "action": "set to missing"
+    },
+    {
+      "check": "rate above 250 kg/ha",
+      "variable": "k2o_kg_ha",
+      "n_records": 10,
+      "action": "set to missing"
+    },
+    {
+      "check": "sowing more than 90 days from the state median",
+      "variable": "sowing_dev_days",
+      "n_records": 179,
+      "action": "set to missing"
+    }
+  ],
+  "crops": [
+    {
+      "crop": "Rice",
+      "n": 15212,
+      "n_with_yield": 15209,
+      "skipped": false,
+      "yield_overall": {
+        "mean": 4.3097,
+        "median": 4.3243,
+        "p10": 2.5946,
+        "p90": 6.1776
+      },
+      "yield_gap_by_state": [
+        {
+          "area": "Andhra Pradesh",
+          "n": 1333,
+          "mean_yield": 5.4063,
+          "median_yield": 5.1892,
+          "attainable_yield": 7.4132,
+          "yield_gap": 2.0069,
+          "yield_gap_pct": 27.0717
+        },
+        {
+          "area": "WestBengal",
+          "n": 1536,
+          "mean_yield": 4.1853,
+          "median_yield": 4.4479,
+          "attainable_yield": 5.7658,
+          "yield_gap": 1.5805,
+          "yield_gap_pct": 27.411
+        },
+        {
+          "area": "Odisha",
+          "n": 1336,
+          "mean_yield": 3.896,
+          "median_yield": 3.9537,
+          "attainable_yield": 5.4363,
+          "yield_gap": 1.5403,
+          "yield_gap_pct": 28.3344
+        },
+        {
+          "area": "Chattisgarh",
+          "n": 505,
+          "mean_yield": 3.9247,
+          "median_yield": 3.9537,
+          "attainable_yield": 5.4363,
+          "yield_gap": 1.5116,
+          "yield_gap_pct": 27.8053
+        },
+        {
+          "area": "Bihar",
+          "n": 7141,
+          "mean_yield": 3.9679,
+          "median_yield": 3.9537,
+          "attainable_yield": 5.4363,
+          "yield_gap": 1.4684,
+          "yield_gap_pct": 27.0103
+        },
+        {
+          "area": "UttarPradesh",
+          "n": 2553,
+          "mean_yield": 4.2304,
+          "median_yield": 4.3243,
+          "attainable_yield": 5.5599,
+          "yield_gap": 1.3295,
+          "yield_gap_pct": 23.9117
+        },
+        {
+          "area": "Punjab",
+          "n": 388,
+          "mean_yield": 7.3665,
+          "median_yield": 7.4132,
+          "attainable_yield": 8.4757,
+          "yield_gap": 1.1092,
+          "yield_gap_pct": 13.0871
+        },
+        {
+          "area": "Haryana",
+          "n": 417,
+          "mean_yield": 6.5462,
+          "median_yield": 6.6718,
+          "attainable_yield": 7.4132,
+          "yield_gap": 0.8669,
+          "yield_gap_pct": 11.6946
+        }
+      ],
+      "yield_gap_by_district": [
+        {
+          "area": "CoochBehar",
+          "n": 132,
+          "mean_yield": 5.0835,
+          "median_yield": 5.1645,
+          "attainable_yield": 6.9091,
+          "yield_gap": 1.8255,
+          "yield_gap_pct": 26.422
+        },
+        {
+          "area": "Mayurbhanj",
+          "n": 174,
+          "mean_yield": 2.8663,
+          "median_yield": 2.56,
+          "attainable_yield": 4.679,
+          "yield_gap": 1.8127,
+          "yield_gap_pct": 38.7409
+        },
+        {
+          "area": "Samastipur",
+          "n": 202,
+          "mean_yield": 3.5957,
+          "median_yield": 3.421,
+          "attainable_yield": 5.3869,
+          "yield_gap": 1.7912,
+          "yield_gap_pct": 33.251
+        },
+        {
+          "area": "Murshidabad",
+          "n": 155,
+          "mean_yield": 4.1808,
+          "median_yield": 4.2361,
+          "attainable_yield": 5.9305,
+          "yield_gap": 1.7497,
+          "yield_gap_pct": 29.5032
+        },
+        {
+          "area": "Anantapur",
+          "n": 201,
+          "mean_yield": 5.7008,
+          "median_yield": 6.1776,
+          "attainable_yield": 7.4132,
+          "yield_gap": 1.7123,
+          "yield_gap_pct": 23.0984
+        },
+        {
+          "area": "Darbhanga",
+          "n": 168,
+          "mean_yield": 2.6775,
+          "median_yield": 2.4929,
+          "attainable_yield": 4.3491,
+          "yield_gap": 1.6715,
+          "yield_gap_pct": 38.4337
+        },
+        {
+          "area": "Gopalganj",
+          "n": 201,
+          "mean_yield": 3.7218,
+          "median_yield": 3.5861,
+          "attainable_yield": 5.3375,
+          "yield_gap": 1.6157,
+          "yield_gap_pct": 30.2712
+        },
+        {
+          "area": "Kanker",
+          "n": 152,
+          "mean_yield": 3.3472,
+          "median_yield": 3.0888,
+          "attainable_yield": 4.9421,
+          "yield_gap": 1.5949,
+          "yield_gap_pct": 32.2718
+        },
+        {
+          "area": "Puruliya",
+          "n": 209,
+          "mean_yield": 2.6193,
+          "median_yield": 2.4711,
+          "attainable_yield": 4.1516,
+          "yield_gap": 1.5324,
+          "yield_gap_pct": 36.9097
+        },
+        {
+          "area": "Arwal",
+          "n": 195,
+          "mean_yield": 4.4606,
+          "median_yield": 4.3886,
+          "attainable_yield": 5.978,
+          "yield_gap": 1.5174,
+          "yield_gap_pct": 25.3829
+        },
+        {
+          "area": "Khordha",
+          "n": 188,
+          "mean_yield": 3.1316,
+          "median_yield": 3.0888,
+          "attainable_yield": 4.6448,
+          "yield_gap": 1.5132,
+          "yield_gap_pct": 32.5782
+        },
+        {
+          "area": "Srikakulam",
+          "n": 79,
+          "mean_yield": 5.2398,
+          "median_yield": 5.148,
+          "attainable_yield": 6.7213,
+          "yield_gap": 1.4815,
+          "yield_gap_pct": 22.0418
+        },
+        {
+          "area": "Krishna",
+          "n": 164,
+          "mean_yield": 5.9458,
+          "median_yield": 6.1159,
+          "attainable_yield": 7.4132,
+          "yield_gap": 1.4674,
+          "yield_gap_pct": 19.7939
+        },
+        {
+          "area": "Aurangabad",
+          "n": 207,
+          "mean_yield": 4.21,
+          "median_yield": 4.3131,
+          "attainable_yield": 5.6481,
+          "yield_gap": 1.4381,
+          "yield_gap_pct": 25.4615
+        },
+        {
+          "area": "Gazipur",
+          "n": 372,
+          "mean_yield": 4.0134,
+          "median_yield": 3.9537,
+          "attainable_yield": 5.4266,
+          "yield_gap": 1.4132,
+          "yield_gap_pct": 26.0417
+        },
+        {
+          "area": "Guntur",
+          "n": 231,
+          "mean_yield": 5.605,
+          "median_yield": 5.5599,
+          "attainable_yield": 7.0112,
+          "yield_gap": 1.4062,
+          "yield_gap_pct": 20.0566
+        },
+        {
+          "area": "Balasore",
+          "n": 185,
+          "mean_yield": 4.7721,
+          "median_yield": 4.9421,
+          "attainable_yield": 6.1776,
+          "yield_gap": 1.4055,
+          "yield_gap_pct": 22.7512
+        },
+        {
+          "area": "Raipur",
+          "n": 352,
+          "mean_yield": 4.1656,
+          "median_yield": 3.9537,
+          "attainable_yield": 5.5574,
+          "yield_gap": 1.3918,
+          "yield_gap_pct": 25.0438
+        },
+        {
+          "area": "Gorakhpur",
+          "n": 181,
+          "mean_yield": 4.1839,
+          "median_yield": 4.3243,
+          "attainable_yield": 5.5599,
+          "yield_gap": 1.376,
+          "yield_gap_pct": 24.7481
+        },
+        {
+          "area": "Visakhapatnam",
+          "n": 201,
+          "mean_yield": 4.3422,
+          "median_yield": 4.3243,
+          "attainable_yield": 5.7081,
+          "yield_gap": 1.3659,
+          "yield_gap_pct": 23.9293
+        },
+        {
+          "area": "Vaishali",
+          "n": 186,
+          "mean_yield": 3.5604,
+          "median_yield": 3.2618,
+          "attainable_yield": 4.8927,
+          "yield_gap": 1.3323,
+          "yield_gap_pct": 27.2306
+        },
+        {
+          "area": "Supaul",
+          "n": 151,
+          "mean_yield": 3.1469,
+          "median_yield": 2.9653,
+          "attainable_yield": 4.4479,
+          "yield_gap": 1.301,
+          "yield_gap_pct": 29.2494
+        },
+        {
+          "area": "Cuttack",
+          "n": 190,
+          "mean_yield": 3.8563,
+          "median_yield": 3.9425,
+          "attainable_yield": 5.148,
+          "yield_gap": 1.2917,
+          "yield_gap_pct": 25.0916
+        },
+        {
+          "area": "Arah",
+          "n": 172,
+          "mean_yield": 4.6494,
+          "median_yield": 4.7444,
+          "attainable_yield": 5.9305,
+          "yield_gap": 1.2811,
+          "yield_gap_pct": 21.6018
+        },
+        {
+          "area": "Jehanabad",
+          "n": 183,
+          "mean_yield": 4.2621,
+          "median_yield": 4.4479,
+          "attainable_yield": 5.5352,
+          "yield_gap": 1.273,
+          "yield_gap_pct": 22.999
+        },
+        {
+          "area": "Deoria",
+          "n": 116,
+          "mean_yield": 3.9181,
+          "median_yield": 3.9537,
+          "attainable_yield": 5.1892,
+          "yield_gap": 1.2711,
+          "yield_gap_pct": 24.495
+        },
+        {
+          "area": "South24Parganas",
+          "n": 209,
+          "mean_yield": 3.179,
+          "median_yield": 3.069,
+          "attainable_yield": 4.4479,
+          "yield_gap": 1.2689,
+          "yield_gap_pct": 28.5283
+        },
+        {
+          "area": "Gaya",
+          "n": 194,
+          "mean_yield": 4.0828,
+          "median_yield": 4.0031,
+          "attainable_yield": 5.3375,
+          "yield_gap": 1.2547,
+          "yield_gap_pct": 23.5067
+        },
+        {
+          "area": "Mau",
+          "n": 200,
+          "mean_yield": 3.4971,
+          "median_yield": 3.4595,
+          "attainable_yield": 4.7444,
+          "yield_gap": 1.2474,
+          "yield_gap_pct": 26.2911
+        },
+        {
+          "area": "Kurukshetra",
+          "n": 210,
+          "mean_yield": 6.1741,
+          "median_yield": 6.1776,
+          "attainable_yield": 7.4132,
+          "yield_gap": 1.2391,
+          "yield_gap_pct": 16.7143
+        },
+        {
+          "area": "Bhadrak",
+          "n": 195,
+          "mean_yield": 4.5326,
+          "median_yield": 4.6332,
+          "attainable_yield": 5.7629,
+          "yield_gap": 1.2304,
+          "yield_gap_pct": 21.3498
+        },
+        {
+          "area": "Siddharthnagar",
+          "n": 390,
+          "mean_yield": 4.3972,
+          "median_yield": 4.4479,
+          "attainable_yield": 5.6216,
+          "yield_gap": 1.2244,
+          "yield_gap_pct": 21.7804
+        },
+        {
+          "area": "EastChamparan",
+          "n": 380,
+          "mean_yield": 3.8315,
+          "median_yield": 3.7807,
+          "attainable_yield": 5.0533,
+          "yield_gap": 1.2218,
+          "yield_gap_pct": 24.1788
+        },
+        {
+          "area": "Kushinagar",
+          "n": 326,
+          "mean_yield": 4.2767,
+          "median_yield": 4.4479,
+          "attainable_yield": 5.4981,
+          "yield_gap": 1.2214,
+          "yield_gap_pct": 22.2153
+        },
+        {
+          "area": "Patiala",
+          "n": 178,
+          "mean_yield": 6.6971,
+          "median_yield": 7.4132,
+          "attainable_yield": 7.9074,
+          "yield_gap": 1.2102,
+          "yield_gap_pct": 15.3052
+        },
+        {
+          "area": "Bhagalpur",
+          "n": 281,
+          "mean_yield": 3.7454,
+          "median_yield": 3.7066,
+          "attainable_yield": 4.9421,
+          "yield_gap": 1.1967,
+          "yield_gap_pct": 24.2141
+        },
+        {
+          "area": "Nadia",
+          "n": 207,
+          "mean_yield": 4.7407,
+          "median_yield": 5.0409,
+          "attainable_yield": 5.9305,
+          "yield_gap": 1.1898,
+          "yield_gap_pct": 20.0624
+        },
+        {
+          "area": "Nawada",
+          "n": 212,
+          "mean_yield": 4.3476,
+          "median_yield": 4.6703,
+          "attainable_yield": 5.5352,
+          "yield_gap": 1.1875,
+          "yield_gap_pct": 21.454
+        },
+        {
+          "area": "WestChamparan",
+          "n": 208,
+          "mean_yield": 3.3281,
+          "median_yield": 3.2124,
+          "attainable_yield": 4.5053,
+          "yield_gap": 1.1772,
+          "yield_gap_pct": 26.1294
+        },
+        {
+          "area": "Muzaffarpur",
+          "n": 368,
+          "mean_yield": 3.4567,
+          "median_yield": 3.4512,
+          "attainable_yield": 4.6209,
+          "yield_gap": 1.1642,
+          "yield_gap_pct": 25.1945
+        },
+        {
+          "area": "Maldah",
+          "n": 124,
+          "mean_yield": 4.7679,
+          "median_yield": 5.1151,
+          "attainable_yield": 5.9305,
+          "yield_gap": 1.1627,
+          "yield_gap_pct": 19.6047
+        },
+        {
+          "area": "Rohtas",
+          "n": 368,
+          "mean_yield": 5.1894,
+          "median_yield": 5.2848,
+          "attainable_yield": 6.3496,
+          "yield_gap": 1.1602,
+          "yield_gap_pct": 18.2722
+        },
+        {
+          "area": "Maharajganj",
+          "n": 404,
+          "mean_yield": 4.7813,
+          "median_yield": 4.9421,
+          "attainable_yield": 5.9305,
+          "yield_gap": 1.1492,
+          "yield_gap_pct": 19.3777
+        },
+        {
+          "area": "Chandauli",
+          "n": 384,
+          "mean_yield": 4.4226,
+          "median_yield": 4.4479,
+          "attainable_yield": 5.5599,
+          "yield_gap": 1.1372,
+          "yield_gap_pct": 20.4542
+        },
+        {
+          "area": "Kaimur",
+          "n": 201,
+          "mean_yield": 4.5786,
+          "median_yield": 4.695,
+          "attainable_yield": 5.6834,
+          "yield_gap": 1.1049,
+          "yield_gap_pct": 19.4401
+        },
+        {
+          "area": "Saran",
+          "n": 199,
+          "mean_yield": 4.2346,
+          "median_yield": 4.4479,
+          "attainable_yield": 5.3375,
+          "yield_gap": 1.1029,
+          "yield_gap_pct": 20.6634
+        },
+        {
+          "area": "Balia",
+          "n": 180,
+          "mean_yield": 3.65,
+          "median_yield": 3.7066,
+          "attainable_yield": 4.7444,
+          "yield_gap": 1.0945,
+          "yield_gap_pct": 23.0683
+        },
+        {
+          "area": "Siwan",
+          "n": 165,
+          "mean_yield": 2.9141,
+          "median_yield": 2.6687,
+          "attainable_yield": 4.0031,
+          "yield_gap": 1.089,
+          "yield_gap_pct": 27.2037
+        },
+        {
+          "area": "Munger",
+          "n": 360,
+          "mean_yield": 3.6566,
+          "median_yield": 3.5188,
+          "attainable_yield": 4.7444,
+          "yield_gap": 1.0878,
+          "yield_gap_pct": 22.9282
+        },
+        {
+          "area": "Madhubani",
+          "n": 207,
+          "mean_yield": 4.8971,
+          "median_yield": 4.8927,
+          "attainable_yield": 5.9799,
+          "yield_gap": 1.0828,
+          "yield_gap_pct": 18.1072
+        },
+        {
+          "area": "Lakhisarai",
+          "n": 273,
+          "mean_yield": 5.1813,
+          "median_yield": 5.3375,
+          "attainable_yield": 6.2518,
+          "yield_gap": 1.0705,
+          "yield_gap_pct": 17.1231
+        },
+        {
+          "area": "Banka",
+          "n": 365,
+          "mean_yield": 3.3537,
+          "median_yield": 3.4595,
+          "attainable_yield": 4.4141,
+          "yield_gap": 1.0604,
+          "yield_gap_pct": 24.0221
+        },
+        {
+          "area": "Jagatsinghpur",
+          "n": 213,
+          "mean_yield": 4.3845,
+          "median_yield": 4.4479,
+          "attainable_yield": 5.4363,
+          "yield_gap": 1.0518,
+          "yield_gap_pct": 19.3482
+        },
+        {
+          "area": "Jajpur",
+          "n": 191,
+          "mean_yield": 3.5824,
+          "median_yield": 3.7066,
+          "attainable_yield": 4.6332,
+          "yield_gap": 1.0508,
+          "yield_gap_pct": 22.6797
+        },
+        {
+          "area": "Saharsa",
+          "n": 218,
+          "mean_yield": 3.3041,
+          "median_yield": 3.2618,
+          "attainable_yield": 4.3491,
+          "yield_gap": 1.045,
+          "yield_gap_pct": 24.0276
+        },
+        {
+          "area": "Sheohar",
+          "n": 208,
+          "mean_yield": 3.9136,
+          "median_yield": 3.9537,
+          "attainable_yield": 4.9421,
+          "yield_gap": 1.0285,
+          "yield_gap_pct": 20.8105
+        },
+        {
+          "area": "Barddhaman",
+          "n": 142,
+          "mean_yield": 4.9067,
+          "median_yield": 5.0657,
+          "attainable_yield": 5.9305,
+          "yield_gap": 1.0239,
+          "yield_gap_pct": 17.2641
+        },
+        {
+          "area": "Buxar",
+          "n": 194,
+          "mean_yield": 3.9782,
+          "median_yield": 4.3491,
+          "attainable_yield": 4.9975,
+          "yield_gap": 1.0193,
+          "yield_gap_pct": 20.3957
+        },
+        {
+          "area": "Sitamarhi",
+          "n": 191,
+          "mean_yield": 4.5204,
+          "median_yield": 4.3491,
+          "attainable_yield": 5.4363,
+          "yield_gap": 0.9159,
+          "yield_gap_pct": 16.8479
+        },
+        {
+          "area": "Madhepura",
+          "n": 258,
+          "mean_yield": 3.5702,
+          "median_yield": 3.5676,
+          "attainable_yield": 4.3491,
+          "yield_gap": 0.7789,
+          "yield_gap_pct": 17.9089
+        },
+        {
+          "area": "Patna",
+          "n": 197,
+          "mean_yield": 3.9832,
+          "median_yield": 3.9537,
+          "attainable_yield": 4.7444,
+          "yield_gap": 0.7612,
+          "yield_gap_pct": 16.0447
+        },
+        {
+          "area": "Nalanda",
+          "n": 394,
+          "mean_yield": 4.2222,
+          "median_yield": 4.3754,
+          "attainable_yield": 4.9698,
+          "yield_gap": 0.7475,
+          "yield_gap_pct": 15.0417
+        },
+        {
+          "area": "Sangrur",
+          "n": 210,
+          "mean_yield": 7.9338,
+          "median_yield": 7.9074,
+          "attainable_yield": 8.6487,
+          "yield_gap": 0.7148,
+          "yield_gap_pct": 8.2653
+        },
+        {
+          "area": "Purnia",
+          "n": 35,
+          "mean_yield": 3.0003,
+          "median_yield": 2.7799,
+          "attainable_yield": 3.7066,
+          "yield_gap": 0.7063,
+          "yield_gap_pct": 19.0556
+        },
+        {
+          "area": "Prakasam",
+          "n": 138,
+          "mean_yield": 5.0979,
+          "median_yield": 4.9421,
+          "attainable_yield": 5.7658,
+          "yield_gap": 0.6679,
+          "yield_gap_pct": 11.5839
+        },
+        {
+          "area": "WestGodavari",
+          "n": 201,
+          "mean_yield": 5.0199,
+          "median_yield": 4.9421,
+          "attainable_yield": 5.6834,
+          "yield_gap": 0.6635,
+          "yield_gap_pct": 11.674
+        },
+        {
+          "area": "UttarDinajpur",
+          "n": 211,
+          "mean_yield": 4.3055,
+          "median_yield": 4.4479,
+          "attainable_yield": 4.9421,
+          "yield_gap": 0.6366,
+          "yield_gap_pct": 12.8814
+        },
+        {
+          "area": "Kurnool",
+          "n": 95,
+          "mean_yield": 6.8973,
+          "median_yield": 7.4132,
+          "attainable_yield": 7.4132,
+          "yield_gap": 0.5159,
+          "yield_gap_pct": 6.9591
+        },
+        {
+          "area": "Ambala",
+          "n": 207,
+          "mean_yield": 6.9237,
+          "median_yield": 7.166,
+          "attainable_yield": 7.4132,
+          "yield_gap": 0.4894,
+          "yield_gap_pct": 6.6023
+        },
+        {
+          "area": "Howrah",
+          "n": 145,
+          "mean_yield": 4.9017,
+          "median_yield": 4.9421,
+          "attainable_yield": 5.1892,
+          "yield_gap": 0.2875,
+          "yield_gap_pct": 5.5397
+        }
+      ],
+      "drivers": [
+        {
+          "variable": "irrigations",
+          "factor": "Number of irrigations",
+          "kind": "management",
+          "importance": 0.3597,
+          "typical_level": "3",
+          "best_level": "10",
+          "expected_gain_t_ha": 0.3579,
+          "share_at_best_pct": 14.4388
+        },
+        {
+          "variable": "n_kg_ha",
+          "factor": "Nitrogen rate (kg N/ha)",
+          "kind": "management",
+          "importance": 0.1502,
+          "typical_level": "119.6",
+          "best_level": "172",
+          "expected_gain_t_ha": 0.0774,
+          "share_at_best_pct": 10.0927
+        },
+        {
+          "variable": "k2o_kg_ha",
+          "factor": "Potassium rate (kg K2O/ha)",
+          "kind": "management",
+          "importance": 0.094,
+          "typical_level": "11.9",
+          "best_level": "65.2",
+          "expected_gain_t_ha": 0.0738,
+          "share_at_best_pct": 10.165
+        },
+        {
+          "variable": "p2o5_kg_ha",
+          "factor": "Phosphorus rate (kg P2O5/ha)",
+          "kind": "management",
+          "importance": 0.1268,
+          "typical_level": "50",
+          "best_level": "79.1",
+          "expected_gain_t_ha": 0.0711,
+          "share_at_best_pct": 10.0204
+        },
+        {
+          "variable": "seed_rate_kg_ha",
+          "factor": "Seed rate (kg/ha)",
+          "kind": "management",
+          "importance": 0.2183,
+          "typical_level": "27.2",
+          "best_level": "11.9",
+          "expected_gain_t_ha": 0.0612,
+          "share_at_best_pct": 10.4938
+        },
+        {
+          "variable": "pesticide_applied",
+          "factor": "Fungicide or other pesticide applied",
+          "kind": "management",
+          "importance": 0.0599,
+          "typical_level": "no",
+          "best_level": "yes",
+          "expected_gain_t_ha": 0.0411,
+          "share_at_best_pct": 25.1233
+        },
+        {
+          "variable": "herbicide_applied",
+          "factor": "Herbicide applied",
+          "kind": "management",
+          "importance": 0.1034,
+          "typical_level": "no",
+          "best_level": "yes",
+          "expected_gain_t_ha": 0.0379,
+          "share_at_best_pct": 43.9082
+        },
+        {
+          "variable": "seed_source",
+          "factor": "Seed source",
+          "kind": "management",
+          "importance": 0.0516,
+          "typical_level": "PvtSeedDealer",
+          "best_level": "GovernmentKVKSAU",
+          "expected_gain_t_ha": 0.0355,
+          "share_at_best_pct": 4.5171
+        },
+        {
+          "variable": "sowing_dev_days",
+          "factor": "Sowing or transplanting date (days from state median)",
+          "kind": "management",
+          "importance": 0.0873,
+          "typical_level": "0",
+          "best_level": "-7",
+          "expected_gain_t_ha": 0.0332,
+          "share_at_best_pct": 25.097
+        },
+        {
+          "variable": "insecticide_applied",
+          "factor": "Insecticide applied",
+          "kind": "management",
+          "importance": 0.0514,
+          "typical_level": "no",
+          "best_level": "yes",
+          "expected_gain_t_ha": 0.0324,
+          "share_at_best_pct": 38.4904
+        },
+        {
+          "variable": "establishment",
+          "factor": "Crop establishment method",
+          "kind": "management",
+          "importance": 0.0262,
+          "typical_level": "Transplanted, random or machine",
+          "best_level": "Transplanted in lines",
+          "expected_gain_t_ha": 0.0307,
+          "share_at_best_pct": 6.5488
+        },
+        {
+          "variable": "previous_crop",
+          "factor": "Previous crop",
+          "kind": "management",
+          "importance": 0.1102,
+          "typical_level": "Wheat",
+          "best_level": "Rice",
+          "expected_gain_t_ha": 0.0238,
+          "share_at_best_pct": 7.2128
+        },
+        {
+          "variable": "zinc_applied",
+          "factor": "Zinc sulphate applied",
+          "kind": "management",
+          "importance": 0.016,
+          "typical_level": "no",
+          "best_level": "yes",
+          "expected_gain_t_ha": 0.02,
+          "share_at_best_pct": 17.9104
+        },
+        {
+          "variable": "manual_weedings",
+          "factor": "Number of manual weedings",
+          "kind": "management",
+          "importance": 0.0413,
+          "typical_level": "1",
+          "best_level": "2",
+          "expected_gain_t_ha": 0.0085,
+          "share_at_best_pct": 27.773
+        },
+        {
+          "variable": "fym_applied",
+          "factor": "Farmyard manure applied",
+          "kind": "management",
+          "importance": 0.0272,
+          "typical_level": "no",
+          "best_level": "no",
+          "expected_gain_t_ha": -0.0012,
+          "share_at_best_pct": 64.7643
+        },
+        {
+          "variable": "variety_type",
+          "factor": "Variety type",
+          "kind": "management",
+          "importance": 0.0512,
+          "typical_level": "Improved",
+          "best_level": "Hybrid",
+          "expected_gain_t_ha": -0.009,
+          "share_at_best_pct": 22.5919
+        },
+        {
+          "variable": "soil_texture",
+          "factor": "Soil texture",
+          "kind": "context",
+          "importance": 0.0168,
+          "typical_level": null,
+          "best_level": null,
+          "expected_gain_t_ha": null,
+          "share_at_best_pct": null
+        },
+        {
+          "variable": "drainage_class",
+          "factor": "Land type (drainage class)",
+          "kind": "context",
+          "importance": 0.0405,
+          "typical_level": null,
+          "best_level": null,
+          "expected_gain_t_ha": null,
+          "share_at_best_pct": null
+        },
+        {
+          "variable": "soil_perception",
+          "factor": "Farmer's rating of soil quality",
+          "kind": "context",
+          "importance": 0.0104,
+          "typical_level": null,
+          "best_level": null,
+          "expected_gain_t_ha": null,
+          "share_at_best_pct": null
+        },
+        {
+          "variable": "access_to_irrgation",
+          "factor": "Access to irrigation",
+          "kind": "context",
+          "importance": 0.0436,
+          "typical_level": null,
+          "best_level": null,
+          "expected_gain_t_ha": null,
+          "share_at_best_pct": null
+        },
+        {
+          "variable": "plot_area_ha",
+          "factor": "Plot size (ha)",
+          "kind": "context",
+          "importance": 0.116,
+          "typical_level": null,
+          "best_level": null,
+          "expected_gain_t_ha": null,
+          "share_at_best_pct": null
+        },
+        {
+          "variable": "edu",
+          "factor": "Farmer's education",
+          "kind": "context",
+          "importance": 0.0149,
+          "typical_level": null,
+          "best_level": null,
+          "expected_gain_t_ha": null,
+          "share_at_best_pct": null
+        },
+        {
+          "variable": "sex",
+          "factor": "Farmer's gender",
+          "kind": "context",
+          "importance": 0.0007,
+          "typical_level": null,
+          "best_level": null,
+          "expected_gain_t_ha": null,
+          "share_at_best_pct": null
+        },
+        {
+          "variable": "c_drought",
+          "factor": "Drought stress reported",
+          "kind": "context",
+          "importance": 0.1447,
+          "typical_level": null,
+          "best_level": null,
+          "expected_gain_t_ha": null,
+          "share_at_best_pct": null
+        },
+        {
+          "variable": "c_flood",
+          "factor": "Flood stress reported",
+          "kind": "context",
+          "importance": 0.054,
+          "typical_level": null,
+          "best_level": null,
+          "expected_gain_t_ha": null,
+          "share_at_best_pct": null
+        },
+        {
+          "variable": "ADM1",
+          "factor": "State or province",
+          "kind": "context",
+          "importance": 0.4345,
+          "typical_level": null,
+          "best_level": null,
+          "expected_gain_t_ha": null,
+          "share_at_best_pct": null
+        },
+        {
+          "variable": "harvest_year",
+          "factor": "Harvest year",
+          "kind": "context",
+          "importance": 0.1236,
+          "typical_level": null,
+          "best_level": null,
+          "expected_gain_t_ha": null,
+          "share_at_best_pct": null
+        },
+        {
+          "variable": "latitude",
+          "factor": "Latitude",
+          "kind": "context",
+          "importance": 0.6248,
+          "typical_level": null,
+          "best_level": null,
+          "expected_gain_t_ha": null,
+          "share_at_best_pct": null
+        },
+        {
+          "variable": "longitude",
+          "factor": "Longitude",
+          "kind": "context",
+          "importance": 0.5893,
+          "typical_level": null,
+          "best_level": null,
+          "expected_gain_t_ha": null,
+          "share_at_best_pct": null
+        }
+      ],
+      "model": {
+        "n": 15209,
+        "r_squared_oob": 0.6023,
+        "rmse_oob": 0.8721,
+        "mean_yield": 4.3097,
+        "predictors_used": ["sowing_dev_days", "n_kg_ha", "p2o5_kg_ha", "k2o_kg_ha", "zinc_applied", "fym_applied", "irrigations", "variety_type", "establishment", "seed_rate_kg_ha", "seed_source", "herbicide_applied", "manual_weedings", "insecticide_applied", "pesticide_applied", "previous_crop", "soil_texture", "drainage_class", "soil_perception", "access_to_irrgation", "plot_area_ha", "edu", "sex", "c_drought", "c_flood", "ADM1", "harvest_year", "latitude", "longitude"],
+        "predictors_dropped": [],
+        "values_imputed": {
+          "sowing_dev_days": 258,
+          "n_kg_ha": 17,
+          "p2o5_kg_ha": 22,
+          "k2o_kg_ha": 10,
+          "establishment": 2,
+          "seed_rate_kg_ha": 1,
+          "manual_weedings": 2,
+          "insecticide_applied": 18,
+          "pesticide_applied": 38,
+          "c_drought": 942,
+          "c_flood": 991,
+          "latitude": 1,
+          "longitude": 1
+        }
+      },
+      "constraints": [
+        {
+          "constraint": "Drought stress",
+          "n": 14267,
+          "share_affected_pct": 55.0641,
+          "yield_difference_t_ha": -0.2062,
+          "std_error": 0.0207,
+          "mean_loss_per_plot_t_ha": 0.1135
+        },
+        {
+          "constraint": "Flood stress",
+          "n": 14218,
+          "share_affected_pct": 28.0138,
+          "yield_difference_t_ha": -0.1402,
+          "std_error": 0.022,
+          "mean_loss_per_plot_t_ha": 0.0393
+        },
+        {
+          "constraint": "Lodging on 20% or more of the plot",
+          "n": 15203,
+          "share_affected_pct": 14.655,
+          "yield_difference_t_ha": -0.2301,
+          "std_error": 0.025,
+          "mean_loss_per_plot_t_ha": 0.0337
+        },
+        {
+          "constraint": "High weed pressure",
+          "n": 15208,
+          "share_affected_pct": 16.6294,
+          "yield_difference_t_ha": -0.0768,
+          "std_error": 0.0238,
+          "mean_loss_per_plot_t_ha": 0.0128
+        },
+        {
+          "constraint": "High disease damage",
+          "n": 15208,
+          "share_affected_pct": 2.7486,
+          "yield_difference_t_ha": -0.0117,
+          "std_error": 0.0563,
+          "mean_loss_per_plot_t_ha": 0.0003
+        },
+        {
+          "constraint": "High insect damage",
+          "n": 15208,
+          "share_affected_pct": 5.6944,
+          "yield_difference_t_ha": 0.0623,
+          "std_error": 0.0398,
+          "mean_loss_per_plot_t_ha": 0
+        }
+      ],
+      "stated_constraint": {},
+      "stated_support": {}
+    }
+  ]
+}
