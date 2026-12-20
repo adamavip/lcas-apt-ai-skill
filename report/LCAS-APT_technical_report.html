@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>LCAS-APT: a standardized lean data collection tool with a rapid analytics pipeline for AI-ready agronomy insights</title>
+<meta name="author" content="Adama Ndour; Deo-Gratias Judrita Mawugnon Hougni; Anton Urfels; Vimbayi Grace Petrova Chimonyo">
+<meta name="keywords" content="agronomy; surveys; yield gaps; data collection; artificial intelligence; rice; farming systems">
+<style>
+@page { size: A4; margin: 24mm 19mm 21mm 19mm;
+  @top-left { content: "CGIAR Sustainable Farming Science Program Report  |  LCAS-APT"; font: 7.5pt Arial, sans-serif; color: #747474; padding-top: 9mm; vertical-align: top; }
+  @bottom-left { content: "LCAS-APT technical report  |  December 2026"; font: 7.5pt Arial, sans-serif; color: #747474; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt Arial, sans-serif; color: #747474; } }
+@page bleed { margin: 0; @top-left { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html { font: 10pt/1.52 Arial, Helvetica, sans-serif; color: #1c1c1c; }
+body { margin: 0; }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; color: #033529; }
+h2 { font-size: 21pt; line-height: 1.18; margin: 0 0 4mm; break-after: avoid; }
+h3 { font-size: 12.5pt; margin: 6.5mm 0 1.6mm; break-after: avoid; }
+h4 { font: bold 9.5pt Arial, sans-serif; color: #033529; margin: 0 0 1mm; }
+p { margin: 0 0 2.9mm; }
+a { color: #033529; }
+ul, ol { margin: 0 0 3mm; padding-left: 5mm; } li { margin-bottom: 1.3mm; }
+code { font: 8.8pt Consolas, "Courier New", monospace; background: #F6F7F3; padding: 0 1.2mm; border-radius: 1mm; }
+sup { font-size: 62%; line-height: 0; }
+.kicker { font: bold 8pt Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #033529; display: flex; align-items: center; gap: 3mm; margin-bottom: 2.5mm; }
+.kicker::before { content: ""; width: 12mm; height: 1.6mm; background: #18F2BE; }
+section { break-before: page; }
+#s2 h3 { margin-top: 3.6mm; } #s2 .lead { font-size: 10.8pt; }
+.lead { font-size: 11.3pt; line-height: 1.5; color: #24332d; }
+/* cover */
+.cover, .back { page: bleed; width: 210mm; height: 297mm; background: #033529; color: #fff; position: relative; overflow: hidden; break-after: page; }
+.cover .lockup { position: absolute; left: 19mm; top: 15mm; width: 37mm; }
+.cover .block { position: absolute; left: 19mm; right: 22mm; top: 47mm; }
+.cover h1 { color: #18F2BE; font-size: 28pt; line-height: 1.16; margin: 0 0 7mm; }
+.cover .type { font-size: 15pt; margin: 0 0 1mm; }
+.cover .authors { font-size: 10.2pt; line-height: 1.5; margin-top: 7mm; max-width: 150mm; color: #e9f3ef; }
+.cover .prog { position: absolute; left: 19mm; bottom: 131mm; font-size: 8pt; color: #fff; }
+.cover img.art { position: absolute; left: 0; bottom: 0; width: 210mm; height: 127mm; object-fit: cover; object-position: 50% 62%; }
+/* front matter */
+.front { font-size: 9pt; line-height: 1.5; }
+.front h3 { font: bold 9pt Arial, sans-serif; margin: 5.5mm 0 1mm; }
+.front .who { font-size: 10.5pt; }
+.cc { border-top: .3mm solid #A8A07D; margin-top: 7mm; padding-top: 3mm; color: #444; }
+/* contents */
+.toc { list-style: none; padding: 0; margin: 2mm 0 0; }
+.toc li { display: flex; align-items: baseline; gap: 3mm; padding: 1.7mm 0; border-bottom: .2mm solid #dcdccf; margin: 0; }
+.toc .n { font: bold 8pt Arial; color: #033529; width: 8mm; } .toc a { text-decoration: none; color: #1c1c1c; flex: 1; }
+.toc .pg { color: #747474; font-variant-numeric: tabular-nums; }
+/* tiles */
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 5mm 0 6mm; break-inside: avoid; }
+.tile { background: #033529; color: #fff; padding: 4mm 3.6mm 3.6mm; }
+.tile b { display: block; font: normal 22pt/1 Georgia, serif; color: #18F2BE; margin-bottom: 1.8mm; }
+.tile span { font-size: 8.3pt; line-height: 1.35; display: block; }
+/* figures and tables */
+figure { margin: 4mm 0 5mm; break-inside: avoid; }
+figure img { width: 100%; display: block; }
+figure.banner img { height: 38mm; object-fit: cover; }
+figure.tall img { height: 72mm; object-fit: cover; object-position: 50% 35%; }
+table.tight td { padding: 1.05mm 2.2mm; }
+figure.chart { border-top: .5mm solid #033529; padding-top: 3mm; }
+figure.chart .ft { font: bold 10pt Arial; color: #033529; margin-bottom: .6mm; }
+figure.chart .fs { font-size: 8.5pt; color: #747474; margin-bottom: 2.5mm; }
+figcaption { font-size: 7.8pt; color: #747474; margin-top: 1.6mm; }
+table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 3mm 0 5mm; break-inside: avoid; }
+th { background: #033529; color: #fff; text-align: left; font-weight: bold; padding: 1.9mm 2.2mm; vertical-align: bottom; line-height: 1.25; }
+td { padding: 1.6mm 2.2mm; border-bottom: .2mm solid #dcdccf; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #F6F7F3; }
+.n { text-align: right; font-variant-numeric: tabular-nums; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+.box { background: #F6F7F3; border-left: 1.6mm solid #18F2BE; padding: 3.5mm 4.5mm; margin: 4mm 0 5mm; break-inside: avoid; }
+.box p:last-child, .box ul:last-child { margin-bottom: 0; }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.2mm; margin: 4mm 0 5mm; break-inside: avoid; }
+.step { background: #F6F7F3; padding: 3mm 2.8mm; border-top: 1.2mm solid #033529; position: relative; }
+.step .num { font: 17pt/1 Georgia, serif; color: #A8A07D; margin-bottom: 1.5mm; }
+.step p { font-size: 7.9pt; line-height: 1.38; margin: 0; }
+.cmd { background: #033529; color: #58FBD4; font: 8.8pt Consolas, "Courier New", monospace; padding: 2.8mm 4mm; margin: 3mm 0 4mm; }
+.annex { font-size: 7.4pt; break-inside: auto; } .annex td { padding: .95mm 1.8mm; } .annex tr { break-inside: avoid; }
+.annex thead { display: table-header-group; }
+
+.annex td:nth-child(3), .annex td:nth-child(4) { white-space: nowrap; }
+.annex .var { font-family: Consolas, "Courier New", monospace; white-space: nowrap; }
+.annex .grp td { background: #e6e4d6 !important; font-weight: bold; color: #033529; break-after: avoid; }
+.tag { font-size: 6.6pt; padding: .3mm 1.5mm; border-radius: 1mm; white-space: nowrap; }
+.t1 { background: #e8ece9; } .t2 { background: #d9d6c6; } .t3 { background: #cfc9a8; color: #1c1c1c; } .t4 { background: #033529; color: #18F2BE; } .t5 { background: #f0f0f0; color: #747474; }
+/* back */
+.back .inner { position: absolute; left: 19mm; right: 30mm; bottom: 26mm; }
+.back .lockup { width: 37mm; margin-bottom: 10mm; display: block; }
+.back p { font-size: 9.3pt; color: #e9f3ef; max-width: 135mm; }
+.back a { color: #18F2BE; text-decoration: none; }
+.back img.art { position: absolute; left: 0; top: 0; width: 210mm; height: 118mm; object-fit: cover; }
+</style></head><body>
+
+<div class="cover">
+  <img class="lockup" src="brand/cgiar-sustainable-farming-lockup.png" alt="CGIAR Sustainable Farming">
+  <div class="block">
+    <h1>LCAS-APT: a standardized lean data collection tool with a rapid analytics pipeline for AI-ready agronomy insights</h1>
+    <p class="type">Technical report</p>
+    <p>December 2026</p>
+    <p class="authors">Adama Ndour<sup>1</sup>, Deo-Gratias Judrita Mawugnon Hougni<sup>1</sup>, Anton Urfels<sup>2</sup>, Vimbayi Grace Petrova Chimonyo<sup>1</sup></p>
+  </div>
+  <div class="prog">Sustainable Farming Science Program</div>
+  <img class="art" src="images/cover_landscape_print.jpg" alt="Illustration of a patchwork of small rice and wheat plots with two people at a field edge">
+</div>
+
+<section class="front" style="break-before:auto">
+  <div class="kicker">About this report</div>
+  <h3>Authors</h3>
+  <p class="who">Adama Ndour<sup>1</sup>, Deo-Gratias Judrita Mawugnon Hougni<sup>1</sup>, Anton Urfels<sup>2</sup>, Vimbayi Grace Petrova Chimonyo<sup>1</sup></p>
+  <p><sup>1</sup> International Maize and Wheat Improvement Center (CIMMYT)<br><sup>2</sup> International Rice Research Institute (IRRI)</p>
+  <h3>Suggested citation</h3>
+  <p>Ndour, A., Hougni, D.-G.J.M., Urfels, A. and Chimonyo, V.G.P. 2026. LCAS-APT: a standardized lean data collection tool with a rapid analytics pipeline for AI-ready agronomy insights. CGIAR Sustainable Farming Science Program Technical Report. Texcoco, Mexico: CIMMYT.</p>
+  <h3>Acknowledgements</h3>
+  <p>This work was carried out under the CGIAR Sustainable Farming Science Program. We would like to thank all funders who supported this research through their contributions to the CGIAR Trust Fund: <a href="https://www.cgiar.org/funders/">https://www.cgiar.org/funders/</a>.</p>
+  <p>LCAS-APT builds on the Landscape Crop Assessment Survey (LCAS), developed under the Cereal Systems Initiative for South Asia (CSISA) by CIMMYT, IRRI, IFPRI, IWMI and Cornell University with support from the Bill &amp; Melinda Gates Foundation and USAID. The module forms, R scripts and public datasets used here come from the LCAS site, <a href="https://systems-agronomy.github.io/lcas/">systems-agronomy.github.io/lcas</a>.</p>
+  <h3>Use of artificial intelligence</h3>
+  <p>The cover and section illustrations were generated with Google Gemini (Nano Banana 3). They are illustrations and do not show real people or places. An AI assistant (Claude, Anthropic) helped write the code and draft this report. The authors are responsible for the content.</p>
+  <h3>Disclaimer</h3>
+  <p>This report has not been peer reviewed. The opinions expressed are those of the authors and do not necessarily reflect the views of CGIAR, CIMMYT, IRRI or the funders. The results in section 5 come from a demonstration on public survey data and are not recommendations.</p>
+  <h3>Contact</h3>
+  <p>Adama Ndour, CIMMYT, <a href="mailto:adama.ndour@cimmyt.org">adama.ndour@cimmyt.org</a></p>
+  <p class="cc">© 2026 CIMMYT and IRRI. This publication is licensed for use under a Creative Commons Attribution 4.0 International Licence (CC BY 4.0). To view this licence, visit <a href="https://creativecommons.org/licenses/by/4.0">https://creativecommons.org/licenses/by/4.0</a>.</p>
+</section>
+
+<section>
+  <div class="kicker">Summary</div>
+  <h2>A 15-minute survey that ends in a ranked list of agronomy priorities</h2>
+  <p class="lead">LCAS-APT (Landscape Crop Assessment Survey - Agronomy Prioritization Tool) is a lean farm survey form, an R pipeline that ranks what limits yield, and an AI skill that runs the pipeline and explains the results. It keeps the variable names of LCAS, so new data can be pooled with existing LCAS datasets.</p>
+  <div class="tiles">
+    <div class="tile"><b>69</b><span>questions at most, against 277 across the LCAS module forms</span></div>
+    <div class="tile"><b>5</b><span>pipeline steps, run with one command</span></div>
+    <div class="tile"><b>15,212</b><span>public rice plots used for the demonstration</span></div>
+    <div class="tile"><b>60%</b><span>of yield variation explained by the driver model, out of sample</span></div>
+  </div>
+  <p>The form asks about one plot per farmer: location, the crop and its establishment, fertilizer, irrigation, stresses, weed control and harvest. Two new questions record what the farmer sees as the main constraint and the support that would help most. The pipeline checks the data against a dictionary, calculates yield and nutrient rates, estimates the yield gap by area and ranks management factors by the yield gain that goes with them.</p>
+  <p>No new survey could be fielded before the end of 2026, so the pipeline was demonstrated on the public LCAS rice dataset for India. There, the number of irrigations stood well ahead of every other management factor. The form has passed technical validation but has not been used with farmers. A pilot is the next step.</p>
+  <h3>Contents</h3>
+  <ol class="toc">
+    <li><span class="n">1</span><a href="#s1">Why a lean version of LCAS</a><span class="pg">4</span></li><li><span class="n">2</span><a href="#s2">The lean form</a><span class="pg">5</span></li><li><span class="n">3</span><a href="#s3">The analytics pipeline</a><span class="pg">6</span></li><li><span class="n">4</span><a href="#s4">The AI skill</a><span class="pg">7</span></li><li><span class="n">5</span><a href="#s5">Demonstration on public rice data</a><span class="pg">8</span></li><li><span class="n">6</span><a href="#s6">Limits and next steps</a><span class="pg">10</span></li><li><span class="n">A</span><a href="#sa">Annex: variables in the lean form</a><span class="pg">11</span></li>
+  </ol>
+</section>
+
+<section id="s1">
+  <div class="kicker">Section 1</div>
+  <h2>Why a lean version of LCAS</h2>
+  <figure class="tall"><img src="images/survey_interview_print.jpg" alt="Illustration of an enumerator with a tablet talking with a farmer at the edge of a rice field"><figcaption>Illustration generated with AI. It does not show real people.</figcaption></figure>
+  <p class="lead">LCAS gives decision-makers plot-level evidence on how crops are grown and what they yield. Its full interview is designed to last up to 45 minutes, which limits how often and how widely it can be run.</p>
+  <p>LCAS was pioneered in South Asia under CSISA. Its site reports more than 50,000 records collected by spring 2023, of which 25,012 are public, for rice and wheat in India, Nepal and Bangladesh. The survey has 18 modules, from site characteristics to cost of cultivation and greenhouse gas tracking, and a toolbox of R scripts for import, cleaning and reporting.</p>
+  <p>The CGIAR Sustainable Farming Science Program asked for a standardized data collection tool supported by a rapid analytics pipeline that produces AI-ready insights through a repository of R scripts. Three gaps separated LCAS from that request.</p>
+  <ul>
+    <li><b>Length.</b> A program team that needs priorities for a new area within a season cannot always afford a 45-minute interview per household.</li>
+    <li><b>Prioritization.</b> The LCAS toolbox cleans and describes data. It has no step that ranks what limits yield.</li>
+    <li><b>AI readiness.</b> Results come as tables and reports written for analysts. A language model needs them in one file, with units, sample sizes and caveats attached.</li>
+  </ul>
+  <p>LCAS-APT closes these gaps without breaking from LCAS. Every question it keeps has the same name and the same answer codes, so a lean survey adds to the LCAS evidence base.</p>
+</section>
+
+<section id="s2">
+  <div class="kicker">Section 2</div>
+  <h2>The lean form</h2>
+  <p class="lead">The form asks at most 69 questions. 49 are asked of every farmer and 20 appear only when an earlier answer calls for them.</p>
+  <p>We estimate the interview at about 15 minutes from the question count. That figure has not been timed in the field. The form covers one plot per farmer, the largest plot of the surveyed crop, for rice, wheat or maize. It is an XLSForm for KoboToolbox or ODK Central and passes ODK Validate.</p>
+  <p>A script builds the form by copying each question from its LCAS module file, so names, choice codes, skip logic and constraints match full LCAS. The annex lists every variable.</p>
+  <div class="two">
+    <div>
+      <h3>What the form keeps</h3>
+      <table class="tight"><thead><tr><th>LCAS module</th><th class="n">Variables</th></tr></thead><tbody>
+      <tr><td>Survey metadata, consent and location</td><td class="n">12</td></tr>
+      <tr><td>Respondent, crop, land unit and plot</td><td class="n">12</td></tr>
+      <tr><td>Site and crop establishment</td><td class="n">13</td></tr>
+      <tr><td>Fertility management</td><td class="n">10</td></tr>
+      <tr><td>Irrigation</td><td class="n">5</td></tr>
+      <tr><td>Production constraints</td><td class="n">12</td></tr>
+      <tr><td>Weed control</td><td class="n">3</td></tr>
+      <tr><td>Harvest</td><td class="n">11</td></tr>
+      <tr><td>Technology adoption and geolocation</td><td class="n">2</td></tr>
+      <tr><td>New LCAS-APT questions</td><td class="n">2</td></tr>
+      </tbody></table>
+    </div>
+    <div>
+      <h3>Where the variables come from</h3>
+      <table><thead><tr><th>Origin</th><th class="n">Variables</th></tr></thead><tbody>
+      <tr><td>LCAS module, unchanged</td><td class="n">51</td></tr>
+      <tr><td>LCAS module, edited</td><td class="n">20</td></tr>
+      <tr><td>LCAS public dataset (stress ratings)</td><td class="n">5</td></tr>
+      <tr><td>Form metadata</td><td class="n">4</td></tr>
+      <tr><td>New for LCAS-APT</td><td class="n">2</td></tr>
+      </tbody></table>
+      <div class="box"><h4>Left out</h4><p>Crop cuts, detailed fertilizer timing, cost of cultivation, household economics, greenhouse gas tracking and weed species. Farmer name and mobile number are not collected.</p></div>
+    </div>
+  </div>
+  <h3>Three choices that save most of the time</h3>
+  <ul>
+    <li><b>Fertilizer as season totals.</b> The form asks for six products (urea, DAP, NPK, MoP, SSP, zinc sulphate) as one total each. Full LCAS asks each product at basal and three top-dressings. The lean totals carry the names LCAS gives its calculated totals.</li>
+    <li><b>One rating per stress.</b> Weed, insect and disease pressure are rated none, low, medium or high, using the codes of the public LCAS dataset.</li>
+    <li><b>No economics.</b> Prices and costs take the longest to recall. Only the farm gate price at harvest is kept.</li>
+  </ul>
+  <p><b>Two new questions.</b> The farmer names the main factor that limited yield on the plot this season and the support that would help most for the next crop. Farmers' own priorities can then be set beside the statistical ranking.</p>
+</section>
+
+<section id="s3">
+  <div class="kicker">Section 3</div>
+  <h2>The analytics pipeline</h2>
+  <figure class="banner"><img src="images/plots_to_priorities_print.jpg" alt="Illustration of farm plots turning into a grid of tiles and then a ranked bar list"><figcaption>From plots to priorities. Illustration generated with AI.</figcaption></figure>
+  <p class="lead">One command takes a KoboToolbox or ODK export to a ranked list of priorities.</p>
+  <div class="cmd">Rscript run_pipeline.R --input export.csv --out outputs/my_run</div>
+  <div class="steps"><div class="step"><div class="num">1</div><h4>Import</h4><p>Reads csv or xlsx, strips group prefixes, splits the GPS point. The --legacy option maps older LCAS files onto the lean names.</p></div><div class="step"><div class="num">2</div><h4>Clean</h4><p>Checks types, limits, codes, dates, coordinates, consent and duplicates. Logs every action.</p></div><div class="step"><div class="num">3</div><h4>Derive</h4><p>Plot area, yield in t/ha, N, P2O5 and K2O rates, sowing date against the state median, stress flags.</p></div><div class="step"><div class="num">4</div><h4>Prioritize</h4><p>Yield gap by area, ranked management factors, stress prevalence and yield difference.</p></div><div class="step"><div class="num">5</div><h4>Report</h4><p>Tables, charts, a numbers-only summary and insights.json for the AI skill.</p></div></div>
+  <h3>How priorities are ranked</h3>
+  <p><b>Yield gap.</b> Attainable yield is the 90th percentile of farmer yields in the same state or district. The gap is attainable yield minus mean yield, so it measures distance to the best local farmers and not to a research-station potential.</p>
+  <p><b>Management factors.</b> A random forest predicts plot yield from 16 management factors and 13 site, farmer and location factors. For each management factor, the pipeline predicts the average yield change if every plot moved to the best commonly observed level, with everything else as recorded. Factors are ranked by that expected gain.</p>
+  <p><b>Stresses and farmers' view.</b> For drought, flood, lodging and high weed, insect or disease pressure, the pipeline reports the share of plots affected and the yield difference against other plots in the same district. The answers to the two new questions are tabulated when present.</p>
+  <div class="box"><h4>What makes the output AI-ready</h4><p>Each run writes <code>insights.json</code>. It holds every result with its unit, the number of plots behind it, the data checks and the caveats that apply. A language model can then explain the results without doing arithmetic, and a person can trace each number in a brief back to the file. Nothing is changed silently: each check and the action taken is written to <code>qc_log.csv</code>.</p></div>
+</section>
+
+<section id="s4">
+  <div class="kicker">Section 4</div>
+  <h2>The AI skill</h2>
+  <p class="lead">The skill is a set of written instructions that an AI assistant loads when someone opens the repository and asks about LCAS data. It does three jobs, and the R scripts do all the arithmetic.</p>
+  <div class="steps" style="grid-template-columns: repeat(3, 1fr)">
+    <div class="step"><div class="num">A</div><h4>Adapt the form</h4><p>Adds a crop or a country's administrative units without renaming variables, then rebuilds and validates the form. New questions are discouraged: each one costs interview time.</p></div>
+    <div class="step"><div class="num">B</div><h4>Run the pipeline</h4><p>Runs the five steps and reads the data-check log first. If more than 20% of records lose their yield, area or dates, it stops and reports that before anything else.</p></div>
+    <div class="step"><div class="num">C</div><h4>Write the brief</h4><p>One page per crop: coverage, yield and gap, the top three to five priorities, stresses, what farmers say, and what the data cannot show.</p></div>
+  </div>
+  <h3>Rules the skill works under</h3>
+  <ul>
+    <li>Every number comes from <code>insights.json</code>, with its unit and the number of plots behind it. The assistant does not calculate.</li>
+    <li>Results are described as associations. A survey cannot prove that a practice causes a yield change.</li>
+    <li>Expected gains under 0.05 t/ha are reported as small and are not ranked.</li>
+    <li>If the model explains less than 20% of yield variation, no ranking is given. The brief then reports yield levels, gaps and stresses only.</li>
+    <li>Each top factor is checked against agronomy before it is recommended. Pesticide use, for example, often marks better-resourced farmers, and a best observed nitrogen rate above the regional recommendation is not advice to apply more.</li>
+    <li>Results are not extended to districts, crops or seasons that are not in the data.</li>
+  </ul>
+  <div class="box"><h4>Example requests</h4><ul><li>“Run LCAS-APT on this export and write the prioritization brief.”</li><li>“Add Nepal's provinces and districts to the lean form.”</li><li>“What limits rice yield most in the districts with the largest yield gap?”</li></ul></div>
+  <p>The skill is a plain text file in the repository. Any team can read it, change the rules and see exactly what the assistant has been told to do.</p>
+</section>
+
+<section id="s5">
+  <div class="kicker">Section 5</div>
+  <h2>Demonstration on public rice data</h2>
+  <p class="lead">Run on 15,212 rice plots from eight Indian states, the pipeline puts the number of irrigations well ahead of every other management factor.</p>
+  <p>The data are the public LCAS rice file for India, 2017 and 2018, run with the <code>--legacy</code> option. Three records failed the yield check, leaving 15,209. Mean yield was 4.31 t/ha and the 90th percentile 6.18 t/ha. The driver model explained 60% of yield variation out of sample (error 0.87 t/ha).</p>
+  <figure class="chart"><div class="ft">Number of irrigations has the largest expected yield gain, 0.36 t/ha</div><div class="fs">Average predicted change if all plots moved to the best commonly observed level. Pale bars are under 0.05 t/ha, too small to rank.</div><svg viewBox="0 0 680 224" role="img" aria-label="Management factors ranked by expected yield gain" font-family="Arial, Helvetica, sans-serif" font-size="12"><text x="240" y="23" text-anchor="end" fill="#1c1c1c">Number of irrigations</text><rect x="250" y="10" width="330.0" height="18" fill="#033529"/><text x="588.0" y="23" fill="#1c1c1c" font-weight="bold">0.36 t/ha</text><text x="240" y="49" text-anchor="end" fill="#1c1c1c">Nitrogen rate</text><rect x="250" y="36" width="71.4" height="18" fill="#A8A07D"/><text x="329.4" y="49" fill="#1c1c1c" font-weight="normal">0.08 t/ha</text><text x="240" y="75" text-anchor="end" fill="#1c1c1c">Potassium rate</text><rect x="250" y="62" width="68.1" height="18" fill="#A8A07D"/><text x="326.1" y="75" fill="#1c1c1c" font-weight="normal">0.07 t/ha</text><text x="240" y="101" text-anchor="end" fill="#1c1c1c">Phosphorus rate</text><rect x="250" y="88" width="65.5" height="18" fill="#A8A07D"/><text x="323.5" y="101" fill="#1c1c1c" font-weight="normal">0.07 t/ha</text><text x="240" y="127" text-anchor="end" fill="#1c1c1c">Seed rate</text><rect x="250" y="114" width="56.5" height="18" fill="#A8A07D"/><text x="314.5" y="127" fill="#1c1c1c" font-weight="normal">0.06 t/ha</text><text x="240" y="153" text-anchor="end" fill="#1c1c1c">Fungicide or other pesticide applied</text><rect x="250" y="140" width="37.9" height="18" fill="#d9d6c6"/><text x="295.9" y="153" fill="#1c1c1c" font-weight="normal">0.04 t/ha</text><text x="240" y="179" text-anchor="end" fill="#1c1c1c">Herbicide applied</text><rect x="250" y="166" width="35.0" height="18" fill="#d9d6c6"/><text x="293.0" y="179" fill="#1c1c1c" font-weight="normal">0.04 t/ha</text><text x="240" y="205" text-anchor="end" fill="#1c1c1c">Seed source</text><rect x="250" y="192" width="32.7" height="18" fill="#d9d6c6"/><text x="290.7" y="205" fill="#1c1c1c" font-weight="normal">0.04 t/ha</text></svg><figcaption>Source: LCAS-APT pipeline run on the public LCAS India rice file, 15,209 plots, 2017 and 2018.</figcaption></figure>
+  <table><thead><tr><th>Management factor</th><th>Typical level</th><th>Best observed level</th><th class="n">Expected gain (t/ha)</th><th class="n">Plots already there</th></tr></thead><tbody><tr><td>Number of irrigations</td><td>3</td><td>10</td><td class="n">0.36</td><td class="n">14%</td></tr><tr><td>Nitrogen rate (kg N/ha)</td><td>120</td><td>172</td><td class="n">0.08</td><td class="n">10%</td></tr><tr><td>Potassium rate (kg K2O/ha)</td><td>12</td><td>65</td><td class="n">0.07</td><td class="n">10%</td></tr><tr><td>Phosphorus rate (kg P2O5/ha)</td><td>50</td><td>79</td><td class="n">0.07</td><td class="n">10%</td></tr><tr><td>Seed rate (kg/ha)</td><td>27</td><td>12</td><td class="n">0.06</td><td class="n">10%</td></tr></tbody></table>
+  <div class="box"><h4>Reading the ranking</h4><p>Plots at the best observed level had 10 irrigations against a typical 3, and 14% of plots were already there. Nitrogen, potassium, phosphorus and seed rate follow with expected gains of 0.06 to 0.08 t/ha each. The best observed nitrogen rate of 172 kg N/ha, against a typical 120, is a pattern in the data and not a recommendation to apply more. The remaining factors fall under 0.05 t/ha and are not ranked. Location carried more weight in the model than any management factor: latitude, longitude and state were its three most important predictors.</p></div>
+  <h3 style="break-before: page; margin-top: 0">Yield gap by state</h3>
+  <p>The gap to the best local farmers is between 0.9 and 2.0 t/ha. It is smallest, as a share of attainable yield, in Punjab and Haryana, where mean yields are highest.</p>
+  <figure class="chart"><div class="ft">Farmers in the eastern states reach about three quarters of the yield of their best neighbours</div><div class="fs">Mean and attainable rice yield by state, self-reported, t/ha.</div><svg viewBox="0 0 680 276" role="img" aria-label="Mean and attainable rice yield by state" font-family="Arial, Helvetica, sans-serif" font-size="12"><line x1="190.0" x2="190.0" y1="26" y2="252" stroke="#e3e3dc"/><text x="190.0" y="268" text-anchor="middle" fill="#747474" font-size="11">3</text><line x1="258.3333333333333" x2="258.3333333333333" y1="26" y2="252" stroke="#e3e3dc"/><text x="258.3333333333333" y="268" text-anchor="middle" fill="#747474" font-size="11">4</text><line x1="326.66666666666663" x2="326.66666666666663" y1="26" y2="252" stroke="#e3e3dc"/><text x="326.66666666666663" y="268" text-anchor="middle" fill="#747474" font-size="11">5</text><line x1="395.0" x2="395.0" y1="26" y2="252" stroke="#e3e3dc"/><text x="395.0" y="268" text-anchor="middle" fill="#747474" font-size="11">6</text><line x1="463.3333333333333" x2="463.3333333333333" y1="26" y2="252" stroke="#e3e3dc"/><text x="463.3333333333333" y="268" text-anchor="middle" fill="#747474" font-size="11">7</text><line x1="531.6666666666667" x2="531.6666666666667" y1="26" y2="252" stroke="#e3e3dc"/><text x="531.6666666666667" y="268" text-anchor="middle" fill="#747474" font-size="11">8</text><line x1="600.0" x2="600.0" y1="26" y2="252" stroke="#e3e3dc"/><text x="600.0" y="268" text-anchor="middle" fill="#747474" font-size="11">9</text><text x="612" y="268" fill="#747474" font-size="11">t/ha</text><circle cx="190" cy="12" r="5" fill="#A8A07D"/><text x="200" y="16" fill="#1c1c1c">Mean yield</text><circle cx="300" cy="12" r="5" fill="#033529"/><text x="310" y="16" fill="#1c1c1c">Attainable yield (90th percentile of farmers)</text><text x="176" y="48" text-anchor="end" fill="#1c1c1c">Punjab <tspan fill="#747474" font-size="10.5">n=388</tspan></text><line x1="488.3763389441378" x2="564.1733179139715" y1="44" y2="44" stroke="#c9c6b4" stroke-width="5"/><circle cx="488.3763389441378" cy="44" r="6" fill="#A8A07D"/><circle cx="564.1733179139715" cy="44" r="6" fill="#033529"/><text x="576.1733179139715" y="48" fill="#5c5c5c" font-size="11" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">gap 1.11 (13%)</text><text x="176" y="75" text-anchor="end" fill="#1c1c1c">Andhra Pradesh <tspan fill="#747474" font-size="10.5">n=1,333</tspan></text><line x1="354.42980987123025" x2="491.5655841813159" y1="71" y2="71" stroke="#c9c6b4" stroke-width="5"/><circle cx="354.42980987123025" cy="71" r="6" fill="#A8A07D"/><circle cx="491.5655841813159" cy="71" r="6" fill="#033529"/><text x="503.5655841813159" y="75" fill="#5c5c5c" font-size="11" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">gap 2.01 (27%)</text><text x="176" y="102" text-anchor="end" fill="#1c1c1c">Haryana <tspan fill="#747474" font-size="10.5">n=417</tspan></text><line x1="432.3245410432452" x2="491.5655841813159" y1="98" y2="98" stroke="#c9c6b4" stroke-width="5"/><circle cx="432.3245410432452" cy="98" r="6" fill="#A8A07D"/><circle cx="491.5655841813159" cy="98" r="6" fill="#033529"/><text x="503.5655841813159" y="102" fill="#5c5c5c" font-size="11" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">gap 0.87 (12%)</text><text x="176" y="129" text-anchor="end" fill="#1c1c1c">West Bengal <tspan fill="#747474" font-size="10.5">n=1,536</tspan></text><line x1="270.99737339794086" x2="378.9954543632457" y1="125" y2="125" stroke="#c9c6b4" stroke-width="5"/><circle cx="270.99737339794086" cy="125" r="6" fill="#A8A07D"/><circle cx="378.9954543632457" cy="125" r="6" fill="#033529"/><text x="390.9954543632457" y="129" fill="#5c5c5c" font-size="11" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">gap 1.58 (27%)</text><text x="176" y="156" text-anchor="end" fill="#1c1c1c">Uttar Pradesh <tspan fill="#747474" font-size="10.5">n=2,553</tspan></text><line x1="274.07799696725033" x2="364.9241881359869" y1="152" y2="152" stroke="#c9c6b4" stroke-width="5"/><circle cx="274.07799696725033" cy="152" r="6" fill="#A8A07D"/><circle cx="364.9241881359869" cy="152" r="6" fill="#033529"/><text x="376.9241881359869" y="156" fill="#5c5c5c" font-size="11" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">gap 1.33 (24%)</text><text x="176" y="183" text-anchor="end" fill="#1c1c1c">Bihar <tspan fill="#747474" font-size="10.5">n=7,141</tspan></text><line x1="256.1432158710712" x2="356.4814283996317" y1="179" y2="179" stroke="#c9c6b4" stroke-width="5"/><circle cx="256.1432158710712" cy="179" r="6" fill="#A8A07D"/><circle cx="356.4814283996317" cy="179" r="6" fill="#033529"/><text x="368.4814283996317" y="183" fill="#5c5c5c" font-size="11" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">gap 1.47 (27%)</text><text x="176" y="210" text-anchor="end" fill="#1c1c1c">Odisha <tspan fill="#747474" font-size="10.5">n=1,336</tspan></text><line x1="251.22456369072165" x2="356.4814283996317" y1="206" y2="206" stroke="#c9c6b4" stroke-width="5"/><circle cx="251.22456369072165" cy="206" r="6" fill="#A8A07D"/><circle cx="356.4814283996317" cy="206" r="6" fill="#033529"/><text x="368.4814283996317" y="210" fill="#5c5c5c" font-size="11" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">gap 1.54 (28%)</text><text x="176" y="237" text-anchor="end" fill="#1c1c1c">Chhattisgarh <tspan fill="#747474" font-size="10.5">n=505</tspan></text><line x1="253.18987961771444" x2="356.4814283996317" y1="233" y2="233" stroke="#c9c6b4" stroke-width="5"/><circle cx="253.18987961771444" cy="233" r="6" fill="#A8A07D"/><circle cx="356.4814283996317" cy="233" r="6" fill="#033529"/><text x="368.4814283996317" y="237" fill="#5c5c5c" font-size="11" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">gap 1.51 (28%)</text></svg><figcaption>Source: as above. n is the number of plots. The gap is attainable minus mean yield, in t/ha and as a share of attainable yield.</figcaption></figure>
+  <h3>Reported stresses</h3>
+  <p>Drought was reported on 55% of plots, and those plots yielded 0.21 t/ha less than others in the same district. Flood was reported on 28% of plots and lodging on 15%.</p>
+  <figure class="chart"><div class="ft">Drought is the most common stress; lodging goes with the largest yield difference per affected plot</div><div class="fs">Share of plots affected. In brackets: yield difference against other plots in the same district.</div><svg viewBox="0 0 680 194" role="img" aria-label="Share of plots affected by each stress" font-family="Arial, Helvetica, sans-serif" font-size="12"><text x="240" y="25" text-anchor="end" fill="#1c1c1c">Drought stress</text><rect x="250" y="10" width="275.3" height="21" fill="#033529"/><text x="533.3" y="25" fill="#1c1c1c">55% of plots <tspan fill="#747474">(-0.21 t/ha)</tspan></text><text x="240" y="55" text-anchor="end" fill="#1c1c1c">Flood stress</text><rect x="250" y="40" width="140.1" height="21" fill="#A8A07D"/><text x="398.1" y="55" fill="#1c1c1c">28% of plots <tspan fill="#747474">(-0.14 t/ha)</tspan></text><text x="240" y="85" text-anchor="end" fill="#1c1c1c">High weed pressure</text><rect x="250" y="70" width="83.1" height="21" fill="#A8A07D"/><text x="341.1" y="85" fill="#1c1c1c">17% of plots <tspan fill="#747474">(-0.08 t/ha)</tspan></text><text x="240" y="115" text-anchor="end" fill="#1c1c1c">Lodging on 20% or more of the plot</text><rect x="250" y="100" width="73.3" height="21" fill="#A8A07D"/><text x="331.3" y="115" fill="#1c1c1c">15% of plots <tspan fill="#747474">(-0.23 t/ha)</tspan></text><text x="240" y="145" text-anchor="end" fill="#1c1c1c">High insect damage</text><rect x="250" y="130" width="28.5" height="21" fill="#A8A07D"/><text x="286.5" y="145" fill="#1c1c1c">6% of plots <tspan fill="#747474">(+0.06 t/ha)</tspan></text><text x="240" y="175" text-anchor="end" fill="#1c1c1c">High disease damage</text><rect x="250" y="160" width="13.7" height="21" fill="#A8A07D"/><text x="271.7" y="175" fill="#1c1c1c">3% of plots <tspan fill="#747474">(-0.01 t/ha)</tspan></text></svg><figcaption>Source: as above.</figcaption></figure>
+  <div class="box"><h4>Test of the lean export path</h4><p>The public file predates the lean form. To test the route a real survey would take, 600 public Bihar records were laid out as KoboToolbox would export the lean form. That file went through all five steps without the <code>--legacy</code> option.</p></div>
+</section>
+
+<section id="s6">
+  <div class="kicker">Section 6</div>
+  <h2>Limits and next steps</h2>
+  <p class="lead">The form has not been used with farmers. Interview time, question wording and skip logic are untested, and a pilot of 30 to 50 interviews would settle all three.</p>
+  <table><thead><tr><th style="width:34%">Limit</th><th>What it means and what would address it</th></tr></thead><tbody>
+  <tr><td><b>Yields are self-reported</b></td><td>They refer to the farmer's largest plot and are not measured. Crop cuts on a subsample, using the LCAS crop-cut module, would show how far they can be trusted.</td></tr>
+  <tr><td><b>The ranking shows associations</b></td><td>Irrigation count also reflects water access and farm resources. The top priority in an area should be confirmed with on-farm trials before it guides investment.</td></tr>
+  <tr><td><b>The two new questions have no data yet</b></td><td>The pipeline tabulates them when present. The demonstration file predates them.</td></tr>
+  <tr><td><b>Administrative lists cover nine Indian states</b></td><td>Other countries need their own lists. The skill explains how to add them.</td></tr>
+  <tr><td><b>Only rice has been run</b></td><td>Wheat and maize are in the form and the pipeline but have not been tested on data.</td></tr>
+  <tr><td><b>The skill has not been evaluated with users</b></td><td>It has been written and used by the authors only.</td></tr>
+  </tbody></table>
+  <h3>Next steps</h3>
+  <ol>
+    <li>Pilot the form with 30 to 50 farmers, time the interview and revise the wording.</li>
+    <li>Add administrative lists and varieties for the first countries outside India.</li>
+    <li>Run the pipeline on the public LCAS wheat data and compare with published LCAS analyses.</li>
+    <li>Publish the repository under an open licence and link it from the LCAS site.</li>
+    <li>Have program agronomists use the skill on pilot data and record where its briefs need correction.</li>
+  </ol>
+  <h3>What is in the package</h3>
+  <table class="tight" style="break-inside:auto"><thead><tr><th style="width:44%">File</th><th>Content</th></tr></thead><tbody>
+  <tr><td><code>form/LCAS-APT_lean_form.xlsx</code>, <code>build_form.py</code></td><td>The XLSForm and the script that rebuilds it from the LCAS modules</td></tr>
+  <tr><td><code>form/LCAS-APT_data_dictionary.csv</code></td><td>82 variables with label, codes, origin and plausibility limits</td></tr>
+  <tr><td><code>run_pipeline.R</code> and <code>R/</code></td><td>The five pipeline steps</td></tr>
+  <tr><td><code>.claude/skills/lcas-apt/SKILL.md</code></td><td>The AI skill</td></tr>
+  <tr><td><code>outputs/demo_india_rice_2017_18/</code></td><td>Tables, charts and <code>insights.json</code> of the demonstration run</td></tr>
+  </tbody></table>
+  <p>The package is available from the corresponding author.</p>
+</section>
+
+<section id="sa">
+  <div class="kicker">Annex</div>
+  <h2>Variables in the lean form</h2>
+  <p>Variables are listed in form order. [crop] and [plot] stand for the crop and plot named earlier in the interview. Origin: <span class="tag t1">LCAS</span> copied without change; <span class="tag t2">LCAS, edited</span> label, type or relevance changed; <span class="tag t3">LCAS dataset</span> in the public harmonized data but not in the current module forms; <span class="tag t4">New</span> added for LCAS-APT.</p>
+  <table class="annex"><thead><tr><th>Variable</th><th>Question or content</th><th>Type</th><th>Origin</th></tr></thead><tbody><tr class="grp"><td colspan="4">02 Survey metadata</td></tr><tr><td class="var">deviceid</td><td>Device identifier</td><td>deviceid</td><td><span class="tag t5">Metadata</span></td></tr><tr><td class="var">start_time</td><td>Interview start time</td><td>start</td><td><span class="tag t5">Metadata</span></td></tr><tr><td class="var">end_time</td><td>Interview end time</td><td>end</td><td><span class="tag t5">Metadata</span></td></tr><tr><td class="var">collection_date</td><td>Date of interview</td><td>today</td><td><span class="tag t5">Metadata</span></td></tr><tr><td class="var">UID</td><td>Calculated in the form</td><td>calculate</td><td><span class="tag t2">LCAS, edited</span></td></tr><tr><td class="var">consent</td><td>Would you like to participate in the survey?</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr class="grp"><td colspan="4">03 Location</td></tr><tr><td class="var">country</td><td>Select your country</td><td>single choice</td><td><span class="tag t2">LCAS, edited</span></td></tr><tr><td class="var">ADM1</td><td>Select your state</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">ADM2</td><td>Select your district</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">ADM3</td><td>Select your block/mandal/upazila/(rural) municipality</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">ADM4</td><td>Enter village name</td><td>text</td><td><span class="tag t1">LCAS</span></td></tr><tr class="grp"><td colspan="4">05 Respondent</td></tr><tr><td class="var">sex</td><td>Gender of the farmer</td><td>single choice</td><td><span class="tag t2">LCAS, edited</span></td></tr><tr><td class="var">edu</td><td>Education level of the farmer</td><td>single choice</td><td><span class="tag t2">LCAS, edited</span></td></tr><tr><td class="var">crop_name</td><td>Select the crop for the survey</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">survey_season</td><td>Select the season of the [crop]</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">harvest_year</td><td>Year in which [crop] was harvested</td><td>integer</td><td><span class="tag t2">LCAS, edited</span></td></tr><tr class="grp"><td colspan="4">06 Land unit and ownership</td></tr><tr><td class="var">llu</td><td>Local land unit used by the farmer for the largest plot</td><td>single choice</td><td><span class="tag t2">LCAS, edited</span></td></tr><tr><td class="var">local_to_acre</td><td>How many [llu] are in 1 acre?</td><td>decimal</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">total_cultivated_land</td><td>Total cultivated land (owned and leased) in this season in [llu]</td><td>decimal</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">total_crop_cult_area</td><td>Total [crop] cultivated land (owned and leased) in this season in [llu]</td><td>decimal</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">surveyed_plot</td><td>Largest [crop] plot (owned or leased) in this season in [llu]</td><td>decimal</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">cropLarestAreaAcre</td><td>Calculated in the form</td><td>calculate</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">ownership</td><td>Type of ownership of the largest [plot] [crop] plot?</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr class="grp"><td colspan="4">07 Site characteristics and crop establishment</td></tr><tr><td class="var">soil_texture</td><td>Soil texture of the largest [plot] [crop] plot</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">drainage_class</td><td>Drainage class of the largest [plot] [crop] plot</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">soil_perception</td><td>Farmer&#x27;s perception of soil quality on the plot of [plot]</td><td>single choice</td><td><span class="tag t2">LCAS, edited</span></td></tr><tr><td class="var">previous_crop</td><td>Previous major crop cultivated before [crop] in [plot]</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">variety_name</td><td>Variety name of [crop]</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">variety_name_other</td><td>Enter name of other [crop] variety</td><td>text</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">variety_type</td><td>What is the variety type of [crop]?</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">ce_method</td><td>[crop] establishment method in the largest [plot]</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">land_prep_method</td><td>Land preparation method in the largest [plot] [crop] plot (select all that apply)</td><td>multiple choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">planting_date_dsr</td><td>Date of sowing or transplanting of [crop] in [plot]</td><td>date</td><td><span class="tag t2">LCAS, edited</span></td></tr><tr><td class="var">seeding_sowing_trans_date</td><td>Calculated in the form</td><td>calculate</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">seed_amount</td><td>[crop] seed amount used for the largest [plot] in kg</td><td>decimal</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">seed_source</td><td>What is the source of seed for [crop] used for the largest [plot]?</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr class="grp"><td colspan="4">08 Fertility management</td></tr><tr><td class="var">fym_applied</td><td>Was Farm Yard Manure (FYM) applied in the largest [plot] in last one year?</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">fym_applied_qty</td><td>How much FYM in quintal is applied during each application in the largest [plot] [crop] plot?</td><td>decimal</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">apply_minfert</td><td>Did you apply mineral fertilizer in the largest [plot] [crop] plot?</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr class="grp"><td colspan="4">09 Detailed fertility</td></tr><tr><td class="var">total_urea_applied</td><td>Total Urea applied to the largest [crop] plot, in kg</td><td>decimal</td><td><span class="tag t2">LCAS, edited</span></td></tr><tr><td class="var">total_dap_applied</td><td>Total DAP applied to the largest [crop] plot, in kg</td><td>decimal</td><td><span class="tag t2">LCAS, edited</span></td></tr><tr><td class="var">total_npk_applied</td><td>Total NPK complex fertilizer applied to the largest [crop] plot, in kg</td><td>decimal</td><td><span class="tag t2">LCAS, edited</span></td></tr><tr><td class="var">total_mop_applied</td><td>Total MoP (potash) applied to the largest [crop] plot, in kg</td><td>decimal</td><td><span class="tag t2">LCAS, edited</span></td></tr><tr><td class="var">total_ssp_applied</td><td>Total SSP applied to the largest [crop] plot, in kg</td><td>decimal</td><td><span class="tag t2">LCAS, edited</span></td></tr><tr><td class="var">total_znso4_applied</td><td>Total Zinc sulphate applied to the largest [crop] plot, in kg</td><td>decimal</td><td><span class="tag t2">LCAS, edited</span></td></tr><tr><td class="var">grade_npk</td><td>Grade of the NPK complex fertilizer (N_P2O5_K2O)</td><td>single choice</td><td><span class="tag t2">LCAS, edited</span></td></tr><tr class="grp"><td colspan="4">10 Irrigation</td></tr><tr><td class="var">access_to_irrgation</td><td>Do you have access to irrigation for the largest [plot] of [crop]?</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">irrigation_done</td><td>Did you irrigate your largest [plot] [crop] plot?</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">source_of_irrigation</td><td>Source of irrigation for [plot] for [crop] (Select all that apply)</td><td>multiple choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">irrigation_times</td><td>Number of irrigations applied after crop establishment in [plot] for [crop] (Select one)</td><td>single choice</td><td><span class="tag t2">LCAS, edited</span></td></tr><tr><td class="var">constraint_factor</td><td>If [crop] was not irrigated when required, why? (Select all that apply)</td><td>multiple choice</td><td><span class="tag t1">LCAS</span></td></tr><tr class="grp"><td colspan="4">11 Production constraints</td></tr><tr><td class="var">face_drought</td><td>Did your [crop] crop face drought stress? (in [plot])</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">drought_growth_stage</td><td>In which growth stage(s) did drought affect the crop? (in [plot]) (Select all that apply)</td><td>multiple choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">drought_severity</td><td>How severe was the drought stress?</td><td>single choice</td><td><span class="tag t3">LCAS dataset</span></td></tr><tr><td class="var">flood_stress</td><td>Did your [crop] crop face flood stress? (in [plot])</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">flood_growth_stage</td><td>In which growth stage(s) did flood affect the crop? (in [plot]) (Select all that apply)</td><td>multiple choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">flood_severity</td><td>How severe was the flood stress?</td><td>single choice</td><td><span class="tag t3">LCAS dataset</span></td></tr><tr><td class="var">weed_density</td><td>Weed pressure in the largest [crop] plot this season</td><td>single choice</td><td><span class="tag t3">LCAS dataset</span></td></tr><tr><td class="var">insect_severity</td><td>Insect damage in the largest [crop] plot this season</td><td>single choice</td><td><span class="tag t3">LCAS dataset</span></td></tr><tr><td class="var">disease_severity</td><td>Disease damage in the largest [crop] plot this season</td><td>single choice</td><td><span class="tag t3">LCAS dataset</span></td></tr><tr><td class="var">insecticide_applied</td><td>Were insecticides applied in the largest [plot] [crop]?</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">pesticide_applied</td><td>Were pesticides applied in [plot] for disease control for [crop]?</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">lodging_perc</td><td>Percentage of crop that lodged (%) in [plot]</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr class="grp"><td colspan="4">12 Weed and pest control</td></tr><tr><td class="var">herbicide_applied</td><td>Did you apply herbicide for [crop]?</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">herbicide_times_applied</td><td>How many times did you apply herbicide in [plot]?</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">manual_weeding_times</td><td>How many times did you do manual weeding in [plot]?</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr class="grp"><td colspan="4">13 Harvest</td></tr><tr><td class="var">harvest_date</td><td>Harvest date of [crop] in [plot]</td><td>date</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">harvest_date_calc</td><td>Calculated in the form</td><td>calculate</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">harvest_days</td><td>Calculated in the form</td><td>calculate</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">harvest_method</td><td>Harvesting method of [crop] in [plot]</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">crop_residue</td><td>[crop] crop residue was-</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">total_production_lp</td><td>Total [crop] yield from [plot] in QUINTAL (self-reported)</td><td>decimal</td><td><span class="tag t2">LCAS, edited</span></td></tr><tr><td class="var">qunital_per_acre</td><td>Calculated in the form</td><td>calculate</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">ton_per_hc</td><td>Calculated in the form</td><td>calculate</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">avg_farm_gate_price</td><td>What was the farm gate price per quintal for [crop] at the time of harvest? (Rs / Taka per quintal)</td><td>decimal</td><td><span class="tag t1">LCAS</span></td></tr><tr><td class="var">production_compare_5_years</td><td>How is the production compared of [crop] to the last five years?</td><td>single choice</td><td><span class="tag t1">LCAS</span></td></tr><tr class="grp"><td colspan="4">15 Technology adoption</td></tr><tr><td class="var">new_practices</td><td>Did you use new practices for surveyed crop management this season? (Select all that apply)</td><td>multiple choice</td><td><span class="tag t1">LCAS</span></td></tr><tr class="grp"><td colspan="4">LCAS-APT</td></tr><tr><td class="var">apt_main_constraint</td><td>In the farmer&#x27;s own view, what was the single most important factor limiting [crop] yield on this plot this season?</td><td>single choice</td><td><span class="tag t4">New</span></td></tr><tr><td class="var">apt_support_wanted</td><td>Which kind of support would help the farmer most for the next [crop] crop?</td><td>single choice</td><td><span class="tag t4">New</span></td></tr><tr class="grp"><td colspan="4">18 Geolocation</td></tr><tr><td class="var">gps</td><td>GPS from the center of the [plot] for [crop]</td><td>GPS point</td><td><span class="tag t2">LCAS, edited</span></td></tr></tbody></table>
+</section>
+
+<div class="back" style="break-before:page; break-after:auto">
+  <img class="art" src="images/plots_to_priorities_print.jpg" alt="">
+  <div class="inner">
+    <img class="lockup" src="brand/cgiar-sustainable-farming-lockup.png" alt="CGIAR Sustainable Farming">
+    <p>The CGIAR Sustainable Farming Science Program integrates agronomic practices, plant health innovations and farming-system approaches to raise productivity and profitability on smallholder farms while using water and fertilizer more efficiently.</p>
+    <p><a href="https://www.cgiar.org">www.cgiar.org</a></p>
+    <p style="font-size:8pt; margin-top:8mm; color:#b9cdc5">© 2026 CIMMYT and IRRI. Licensed under CC BY 4.0. Illustrations generated with AI.</p>
+  </div>
+</div>
+</body></html>

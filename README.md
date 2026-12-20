@@ -15,7 +15,8 @@ A lean, standardized farm survey form, an R pipeline that turns its data into ra
 | `.claude/skills/lcas-apt/SKILL.md` | The AI skill. Loaded automatically when this folder is opened in Claude Code. |
 | `examples/lean_export_sample.csv` | 600 public LCAS records in the lean export layout, for testing. |
 | `outputs/demo_india_rice_2017_18/` | A full run on the public India rice dataset (15,212 plots). |
-| [Deliverable report](https://claude.ai/artifact/8BJSqSfUSJsNsyzyF2t1Qm) | The short report on the form, pipeline, skill and demonstration. |
+| `report/LCAS-APT_technical_report.pdf` | The technical report for CGSpace (14 pages). Rebuild with `python report/make_pdf.py`. Brand notes are in `report/brand/README.md`. |
+| [Short report](https://claude.ai/artifact/8BJSqSfUSJsNsyzyF2t1Qm) | An earlier 2-3 page version as an editable doc. |
 
 ## Collect data
 
