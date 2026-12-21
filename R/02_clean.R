@@ -9,6 +9,9 @@ suppressPackageStartupMessages({
 })
 
 SPATIAL <- c("latitude", "longitude", "altitude", "accuracy")
+# read from the standard template or calculated at import; not questions in the rapid form
+IMPORT_EXTRA <- c("total_tsp_applied", "total_npks_applied", "grade_npks", "grainYield_tonPerHa")
+IMPORT_EXTRA_NUM <- c("total_tsp_applied", "total_npks_applied", "grainYield_tonPerHa")
 
 lcas_clean <- function(d, dict) {
   qc <- list()
@@ -25,7 +28,7 @@ lcas_clean <- function(d, dict) {
     log_qc("variable missing from file", v, n0, "analysis continues without it")
     d[[v]] <- NA
   }
-  d <- d[, intersect(c(expected, SPATIAL, "collection_date"), names(d)), drop = FALSE]
+  d <- d[, intersect(c(expected, SPATIAL, IMPORT_EXTRA, "collection_date"), names(d)), drop = FALSE]
 
   # 2. consent and duplicates ----------------------------------------------
   no_consent <- !is.na(d$consent) & d$consent != "yes"
@@ -38,7 +41,7 @@ lcas_clean <- function(d, dict) {
   # 3. types ----------------------------------------------------------------
   num_vars <- intersect(dict$name[dict$type %in% c("decimal", "integer")], names(d))
   num_vars <- union(num_vars, intersect(c("irrigation_times", "herbicide_times_applied", "manual_weeding_times",
-                                          "lodging_perc", SPATIAL), names(d)))
+                                          "lodging_perc", SPATIAL, IMPORT_EXTRA_NUM), names(d)))
   for (v in num_vars) {
     before <- sum(!is.na(d[[v]]))
     d[[v]] <- suppressWarnings(as.numeric(as.character(d[[v]])))

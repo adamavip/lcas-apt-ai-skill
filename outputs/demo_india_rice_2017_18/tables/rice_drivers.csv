@@ -1,30 +1,30 @@
 variable,factor,kind,importance,typical_level,best_level,expected_gain_t_ha,share_at_best_pct
-irrigations,Number of irrigations,management,0.3597407351525842,3,10,0.35786925183283014,14.438819120257742
-n_kg_ha,Nitrogen rate (kg N/ha),management,0.15018962185428714,119.6,172,0.07739576631059464,10.092708264843186
-k2o_kg_ha,Potassium rate (kg K2O/ha),management,0.09402217239058772,11.9,65.2,0.07381052973092395,10.165033861529357
-p2o5_kg_ha,Phosphorus rate (kg P2O5/ha),management,0.1267624805666574,50,79.1,0.07105745710072409,10.020382668157012
-seed_rate_kg_ha,Seed rate (kg/ha),management,0.21825360804323102,27.2,11.9,0.06123133342800102,10.493786573739234
-pesticide_applied,Fungicide or other pesticide applied,management,0.05988350160545007,no,yes,0.04110381160917509,25.123282267078707
-herbicide_applied,Herbicide applied,management,0.10339989648262148,no,yes,0.037920070145725404,43.908212242751006
-seed_source,Seed source,management,0.05155786603934442,PvtSeedDealer,GovernmentKVKSAU,0.03550321134468426,4.517062265763692
-sowing_dev_days,Sowing or transplanting date (days from state median),management,0.08728251512471924,0,-7,0.03324878865126468,25.096982050101914
-insecticide_applied,Insecticide applied,management,0.05141724835293083,no,yes,0.032442646094613004,38.49036754553225
-establishment,Crop establishment method,management,0.0261819143229101,"Transplanted, random or machine",Transplanted in lines,0.030697695630651722,6.548754027220724
-previous_crop,Previous crop,management,0.11016343909083014,Wheat,Rice,0.023772370903892615,7.212834505884673
-zinc_applied,Zinc sulphate applied,management,0.016028569221487765,no,yes,0.01995334169733365,17.91044776119403
-manual_weedings,Number of manual weedings,management,0.04128128659716374,1,2,0.00852185420691498,27.7730291274903
-fym_applied,Farmyard manure applied,management,0.027215415528599705,no,no,-0.0012309828229035702,64.76428430534553
-variety_type,Variety type,management,0.05115817445349426,Improved,Hybrid,-0.009023092070552963,22.591886383062658
-soil_texture,Soil texture,context,0.016754990711145244,NA,NA,NA,NA
-drainage_class,Land type (drainage class),context,0.04052172836575814,NA,NA,NA,NA
-soil_perception,Farmer's rating of soil quality,context,0.010442725827553043,NA,NA,NA,NA
-access_to_irrgation,Access to irrigation,context,0.043647848928214855,NA,NA,NA,NA
-plot_area_ha,Plot size (ha),context,0.11598560345084524,NA,NA,NA,NA
-edu,Farmer's education,context,0.014869321261510382,NA,NA,NA,NA
-sex,Farmer's gender,context,6.90651552011873e-4,NA,NA,NA,NA
-c_drought,Drought stress reported,context,0.14466301420219252,NA,NA,NA,NA
-c_flood,Flood stress reported,context,0.0539888980986608,NA,NA,NA,NA
-ADM1,State or province,context,0.43446006537304416,NA,NA,NA,NA
-harvest_year,Harvest year,context,0.12357637821666052,NA,NA,NA,NA
-latitude,Latitude,context,0.6248057707210626,NA,NA,NA,NA
-longitude,Longitude,context,0.5893005943657399,NA,NA,NA,NA
+irrigations,Number of irrigations,management,0.35635569133855777,3,10,0.3620948451353705,14.438819120257742
+n_rate,Nitrogen rate (kg N/ha),management,0.15343288019381693,119.6,173.5,0.08212829760019691,10.033532776645407
+p_rate,Phosphorus rate (kg P2O5/ha),management,0.1363083746086726,50,81.5,0.0721742683659885,10.033532776645407
+k_rate,Potassium rate (kg K2O/ha),management,0.09569478010378411,11.9,65.2,0.06882966876490926,10.191334078506149
+seed_rate_kg_ha,Seed rate (kg/ha),management,0.22121321454298948,27.2,11.9,0.06507516971999561,10.493786573739234
+pesticide_applied,Fungicide or other pesticide applied,management,0.05876478264766203,no,yes,0.04334755041895022,25.123282267078707
+seed_source,Seed source,management,0.051206099390466275,PvtSeedDealer,GovernmentKVKSAU,0.03550228967134217,4.517062265763692
+herbicide_applied,Herbicide applied,management,0.10120904443349198,no,yes,0.03484812784096114,43.908212242751006
+insecticide_applied,Insecticide applied,management,0.04984688700498578,no,yes,0.031134469195732706,38.49036754553225
+establishment,Crop establishment method,management,0.02677816571886676,"Transplanted, random or machine",Transplanted in lines,0.030415588329751664,6.548754027220724
+sowing_dev_days,Sowing or transplanting date (days from state median),management,0.08907631106534691,0,-7,0.030077364480160185,25.096982050101914
+previous_crop,Previous crop,management,0.10942267801186048,Wheat,Rice,0.02108384204707292,7.212834505884673
+zinc_applied,Zinc sulphate applied,management,0.015891471546557585,no,yes,0.015414791949288187,17.91044776119403
+manual_weedings,Number of manual weedings,management,0.04005745826306682,1,2,0.009656522110149446,27.7730291274903
+fym_applied,Farmyard manure applied,management,0.026386043817839756,no,no,-9.733549096635485e-4,64.76428430534553
+variety_type,Variety type,management,0.05148303243370128,Improved,Improved,-0.007725786130309942,71.86534288907883
+soil_texture,Soil texture,context,0.017190195914244408,NA,NA,NA,NA
+drainage_class,Land type (drainage class),context,0.04079771675343338,NA,NA,NA,NA
+soil_perception,Farmer's rating of soil quality,context,0.010024403694841113,NA,NA,NA,NA
+access_to_irrgation,Access to irrigation,context,0.042263801258590104,NA,NA,NA,NA
+surveyed_plot_ha,Plot size (ha),context,0.12140279047335699,NA,NA,NA,NA
+edu,Farmer's education,context,0.016258688942792702,NA,NA,NA,NA
+sex,Farmer's gender,context,8.32344706201713e-4,NA,NA,NA,NA
+c_drought,Drought stress reported,context,0.1436422704857115,NA,NA,NA,NA
+c_flood,Flood stress reported,context,0.05344358520239634,NA,NA,NA,NA
+ADM1,State or province,context,0.43378921925466873,NA,NA,NA,NA
+harvest_year,Harvest year,context,0.12334380064802494,NA,NA,NA,NA
+latitude,Latitude,context,0.6291547974803102,NA,NA,NA,NA
+longitude,Longitude,context,0.5806902225513013,NA,NA,NA,NA

@@ -1,18 +1,24 @@
 #!/usr/bin/env Rscript
 # LCAS-APT rapid analytics pipeline
 #
-#   Rscript run_pipeline.R --input <export.csv|xlsx> --out <folder> [--legacy] [--min-n 100]
+#   Rscript run_pipeline.R --input <export.csv|xlsx> --out <folder> [--format auto] [--crop Rice] [--min-n 100]
 #
-#   --input    KoboToolbox / ODK export of the LCAS-APT lean form, or with
-#              --legacy a public LCAS harmonized file (data/india_rice_17_18.csv)
+#   --input    KoboToolbox / ODK export, csv or xlsx
 #   --out      folder for outputs (created if needed)
-#   --legacy   map legacy LCAS column names onto the lean schema first
+#   --format   auto (default, from the column names), or one of
+#                standard    the LCAS-APT standard XLSForm template, a form
+#                            built from its modules, or the rapid form in form/
+#                harmonized  a public LCAS harmonized file (india_rice_17_18.csv)
+#                protocol    a form that uses the variable names of the
+#                            LCAS-APT Protocol Version 1 tables
+#   --crop     crop name, for protocol-name files that have no crop variable
+#   --legacy   same as --format harmonized
 #   --min-n    minimum plots with a valid yield to analyse a crop (default 100)
 #
 # Run it from the repository root. Needs: readr, readxl, dplyr, stringr,
 # ranger, ggplot2, jsonlite.
 
-PIPELINE_VERSION <- "1.0.0"
+PIPELINE_VERSION <- "1.2.0"
 
 args <- commandArgs(trailingOnly = TRUE)
 get_arg <- function(flag, default = NULL) {
@@ -24,6 +30,9 @@ get_arg <- function(flag, default = NULL) {
 input <- get_arg("--input")
 out_dir <- get_arg("--out", "outputs")
 legacy <- "--legacy" %in% args
+fmt <- get_arg("--format", if (legacy) "harmonized" else "auto")
+if (!fmt %in% c("auto", "standard", "harmonized", "protocol", "rapid", "legacy")) stop("--format must be auto, standard, harmonized or protocol")
+crop_arg <- get_arg("--crop")
 min_n <- as.integer(get_arg("--min-n", "100"))
 dict_path <- get_arg("--dictionary", file.path("form", "LCAS-APT_data_dictionary.csv"))
 if (is.null(input) || !file.exists(input)) stop("Give an existing file with --input")
@@ -34,9 +43,12 @@ for (f in sprintf("R/%s.R", c("01_import", "02_clean", "03_derive", "04_prioriti
 dict <- readr::read_csv(dict_path, show_col_types = FALSE)
 
 message("1/5 import")
-raw <- lcas_import(input, legacy = legacy)
+raw <- lcas_import(input, format = fmt, crop = crop_arg)
+fmt <- attr(raw, "source_format")
+message("    read as: ", fmt)
 message("2/5 clean")
 cl <- lcas_clean(raw, dict)
+if (!is.null(attr(raw, "import_log"))) cl$qc <- dplyr::bind_rows(cl$qc[1, ], attr(raw, "import_log"), cl$qc[-1, ])
 message("3/5 derive")
 dv <- lcas_derive(cl$data, cl$qc)
 d <- dv$data
@@ -49,7 +61,8 @@ results <- lapply(crops, function(cr) { message("    ", cr); lcas_prioritize(d, 
 
 message("5/5 report")
 meta <- list(
-  input_file = basename(input), source_format = if (legacy) "legacy LCAS harmonized file" else "LCAS-APT lean form export",
+  input_file = basename(input), source_format = c(standard = "LCAS-APT standard template or rapid form export",
+                    harmonized = "LCAS harmonized dataset", protocol = "form with LCAS-APT Protocol v1 variable names")[[fmt]],
   run_date = format(Sys.Date()), pipeline_version = PIPELINE_VERSION, r_version = R.version.string,
   n_received = nrow(raw), n_kept = nrow(d), crops = crops, min_n = min_n
 )

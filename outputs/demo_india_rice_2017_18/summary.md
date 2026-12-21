@@ -3,7 +3,7 @@
 - Input file: `india_rice_17_18.csv`
 - Run date: 2026-12-20
 - Records received: 15212; kept after checks: 15212
-- Pipeline version: 1.0.0
+- Pipeline version: 1.2.0
 
 This file lists numbers only. Interpretation is left to the analyst or the LCAS-APT skill.
 
@@ -12,6 +12,8 @@ This file lists numbers only. Interpretation is left to the analyst or the LCAS-
 | check | variable | n_records | action |
 |---|---|---|---|
 | records received | - | 15212 | none |
+| stored fertilizer total differs from the sum of applications | total_urea_applied | 4 | sum of applications used |
+| stored fertilizer total differs from the sum of applications | total_dap_applied | 6 | sum of applications used |
 | variable missing from file | planting_date_dsr | 15212 | analysis continues without it |
 | variable missing from file | harvest_date_calc | 15212 | analysis continues without it |
 | variable missing from file | apt_main_constraint | 15212 | analysis continues without it |
@@ -33,11 +35,12 @@ This file lists numbers only. Interpretation is left to the analyst or the LCAS-
 | crop duration outside 60 to 240 days | harvest_date | 79 | both dates set to missing |
 | GPS accuracy worse than 50 m | gps | 173 | kept, flagged |
 | records kept | - | 15212 | none |
-| yield outside plausible range for the crop | yield_t_ha | 3 | yield set to missing |
+| yield outside plausible range for the crop | yield_lp_t_ha | 3 | yield set to missing |
 | NPK applied but grade unknown | grade_npk | 173 | grade 12:32:16 assumed |
-| rate above 400 kg/ha | n_kg_ha | 18 | set to missing |
-| rate above 250 kg/ha | p2o5_kg_ha | 22 | set to missing |
-| rate above 250 kg/ha | k2o_kg_ha | 10 | set to missing |
+| NPKS applied but grade unknown | grade_npks | 7 | grade 20:20:0 assumed |
+| rate above 400 kg/ha | n_rate | 19 | set to missing |
+| rate above 250 kg/ha | p_rate | 23 | set to missing |
+| rate above 250 kg/ha | k_rate | 10 | set to missing |
 | sowing more than 90 days from the state median | sowing_dev_days | 179 | set to missing |
 
 ## Rice
@@ -62,38 +65,38 @@ Driver model: random forest on 15209 plots, out-of-bag R2 0.60, RMSE 0.87 t/ha.
 
 | factor | typical_level | best_level | expected_gain_t_ha | share_at_best_pct | importance |
 |---|---|---|---|---|---|
-| Number of irrigations | 3 | 10 | 0.358 | 14.439 | 0.360 |
-| Nitrogen rate (kg N/ha) | 119.6 | 172 | 0.077 | 10.093 | 0.150 |
-| Potassium rate (kg K2O/ha) | 11.9 | 65.2 | 0.074 | 10.165 | 0.094 |
-| Phosphorus rate (kg P2O5/ha) | 50 | 79.1 | 0.071 | 10.020 | 0.127 |
-| Seed rate (kg/ha) | 27.2 | 11.9 | 0.061 | 10.494 | 0.218 |
-| Fungicide or other pesticide applied | no | yes | 0.041 | 25.123 | 0.060 |
-| Herbicide applied | no | yes | 0.038 | 43.908 | 0.103 |
-| Seed source | PvtSeedDealer | GovernmentKVKSAU | 0.036 | 4.517 | 0.052 |
-| Sowing or transplanting date (days from state median) | 0 | -7 | 0.033 | 25.097 | 0.087 |
-| Insecticide applied | no | yes | 0.032 | 38.490 | 0.051 |
-| Crop establishment method | Transplanted, random or machine | Transplanted in lines | 0.031 | 6.549 | 0.026 |
-| Previous crop | Wheat | Rice | 0.024 | 7.213 | 0.110 |
-| Zinc sulphate applied | no | yes | 0.020 | 17.910 | 0.016 |
-| Number of manual weedings | 1 | 2 | 0.009 | 27.773 | 0.041 |
-| Farmyard manure applied | no | no | -0.001 | 64.764 | 0.027 |
-| Variety type | Improved | Hybrid | -0.009 | 22.592 | 0.051 |
+| Number of irrigations | 3 | 10 | 0.362 | 14.439 | 0.356 |
+| Nitrogen rate (kg N/ha) | 119.6 | 173.5 | 0.082 | 10.034 | 0.153 |
+| Phosphorus rate (kg P2O5/ha) | 50 | 81.5 | 0.072 | 10.034 | 0.136 |
+| Potassium rate (kg K2O/ha) | 11.9 | 65.2 | 0.069 | 10.191 | 0.096 |
+| Seed rate (kg/ha) | 27.2 | 11.9 | 0.065 | 10.494 | 0.221 |
+| Fungicide or other pesticide applied | no | yes | 0.043 | 25.123 | 0.059 |
+| Seed source | PvtSeedDealer | GovernmentKVKSAU | 0.036 | 4.517 | 0.051 |
+| Herbicide applied | no | yes | 0.035 | 43.908 | 0.101 |
+| Insecticide applied | no | yes | 0.031 | 38.490 | 0.050 |
+| Crop establishment method | Transplanted, random or machine | Transplanted in lines | 0.030 | 6.549 | 0.027 |
+| Sowing or transplanting date (days from state median) | 0 | -7 | 0.030 | 25.097 | 0.089 |
+| Previous crop | Wheat | Rice | 0.021 | 7.213 | 0.109 |
+| Zinc sulphate applied | no | yes | 0.015 | 17.910 | 0.016 |
+| Number of manual weedings | 1 | 2 | 0.010 | 27.773 | 0.040 |
+| Farmyard manure applied | no | no | -0.001 | 64.764 | 0.026 |
+| Variety type | Improved | Improved | -0.008 | 71.865 | 0.051 |
 
 ### Context factors, by importance in the model
 
 | factor | importance |
 |---|---|
-| Latitude | 0.625 |
-| Longitude | 0.589 |
+| Latitude | 0.629 |
+| Longitude | 0.581 |
 | State or province | 0.434 |
-| Drought stress reported | 0.145 |
-| Harvest year | 0.124 |
-| Plot size (ha) | 0.116 |
-| Flood stress reported | 0.054 |
-| Access to irrigation | 0.044 |
+| Drought stress reported | 0.144 |
+| Harvest year | 0.123 |
+| Plot size (ha) | 0.121 |
+| Flood stress reported | 0.053 |
+| Access to irrigation | 0.042 |
 | Land type (drainage class) | 0.041 |
 | Soil texture | 0.017 |
-| Farmer's education | 0.015 |
+| Farmer's education | 0.016 |
 | Farmer's rating of soil quality | 0.010 |
 | Farmer's gender | 0.001 |
 

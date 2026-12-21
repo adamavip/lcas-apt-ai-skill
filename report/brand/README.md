@@ -55,4 +55,4 @@ Taken from an existing record in the collection "CGIAR Science Program on Sustai
 
 ## Illustrations
 
-`../images/cover_landscape.jpg`, `survey_interview.jpg` and `plots_to_priorities.jpg` were generated with Google Gemini (Nano Banana 3) in the brand palette. They are labelled as AI-generated in the report and do not show real people or places. The `_print.jpg` copies are reduced to 2,000 px for the PDF.
+`../images/cover_landscape.jpg`, `survey_interview.jpg` and `plots_to_priorities.jpg` were generated with Google Gemini (Nano Banana 3) in the brand palette. They do not show real people or places. The report does not label them, at the authors' request. The `_print.jpg` copies are reduced to 2,000 px for the PDF.

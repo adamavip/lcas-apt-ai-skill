@@ -1,5 +1,7 @@
 check,variable,n_records,action
 records received,-,15212,none
+stored fertilizer total differs from the sum of applications,total_urea_applied,4,sum of applications used
+stored fertilizer total differs from the sum of applications,total_dap_applied,6,sum of applications used
 variable missing from file,planting_date_dsr,15212,analysis continues without it
 variable missing from file,harvest_date_calc,15212,analysis continues without it
 variable missing from file,apt_main_constraint,15212,analysis continues without it
@@ -21,9 +23,10 @@ code not in dictionary,crop_residue,8675,kept as recorded
 crop duration outside 60 to 240 days,harvest_date,79,both dates set to missing
 GPS accuracy worse than 50 m,gps,173,"kept, flagged"
 records kept,-,15212,none
-yield outside plausible range for the crop,yield_t_ha,3,yield set to missing
+yield outside plausible range for the crop,yield_lp_t_ha,3,yield set to missing
 NPK applied but grade unknown,grade_npk,173,grade 12:32:16 assumed
-rate above 400 kg/ha,n_kg_ha,18,set to missing
-rate above 250 kg/ha,p2o5_kg_ha,22,set to missing
-rate above 250 kg/ha,k2o_kg_ha,10,set to missing
+NPKS applied but grade unknown,grade_npks,7,grade 20:20:0 assumed
+rate above 400 kg/ha,n_rate,19,set to missing
+rate above 250 kg/ha,p_rate,23,set to missing
+rate above 250 kg/ha,k_rate,10,set to missing
 sowing more than 90 days from the state median,sowing_dev_days,179,set to missing

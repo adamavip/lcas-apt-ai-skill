@@ -1,0 +1,258 @@
+protocol_module_number,protocol_module,protocol_variable,read_by_pipeline,rapid_form_variable,status,note
+1,Demographics,name,no,,not in rapid form,Left out on purpose: personal data
+1,Demographics,gender,yes,sex,different name,
+1,Demographics,marital_status,no,,not in rapid form,
+1,Demographics,edu,yes,edu,same name,
+1,Demographics,mobile_number,no,,not in rapid form,Left out on purpose: personal data
+1,Demographics,hh_mem,no,,not in rapid form,
+1,Demographics,hh_mem_adult,no,,not in rapid form,
+1,Demographics,Hh_mem_female,no,,not in rapid form,
+2,Farm system and farm size,llu,yes,llu,same name,
+2,Farm system and farm size,slu,yes,,not in rapid form,The rapid form converts to acres
+2,Farm system and farm size,llu_to_slu,yes,local_to_acre,different name,"Local units per acre, not per hectare"
+2,Farm system and farm size,cultivated_cropland,yes,total_cultivated_land,different name,
+2,Farm system and farm size,crop_cultivated_cropland,yes,total_crop_cult_area,different name,
+2,Farm system and farm size,leased_in_cropland,no,,not in rapid form,
+2,Farm system and farm size,leased_out_cropland,no,,not in rapid form,
+2,Farm system and farm size,owned_cropland,no,,not in rapid form,
+2,Farm system and farm size,plot_number,no,,not in rapid form,
+2,Farm system and farm size,crops_cultivated,no,,not in rapid form,
+2,Farm system and farm size,Cattle_headcount,no,,not in rapid form,
+2,Farm system and farm size,Sheep_headcount,no,,not in rapid form,
+2,Farm system and farm size,Goat_headcount,no,,not in rapid form,
+2,Farm system and farm size,Pig_headcount,no,,not in rapid form,
+2,Farm system and farm size,Chicked_heacount,no,,not in rapid form,
+2,Farm system and farm size,Draught_headount,no,,not in rapid form,
+2,Farm system and farm size,Aquaculture,no,,not in rapid form,
+3,Transition tracking,Group_member,no,,not in rapid form,
+3,Transition tracking,Training_participate,no,,not in rapid form,
+3,Transition tracking,Mobile_advisory,no,,not in rapid form,
+4,Location,plot_polygon,no,,not in rapid form,"The rapid form takes one GPS point, not the four corners"
+4,Location,latitude,yes,gps,collected in reduced form,"One GPS point, split into latitude and longitude at import"
+4,Location,longitude,yes,gps,collected in reduced form,"One GPS point, split into latitude and longitude at import"
+4,Location,ADM0,yes,country,different name,
+4,Location,ADM1,yes,ADM1,same name,
+4,Location,ADM2,yes,ADM2,same name,
+4,Location,ADM3,yes,ADM4,different name,Village. The rapid form uses ADM3 for the block and ADM4 for the village
+5,Crop cut,tagb_quad_1,no,,not in rapid form,
+5,Crop cut,grain_weight_quad_1,no,,not in rapid form,
+5,Crop cut,moist_quad_1,no,,not in rapid form,
+5,Crop cut,tagb_quad_2,no,,not in rapid form,
+5,Crop cut,grain_weight_quad_2,no,,not in rapid form,
+5,Crop cut,moist_quad_2,no,,not in rapid form,
+5,Crop cut,tagb_quad_3,no,,not in rapid form,
+5,Crop cut,grain_weight_quad_3,no,,not in rapid form,
+5,Crop cut,moist_quad_3,no,,not in rapid form,
+5,Crop cut,plant_n_quad_1,no,,not in rapid form,
+6,Plot characteristics,lp_area,yes,surveyed_plot,different name,
+6,Plot characteristics,lp_ownership,yes,ownership,different name,
+6,Plot characteristics,lp_worker,no,,not in rapid form,New in Version 1
+6,Plot characteristics,Lp_dec_maker,no,,not in rapid form,New in Version 1
+6,Plot characteristics,Lp_main_dec_decision,no,,not in rapid form,New in Version 1
+6,Plot characteristics,lp_walkdistance,no,,not in rapid form,
+6,Plot characteristics,lp_soil_texture,yes,soil_texture,different name,
+6,Plot characteristics,lp_soil_quality,yes,soil_perception,different name,
+6,Plot characteristics,lp_drainage_class,yes,drainage_class,different name,
+6,Plot characteristics,lp_crop_number,no,,not in rapid form,
+6,Plot characteristics,lp_prev_crop,yes,previous_crop,different name,
+6,Plot characteristics,lp_Intercrop,no,,not in rapid form,
+6,Plot characteristics,fallow_duration,no,,not in rapid form,
+6,Plot characteristics,"(fallow residue management, unnamed)",no,,not in rapid form,
+6,Plot characteristics,lp_prev_crop_hd,no,,not in rapid form,
+6,Plot characteristics,lp_prev_crop_tillage,no,,not in rapid form,
+6,Plot characteristics,lp_next_crop,no,,not in rapid form,
+6,Plot characteristics,plot_avg_drytime,no,,not in rapid form,
+6,Plot characteristics,"(plot wet enough for planting, unnamed)",no,,not in rapid form,
+7,Crop establishment,Planting_material,no,,not in rapid form,
+7,Crop establishment,variety_number,no,,not in rapid form,
+7,Crop establishment,variety_name,yes,variety_name,same name,
+7,Crop establishment,variety_type,yes,variety_type,same name,
+7,Crop establishment,ce_method,yes,ce_method,same name,
+7,Crop establishment,planting_date,yes,planting_date_dsr,different name,
+7,Crop establishment,planting_delay_reason,no,,not in rapid form,
+7,Crop establishment,seed_amount,yes,seed_amount,same name,
+7,Crop establishment,seed_source,yes,seed_source,same name,
+7,Crop establishment,seed_price,no,,not in rapid form,
+7,Crop establishment,line_distance,no,,not in rapid form,
+8,Inorganic fertilizer,Fert_app_number,yes,,not in rapid form,
+8,Inorganic fertilizer,fertilizer_names,no,,not in rapid form,The rapid form asks yes or no (apply_minfert)
+8,Inorganic fertilizer,dap_basal,yes,total_dap_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,dap_td1,yes,total_dap_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,dap_td2,yes,total_dap_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,dap_td3,yes,total_dap_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,npk_basal,yes,total_npk_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,npk_td1,yes,total_npk_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,npk_td2,yes,total_npk_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,npk_td3,yes,total_npk_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,urea_basal,yes,total_urea_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,urea_td1,yes,total_urea_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,urea_td2,yes,total_urea_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,urea_td3,yes,total_urea_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,npks_basal,yes,,not in rapid form,
+8,Inorganic fertilizer,npks_td1,yes,,not in rapid form,
+8,Inorganic fertilizer,npks_td2,yes,,not in rapid form,
+8,Inorganic fertilizer,npks_td3,yes,,not in rapid form,
+8,Inorganic fertilizer,mop_basal,yes,total_mop_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,mop_td1,yes,total_mop_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,mop_td2,yes,total_mop_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,mop_td3,yes,total_mop_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,ssp_basal,yes,total_ssp_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,ssp_td1,yes,total_ssp_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,ssp_td2,yes,total_ssp_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,ssp_td3,yes,total_ssp_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,tsp_basal,yes,,not in rapid form,
+8,Inorganic fertilizer,tsp_td1,yes,,not in rapid form,
+8,Inorganic fertilizer,tsp_td2,yes,,not in rapid form,
+8,Inorganic fertilizer,tsp_td3,yes,,not in rapid form,
+8,Inorganic fertilizer,zinc_basal,yes,total_znso4_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,zinc_td1,yes,total_znso4_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,zinc_td2,yes,total_znso4_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,zinc_td3,yes,total_znso4_applied,collected in reduced form,Asked as one season total
+8,Inorganic fertilizer,gypsum_basal,no,,not in rapid form,
+8,Inorganic fertilizer,gypsum_td1,no,,not in rapid form,
+8,Inorganic fertilizer,gypsum_td2,no,,not in rapid form,
+8,Inorganic fertilizer,gypsum_td3,no,,not in rapid form,
+8,Inorganic fertilizer,grade_N,yes,grade_npk,collected in reduced form,One list of common NPK grades
+8,Inorganic fertilizer,grade_P,yes,grade_npk,collected in reduced form,One list of common NPK grades
+8,Inorganic fertilizer,grade_K,yes,grade_npk,collected in reduced form,One list of common NPK grades
+8,Inorganic fertilizer,grade_S,no,,not in rapid form,
+8,Inorganic fertilizer,price_dap,no,,not in rapid form,
+8,Inorganic fertilizer,price_npk,no,,not in rapid form,
+8,Inorganic fertilizer,price_urea,no,,not in rapid form,
+8,Inorganic fertilizer,price_npks,no,,not in rapid form,
+8,Inorganic fertilizer,price_mop,no,,not in rapid form,
+8,Inorganic fertilizer,price_ssp,no,,not in rapid form,
+8,Inorganic fertilizer,price_tsp,no,,not in rapid form,
+8,Inorganic fertilizer,price_zinc,no,,not in rapid form,
+8,Inorganic fertilizer,price_gypsum,no,,not in rapid form,
+8,Inorganic fertilizer,"(date of each application, unnamed)",no,,not in rapid form,
+8,Inorganic fertilizer,fert_timely_available,no,,not in rapid form,
+8,Inorganic fertilizer,avg_fert_delay,no,,not in rapid form,
+9,Organic fertilizer,fym_applied,yes,fym_applied,same name,
+9,Organic fertilizer,fym_reason_no,no,,not in rapid form,
+9,Organic fertilizer,fym_number,no,,not in rapid form,The rapid form asks the quantity (fym_applied_qty)
+10,Irrigation,irr_applied,yes,irrigation_done,different name,
+10,Irrigation,irr_source,yes,source_of_irrigation,different name,
+10,Irrigation,irr_season,no,,not in rapid form,
+10,Irrigation,irr_number,yes,irrigation_times,different name,
+10,Irrigation,pump_use,no,,not in rapid form,
+10,Irrigation,pump_energy,no,,not in rapid form,
+10,Irrigation,pump_hp,no,,not in rapid form,
+10,Irrigation,"(pump rented or service, listed as well_depth)",no,,not in rapid form,
+10,Irrigation,well_depth,no,,not in rapid form,
+10,Irrigation,irrig_time,no,,not in rapid form,
+10,Irrigation,irr_cost_type,no,,not in rapid form,
+10,Irrigation,irr_cost,no,,not in rapid form,
+11,Weed and pest control,herb_number,yes,herbicide_times_applied,different name,
+11,Weed and pest control,herb1_name,no,,not in rapid form,
+11,Weed and pest control,herb1_das,no,,not in rapid form,
+11,Weed and pest control,herb2_name,no,,not in rapid form,
+11,Weed and pest control,herb2_das,no,,not in rapid form,
+11,Weed and pest control,herb_name3,no,,not in rapid form,
+11,Weed and pest control,herb3_das,no,,not in rapid form,
+11,Weed and pest control,weeding_number,yes,manual_weeding_times,different name,
+11,Weed and pest control,man_weeding1_das,no,,not in rapid form,
+11,Weed and pest control,man_weeding2_das,no,,not in rapid form,
+11,Weed and pest control,man_weeding3_das,no,,not in rapid form,
+11,Weed and pest control,Pest_ctrl_number,no,,not in rapid form,
+11,Weed and pest control,Pest_ctrl_type,no,,not in rapid form,
+11,Weed and pest control,insecticide_apply,yes,insecticide_applied,different name,
+11,Weed and pest control,insecticide_name,no,,not in rapid form,
+11,Weed and pest control,Disease_ctrl_number,no,,not in rapid form,
+11,Weed and pest control,Disease_ctrl_type,no,,not in rapid form,
+11,Weed and pest control,pesticide_apply,yes,pesticide_applied,different name,
+11,Weed and pest control,pesticide_name,no,,not in rapid form,
+12,Production constraints,drought_severity,yes,drought_severity,same name,
+12,Production constraints,flood_severity,yes,flood_severity,same name,
+12,Production constraints,insect_severity,yes,insect_severity,same name,
+12,Production constraints,disease_severity,yes,disease_severity,same name,
+12,Production constraints,pest_severity,no,,not in rapid form,
+12,Production constraints,lodging_perc,yes,lodging_perc,same name,
+12,Production constraints,heat_severity,no,,not in rapid form,
+13,Harvest,harvest_date,yes,harvest_date,same name,
+13,Harvest,harvest_method,yes,harvest_method,same name,
+13,Harvest,crop_residue,no,crop_residue,same name,
+13,Harvest,threshing_method,no,,not in rapid form,
+13,Harvest,lp_production,yes,total_production_lp,different name,Asked in quintals
+13,Harvest,yield_5year_compare,yes,production_compare_5_years,different name,
+14,Market,total_crop_production,no,,not in rapid form,
+14,Market,ag_income_share,no,,not in rapid form,
+14,Market,crop_income_share,no,,not in rapid form,
+14,Market,market_distance,no,,not in rapid form,
+14,Market,farm_gate_price,yes,avg_farm_gate_price,different name,
+14,Market,Off_farm_income_sources,no,,not in rapid form,
+O1,Optional: household assets,asset_ownership,no,,not in rapid form,
+O2,Optional: food security,FIES_1,no,,not in rapid form,
+O2,Optional: food security,FIES_2,no,,not in rapid form,
+O2,Optional: food security,FIES_3,no,,not in rapid form,
+O2,Optional: food security,FIES_4,no,,not in rapid form,
+O2,Optional: food security,FIES_5,no,,not in rapid form,
+O2,Optional: food security,FIES_6,no,,not in rapid form,
+O2,Optional: food security,FIES_7,no,,not in rapid form,
+O2,Optional: food security,FIES_8,no,,not in rapid form,
+O3,Optional: water security,water_sec_1,no,,not in rapid form,
+O3,Optional: water security,water_sec_2,no,,not in rapid form,
+O3,Optional: water security,water_sec_3,no,,not in rapid form,
+O3,Optional: water security,water_sec_4,no,,not in rapid form,
+O3,Optional: water security,water_sec_5,no,,not in rapid form,
+O3,Optional: water security,water_sec_6,no,,not in rapid form,
+O3,Optional: water security,water_sec_7,no,,not in rapid form,
+O3,Optional: water security,water_sec_8,no,,not in rapid form,
+O3,Optional: water security,water_sec_9,no,,not in rapid form,
+O3,Optional: water security,water_sec_10,no,,not in rapid form,
+O3,Optional: water security,water_sec_11,no,,not in rapid form,
+O3,Optional: water security,water_sec_12,no,,not in rapid form,
+O3,Optional: water security,water_sec_13,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_seed_quality,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_fert_quality,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_seeds_availability,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_fert_availability,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_sickness_people,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_sickness_animals,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_late_onset_rainfall,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_little_rainfall,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_much_rainfall,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_dry_spells,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_irrigation_shortage,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_irrigation_equipment,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_soil_erosion,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_diseases,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_pests,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_damage_grazing,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_theft,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_input_prices,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_produce_prices,no,,not in rapid form,
+O4,Optional: climate risk and perception,worry_postharvest_loss,no,,not in rapid form,
+O4,Optional: climate risk and perception,climate_real,no,,not in rapid form,
+O4,Optional: climate risk and perception,climate_negative_impact,no,,not in rapid form,
+O4,Optional: climate risk and perception,climate_local_impact,no,,not in rapid form,
+O4,Optional: climate risk and perception,climate_long_time,no,,not in rapid form,
+O4,Optional: climate risk and perception,climate_local_change,no,,not in rapid form,
+O4,Optional: climate risk and perception,climate_rain_unpredictable,no,,not in rapid form,
+O4,Optional: climate risk and perception,climate_drought_often,no,,not in rapid form,
+O4,Optional: climate risk and perception,climate_dry_spells,no,,not in rapid form,
+O4,Optional: climate risk and perception,climate_floods_frequent,no,,not in rapid form,
+O4,Optional: climate risk and perception,climate_action_possible,no,,not in rapid form,
+O4,Optional: climate risk and perception,climate_adapt_willing,no,,not in rapid form,
+O4,Optional: climate risk and perception,climate_adapt_ability,no,,not in rapid form,
+O5,Optional: gender and youth,(separate ODK form),no,,not in rapid form,Run as its own survey
+,(not in protocol v1),,,consent,rapid form only,02 Survey metadata
+,(not in protocol v1),,,ADM3,rapid form only,03 Location
+,(not in protocol v1),,,crop_name,rapid form only,05 Respondent
+,(not in protocol v1),,,survey_season,rapid form only,05 Respondent
+,(not in protocol v1),,,harvest_year,rapid form only,05 Respondent
+,(not in protocol v1),,,variety_name_other,rapid form only,07 Site characteristics and crop establishment
+,(not in protocol v1),,,land_prep_method,rapid form only,07 Site characteristics and crop establishment
+,(not in protocol v1),,,fym_applied_qty,rapid form only,08 Fertility management
+,(not in protocol v1),,,apply_minfert,rapid form only,08 Fertility management
+,(not in protocol v1),,,access_to_irrgation,rapid form only,10 Irrigation
+,(not in protocol v1),,,constraint_factor,rapid form only,10 Irrigation
+,(not in protocol v1),,,face_drought,rapid form only,11 Production constraints
+,(not in protocol v1),,,drought_growth_stage,rapid form only,11 Production constraints
+,(not in protocol v1),,,flood_stress,rapid form only,11 Production constraints
+,(not in protocol v1),,,flood_growth_stage,rapid form only,11 Production constraints
+,(not in protocol v1),,,weed_density,rapid form only,11 Production constraints
+,(not in protocol v1),,,herbicide_applied,rapid form only,12 Weed and pest control
+,(not in protocol v1),,,new_practices,rapid form only,15 Technology adoption
+,(not in protocol v1),,,apt_main_constraint,rapid form only,LCAS-APT
+,(not in protocol v1),,,apt_support_wanted,rapid form only,LCAS-APT

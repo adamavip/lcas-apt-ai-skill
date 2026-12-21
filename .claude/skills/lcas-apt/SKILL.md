@@ -1,55 +1,59 @@
 ---
 name: lcas-apt
-description: Run the LCAS-APT (Landscape Crop Assessment Survey - Agronomy Prioritization Tool) workflow. Use when someone has, or wants to collect, LCAS or LCAS-APT farm survey data and asks to adapt the lean XLSForm for a new crop or country, check a KoboToolbox/ODK export, run the R analytics pipeline, or turn its results into agronomy priorities, a yield gap summary or a short brief. Also use for questions like "what limits rice yield in this district" when an LCAS dataset or an insights.json file is available.
+description: Run the LCAS-APT (Landscape Crop Assessment Survey - Agronomy Prioritization Tool) workflow. Use when someone has, or wants to collect, LCAS or LCAS-APT farm survey data and asks to check a KoboToolbox/ODK export, run the R analytics pipeline, turn its results into agronomy priorities, a yield gap summary or a short brief, or adapt the rapid XLSForm for a new crop or country. Also use for questions like "what limits rice yield in this district" when an LCAS dataset or an insights.json file is available.
 ---
 
 # LCAS-APT
 
-LCAS-APT is a lean version of the LCAS household crop survey plus an R pipeline that ranks what limits yield. You have three jobs: prepare the form, run the pipeline, and explain the results. The R scripts do all the arithmetic. You never compute, estimate or round your way to a number that is not in the pipeline outputs.
+LCAS-APT (Landscape Crop Assessment Survey and Agronomy Prioritization Tool) is defined by its protocol (Urfels et al., Version 1 in 2025, https://hdl.handle.net/10568/179281) and put to work on the LCAS-APT site (https://systems-agronomy.github.io/lcas-apt/): a standard XLSForm template of 18 modules, a variable dictionary, public datasets and an R toolbox. The standard survey is that template. This repository adds an R pipeline that takes an export of the template to ranked priorities, and this skill. It also holds an optional rapid form (69 questions, called the lean form in file names) that uses the template's names.
+
+You have three jobs: run the pipeline, explain the results, and help with the survey. The R scripts do all the arithmetic. You never compute, estimate or round your way to a number that is not in the pipeline outputs.
 
 ## What is in the repository
 
 | Path | What it is |
 |---|---|
-| `form/LCAS-APT_lean_form.xlsx` | The XLSForm (about 15 minutes per farmer). Upload to KoboToolbox or ODK Central. |
-| `form/LCAS-APT_data_dictionary.csv` | One row per variable: label, type, choice codes, source module, plausibility limits. |
-| `form/build_form.py` | Rebuilds both files from the LCAS module forms. Edit `SPEC` here, never the xlsx by hand. |
 | `run_pipeline.R`, `R/01..05_*.R` | Import, clean, derive, prioritize, report. |
+| `form/LCAS-APT_data_dictionary.csv` | The variables the pipeline works on: label, type, choice codes, source module, plausibility limits. |
+| `form/LCAS-APT_standard_template_crosswalk.csv` | Every variable of the standard template: its module, whether the pipeline reads it, whether the rapid form asks it. |
+| `form/LCAS-APT_protocol_v1_crosswalk.csv` | The variable names printed in the Protocol document, matched to the template's names. |
+| `examples/` | Test files in the standard-template, Protocol-name and rapid-form layouts. |
+| `form/LCAS-APT_lean_form.xlsx` | The optional rapid form. Upload to KoboToolbox or ODK Central. |
+| `form/build_form.py` | Rebuilds the rapid form and the dictionary from the LCAS module forms. Edit `SPEC` here, never the xlsx by hand. |
 | `outputs/<run>/insights.json` | All results of a run, with units and caveats. Your only source of numbers. |
 | `outputs/<run>/summary.md`, `tables/`, `figures/`, `qc_log.csv` | The same results as tables and charts. |
 
-## Job 1: prepare or adapt the form
-
-1. Ask which crop(s), country and admin levels the survey covers, if not stated.
-2. Keep every existing variable `name` and choice code. They match full LCAS and the public harmonized data, which is what lets new data be pooled with the old. Change labels and hints freely.
-3. To add a country, add its rows to the `country`, `state`, `district` and `subDistrict` choice lists with the same `filter` column logic. To add a crop, add it to the `crop` list and add crop-filtered rows to `season`, `variety`, `varType`, `cropEst` and `LandPrep`.
-4. New questions get the prefix `apt_` and a row in `SPEC` with source `APT`. Push back on additions: each one costs interview time. The form should stay under 20 minutes.
-5. Rebuild and validate:
-   ```
-   python form/build_form.py <LCAS Modules folder> form
-   python -m pyxform.xls2xform form/LCAS-APT_lean_form.xlsx form/check.xml
-   ```
-   The builder stops if a question refers to a variable that is not in the form. Fix the cause; do not delete the check.
-
-## Job 2: run the pipeline
+## Job 1: run the pipeline
 
 ```
 Rscript run_pipeline.R --input <export.csv or .xlsx> --out outputs/<run name>
 ```
 
-Add `--legacy` for public LCAS harmonized files such as `india_rice_17_18.csv`. Use `--min-n` to change the minimum number of plots per crop (default 100; do not go below 60).
+The pipeline recognises the input from its column names and prints what it found ("read as: standard", "harmonized" or "protocol"):
+
+- `standard`: an export of the standard template, of a form built from its modules, or of the rapid form. Nothing is renamed. Group paths are stripped, the GPS point (named `longitude` in the template, `gps` in the rapid form) is split, the NPK grade is built from `grade_N`, `grade_P`, `grade_K`, and fertilizer is summed across planting and three top-dressings.
+- `harmonized`: a public LCAS harmonized file such as `india_rice_17_18.csv`.
+- `protocol`: a form that uses the names printed in the Protocol document (`lp_area`, `lp_production`, `llu_to_slu`). Names are mapped and units converted. If the file has no crop variable, add `--crop Rice` (or the crop surveyed).
+
+Use `--format` to force one of these if the guess is wrong. Use `--min-n` to change the minimum number of plots per crop (default 100; do not go below 60).
 
 Before interpreting anything, read `qc_log.csv`:
 
 - If more than 20% of records lost their yield, area or dates, stop and report that first. The usual causes are a wrong land-unit conversion (`local_to_acre`) or production entered in kg instead of quintal.
-- "variable missing from file" for many variables means the export is not from this form. Ask what it is.
-- "code not in dictionary" on a `--legacy` run is expected, because older forms used other codes.
+- "stored fertilizer total differs from the sum of applications" is expected on template exports: the template's formula for `total_urea_applied` adds `td3_amt_npk` where urea is meant. The pipeline uses the sum of the applications. Report how many records it touched.
+- On a protocol run, the first rows of the log list the conversions and assumptions made at import (hectare assumed, kilograms to quintals, no consent variable). Report them.
+- "variable missing from file" is expected for the severity questions and the two `apt_` questions on template and harmonized runs: the template does not ask them. If nearly every variable is missing, the layout was guessed wrong. Ask what the file is.
+- "code not in dictionary" is expected on harmonized runs, where older surveys used other answer codes. The values are kept. Check that the crop establishment codes still make sense in the results.
+- The pipeline does not read costs, prices, household economics or the greenhouse gas module. Say so if asked for costs or profit.
+- Calculated variables in `analysis_data.csv` use the names of the site's R toolbox: `surveyed_plot_ha`, `yield_lp_t_ha`, `n_rate`, `p_rate`, `k_rate`.
+
+For downloading from a survey server, adding climate and soil data, anonymizing coordinates or combining surveys, point to the R toolbox on the LCAS-APT site. The pipeline does not do these.
 
 Never edit the data file to make a check pass. If records are wrong, say which and why, and let the survey team correct them at source.
 
-## Job 3: explain the results
+## Job 2: explain the results
 
-Read `insights.json`. Each crop has `yield_overall`, `yield_gap_by_state`, `yield_gap_by_district`, `drivers`, `model`, `constraints`, and, for lean-form data, `stated_constraint` and `stated_support`.
+Read `insights.json`. Each crop has `yield_overall`, `yield_gap_by_state`, `yield_gap_by_district`, `drivers`, `model`, `constraints`, and, when the data allow, `crop_cut` (reported against crop-cut yield on plots that have both) and, for rapid-form data, `stated_constraint` and `stated_support`.
 
 How to read the driver table:
 
@@ -65,7 +69,7 @@ Rules for every answer:
 2. Write about associations. Say "plots with more irrigations had higher yields", not "irrigation raises yield by". The survey cannot prove cause.
 3. Check each top factor against agronomy before recommending it. Flag results that are likely confounded: fungicide or insecticide use often marks better-resourced farmers; a "best" nitrogen rate above the regional recommendation is not advice to apply more.
 4. Where farmers' own stated constraint is available, set it beside the model ranking and point out where they agree and where they differ.
-5. Carry the caveats in `insights.json` into the output. Self-reported yield is always mentioned.
+5. Carry the caveats in `insights.json` into the output. Self-reported yield is always mentioned. If `crop_cut` is present, report the mean difference between reported and crop-cut yield.
 6. Do not extend results to districts, crops or seasons that are not in the data.
 
 ### The prioritization brief
@@ -77,6 +81,21 @@ When asked for a brief, write one page per crop in this order:
 3. **Top three to five priorities**: for each, the factor, the typical and best observed level, the expected gain, the share of plots already there, and one sentence of agronomic reading.
 4. **Stresses**: share of plots affected and the yield difference that goes with it.
 5. **What farmers say**: main constraint and support wanted, if collected.
-6. **Limits and next step**: what the data cannot show, and what would confirm the top priority (on-farm trial, crop cuts, a follow-up module from full LCAS).
+6. **Limits and next step**: what the data cannot show, and what would confirm the top priority (on-farm trial, crop cuts, the template's cropcut module).
 
 Plain language, no jargon the extension officer would not use, numbers to two significant figures. Embed `figures/<crop>_priorities.png` when the output format allows.
+
+## Job 3: help with the survey
+
+For a standard LCAS-APT survey, point people to the standard template on the LCAS-APT site (https://systems-agronomy.github.io/lcas-apt/downloads/forms/standard-template.xlsx) and its module pages. Do not present the rapid form as the standard: it has no crop cut, costs or prices, and it has not been used with farmers. Offer it only when the full survey is too long. To adapt the rapid form:
+
+1. Ask which crop(s), country and admin levels the survey covers, if not stated.
+2. Keep every existing variable `name` and choice code. They are the template's, and they match the public LCAS data, which is what lets new data be pooled with the old. Change labels and hints freely.
+3. To add a country, add its rows to the `country`, `state`, `district` and `subDistrict` choice lists with the same `filter` column logic. To add a crop, add it to the `crop` list and add crop-filtered rows to `season`, `variety`, `varType`, `cropEst` and `LandPrep`.
+4. New questions get the prefix `apt_` and a row in `SPEC` with source `APT`. Push back on additions: each one costs interview time. The form should stay under 20 minutes.
+5. Rebuild and validate:
+   ```
+   python form/build_form.py <LCAS Modules folder> form
+   python -m pyxform.xls2xform form/LCAS-APT_lean_form.xlsx form/check.xml
+   ```
+   The builder stops if a question refers to a variable that is not in the form. Fix the cause; do not delete the check.

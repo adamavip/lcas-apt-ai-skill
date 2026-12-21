@@ -1,4 +1,4 @@
-# Build a test file shaped like a KoboToolbox export of the lean form.
+# Build a test file shaped like a KoboToolbox export of the rapid form (the lean form in file names).
 # It re-uses real, anonymized records from the public LCAS India rice file
 # (Bihar, 2018) so that no data are invented. The two LCAS-APT extension
 # questions did not exist in 2018 and are left blank.
@@ -9,7 +9,7 @@ args <- commandArgs(trailingOnly = TRUE)
 source("R/01_import.R")
 dict <- readr::read_csv("form/LCAS-APT_data_dictionary.csv", show_col_types = FALSE)
 
-d <- lcas_import(args[1], legacy = TRUE)
+d <- lcas_import(args[1], format = "harmonized")
 d <- d[!is.na(d$ADM1) & d$ADM1 == "Bihar" & d$harvest_year == 2018, ]
 set.seed(1)
 d <- d[sample(nrow(d), 600), ]

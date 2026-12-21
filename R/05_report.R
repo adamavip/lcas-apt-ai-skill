@@ -116,6 +116,12 @@ summary_md <- function(meta, qc, results) {
       "### Context factors, by importance in the model", "",
       md_table(res$drivers %>% filter(kind == "context") %>% arrange(desc(importance)) %>% select(factor, importance), 3), "",
       "### Reported stresses", "", md_table(res$constraints), "")
+    if (!is.null(res$crop_cut)) {
+      cc <- res$crop_cut
+      L <- c(L, "### Reported and crop-cut yield", "",
+             sprintf("On %d plots with both, reported yield averaged %.2f t/ha and crop-cut yield %.2f t/ha (reported minus crop cut: %.2f t/ha).",
+                     cc$n, cc$mean_reported_t_ha, cc$mean_crop_cut_t_ha, cc$mean_difference_t_ha), "")
+    }
     if (!is.null(res$stated_constraint)) L <- c(L, "### Main constraint named by farmers", "", md_table(res$stated_constraint, 1), "")
     if (!is.null(res$stated_support)) L <- c(L, "### Support farmers ask for", "", md_table(res$stated_support, 1), "")
   }

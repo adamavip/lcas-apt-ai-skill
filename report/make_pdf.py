@@ -19,8 +19,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 HTML = ROOT / "report" / "LCAS-APT_technical_report.html"
 PDF = ROOT / "report" / "LCAS-APT_technical_report.pdf"
 TOC = ROOT / "report" / "toc_pages.json"
-HEADINGS = {"s1": "Why a lean version of LCAS", "s2": "The lean form", "s3": "The analytics pipeline", "s4": "The AI skill",
-            "s5": "Demonstration on public rice data", "s6": "Limits and next steps", "sa": "Variables in the lean form"}
+HEADINGS = {"s1": "Where this work fits in LCAS-APT", "s2": "The analytics pipeline", "s3": "The AI skill",
+            "s4": "Demonstration on public rice data", "s5": "An optional rapid form", "s6": "Limits and next steps",
+            "sa": "The pipeline's data dictionary"}
 BROWSERS = [r"C:\Program Files\Google\Chrome\Application\chrome.exe",
             r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
             r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
@@ -69,7 +70,7 @@ if section_pages() != pages:
 
 doc = pymupdf.open(PDF)
 doc.set_metadata({
-    "title": "LCAS-APT: a standardized lean data collection tool with a rapid analytics pipeline for AI-ready agronomy insights",
+    "title": "LCAS-APT analytics pipeline and AI skill: from a survey export to AI-ready agronomy priorities",
     "author": "Adama Ndour; Deo-Gratias Judrita Mawugnon Hougni; Anton Urfels; Vimbayi Grace Petrova Chimonyo",
     "subject": "CGIAR Sustainable Farming Science Program technical report",
     "keywords": "agronomy; surveys; yield gaps; data collection; artificial intelligence; rice; farming systems",

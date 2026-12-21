@@ -1,6 +1,8 @@
 # 03_derive.R
 # Add the calculated variables used for prioritization: area, yield, nutrient
-# rates, timing and simple management indicators.
+# rates, timing and simple management indicators. Area, yield and nutrient
+# rates carry the names of the LCAS R toolbox (surveyed_plot_ha, yield_lp_t_ha,
+# n_rate, p_rate, k_rate; rates are kg N, P2O5 and K2O per hectare).
 
 suppressPackageStartupMessages({
   library(dplyr)
@@ -11,8 +13,9 @@ ACRE_TO_HA <- 0.404686
 # plausible plot-level grain yield, t/ha (self-reported)
 YIELD_LIMITS <- list(Rice = c(0.3, 12), Wheat = c(0.3, 9), Maize = c(0.3, 14))
 
-# nutrient content of products, fraction of product weight (N, P2O5, K2O)
-NUTRIENTS <- list(urea = c(0.46, 0, 0), dap = c(0.18, 0.46, 0), mop = c(0, 0, 0.60), ssp = c(0, 0.16, 0))
+# nutrient content of products, fraction of product weight (N, P2O5, K2O),
+# as in the n_rate, p_rate and k_rate calculations of the LCAS standard template
+NUTRIENTS <- list(urea = c(0.46, 0, 0), dap = c(0.18, 0.46, 0), mop = c(0, 0, 0.60), ssp = c(0, 0.16, 0), tsp = c(0, 0.45, 0))
 
 parse_grade <- function(g) {
   m <- str_match(as.character(g), "(\\d+)[_\\-:. ]+(\\d+)[_\\-:. ]+(\\d+)")
@@ -25,35 +28,58 @@ lcas_derive <- function(d, qc = NULL) {
   }
   z <- function(x) ifelse(is.na(x), 0, x)
 
-  d$plot_area_ha <- d$surveyed_plot / d$local_to_acre * ACRE_TO_HA
-  d$yield_t_ha <- (d$total_production_lp * 0.1) / d$plot_area_ha     # 1 quintal = 0.1 t
-  d$yield_t_ha[!is.finite(d$yield_t_ha)] <- NA
+  d$surveyed_plot_ha <- d$surveyed_plot / d$local_to_acre * ACRE_TO_HA
+  d$yield_lp_t_ha <- (d$total_production_lp * 0.1) / d$surveyed_plot_ha     # 1 quintal = 0.1 t
+  d$yield_lp_t_ha[!is.finite(d$yield_lp_t_ha)] <- NA
 
   lim <- t(sapply(as.character(d$crop_name), function(cr) if (cr %in% names(YIELD_LIMITS)) YIELD_LIMITS[[cr]] else c(0.3, 15)))
-  bad <- !is.na(d$yield_t_ha) & (d$yield_t_ha < lim[, 1] | d$yield_t_ha > lim[, 2])
+  bad <- !is.na(d$yield_lp_t_ha) & (d$yield_lp_t_ha < lim[, 1] | d$yield_lp_t_ha > lim[, 2])
   if (any(bad)) {
-    add_qc("yield outside plausible range for the crop", "yield_t_ha", sum(bad), "yield set to missing")
-    d$yield_t_ha[bad] <- NA
+    add_qc("yield outside plausible range for the crop", "yield_lp_t_ha", sum(bad), "yield set to missing")
+    d$yield_lp_t_ha[bad] <- NA
+  }
+
+  # crop-cut yield, where the survey pulled it in (standard template, cropcut module)
+  if ("grainYield_tonPerHa" %in% names(d) && any(!is.na(d$grainYield_tonPerHa))) {
+    d$yield_cropcut_t_ha <- d$grainYield_tonPerHa
+    bad <- !is.na(d$yield_cropcut_t_ha) & (d$yield_cropcut_t_ha < lim[, 1] | d$yield_cropcut_t_ha > lim[, 2])
+    if (any(bad)) {
+      add_qc("crop-cut yield outside plausible range for the crop", "grainYield_tonPerHa", sum(bad), "crop-cut yield set to missing")
+      d$yield_cropcut_t_ha[bad] <- NA
+    }
   }
 
   # nutrients ---------------------------------------------------------------
-  kg <- function(f) z(d[[paste0("total_", f, "_applied")]])
+  kg <- function(f) {
+    v <- paste0("total_", f, "_applied")
+    if (v %in% names(d)) z(d[[v]]) else rep(0, nrow(d))
+  }
   grade <- parse_grade(d$grade_npk)
   npk_unknown <- kg("npk") > 0 & is.na(grade[, 1])
   if (any(npk_unknown)) {
     add_qc("NPK applied but grade unknown", "grade_npk", sum(npk_unknown), "grade 12:32:16 assumed")
     grade[npk_unknown, ] <- matrix(c(0.12, 0.32, 0.16), nrow = sum(npk_unknown), ncol = 3, byrow = TRUE)
   }
+  # NPKS: its own grade where recorded, otherwise the NPK grade, otherwise 20:20:0
+  grade_s <- if ("grade_npks" %in% names(d)) parse_grade(d$grade_npks) else matrix(NA_real_, nrow(d), 3)
+  from_npk <- is.na(grade_s[, 1]) & !is.na(parse_grade(d$grade_npk)[, 1])
+  grade_s[from_npk, ] <- grade[from_npk, ]
+  npks_unknown <- kg("npks") > 0 & is.na(grade_s[, 1])
+  if (any(npks_unknown)) {
+    add_qc("NPKS applied but grade unknown", "grade_npks", sum(npks_unknown), "grade 20:20:0 assumed")
+    grade_s[npks_unknown, ] <- matrix(c(0.20, 0.20, 0), nrow = sum(npks_unknown), ncol = 3, byrow = TRUE)
+  }
   grade[is.na(grade)] <- 0
+  grade_s[is.na(grade_s)] <- 0
   nut <- sapply(1:3, function(j) {
     kg("urea") * NUTRIENTS$urea[j] + kg("dap") * NUTRIENTS$dap[j] + kg("mop") * NUTRIENTS$mop[j] +
-      kg("ssp") * NUTRIENTS$ssp[j] + kg("npk") * grade[, j]
+      kg("ssp") * NUTRIENTS$ssp[j] + kg("tsp") * NUTRIENTS$tsp[j] + kg("npk") * grade[, j] + kg("npks") * grade_s[, j]
   })
-  d$n_kg_ha    <- nut[, 1] / d$plot_area_ha
-  d$p2o5_kg_ha <- nut[, 2] / d$plot_area_ha
-  d$k2o_kg_ha  <- nut[, 3] / d$plot_area_ha
-  for (v in c("n_kg_ha", "p2o5_kg_ha", "k2o_kg_ha")) {
-    cap <- c(n_kg_ha = 400, p2o5_kg_ha = 250, k2o_kg_ha = 250)[[v]]
+  d$n_rate    <- nut[, 1] / d$surveyed_plot_ha
+  d$p_rate <- nut[, 2] / d$surveyed_plot_ha
+  d$k_rate  <- nut[, 3] / d$surveyed_plot_ha
+  for (v in c("n_rate", "p_rate", "k_rate")) {
+    cap <- c(n_rate = 400, p_rate = 250, k_rate = 250)[[v]]
     bad <- !is.na(d[[v]]) & d[[v]] > cap
     if (any(bad)) {
       add_qc(sprintf("rate above %s kg/ha", cap), v, sum(bad), "set to missing")
@@ -77,7 +103,7 @@ lcas_derive <- function(d, qc = NULL) {
   }
 
   # management indicators ---------------------------------------------------
-  d$seed_rate_kg_ha <- d$seed_amount / d$plot_area_ha
+  d$seed_rate_kg_ha <- d$seed_amount / d$surveyed_plot_ha
   d$seed_rate_kg_ha[!is.na(d$seed_rate_kg_ha) & d$seed_rate_kg_ha > 400] <- NA
   d$irrigations <- ifelse(!is.na(d$irrigation_done) & d$irrigation_done == "no", 0, d$irrigation_times)
   d$herbicide_applied <- ifelse(is.na(d$herbicide_applied) & !is.na(d$herbicide_times_applied),

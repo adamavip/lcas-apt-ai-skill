@@ -3,7 +3,7 @@
 #   yield_gap    yield level and gap to the attainable yield, by area
 #   drivers      management and site factors ranked by their link with yield
 #   constraints  how common each stress is and the yield difference that goes with it
-#   stated       what farmers themselves name as the main constraint (lean form only)
+#   stated       what farmers themselves name as the main constraint (rapid form only)
 #
 # The driver ranking is a random forest on plot-level yield. For each
 # management factor it estimates the average yield change if every plot moved
@@ -19,9 +19,9 @@ suppressPackageStartupMessages({
 PREDICTORS <- tibble::tribble(
   ~variable,            ~label,                                   ~kind,
   "sowing_dev_days",    "Sowing or transplanting date (days from state median)", "management",
-  "n_kg_ha",            "Nitrogen rate (kg N/ha)",                "management",
-  "p2o5_kg_ha",         "Phosphorus rate (kg P2O5/ha)",           "management",
-  "k2o_kg_ha",          "Potassium rate (kg K2O/ha)",             "management",
+  "n_rate",            "Nitrogen rate (kg N/ha)",                "management",
+  "p_rate",         "Phosphorus rate (kg P2O5/ha)",           "management",
+  "k_rate",          "Potassium rate (kg K2O/ha)",             "management",
   "zinc_applied",       "Zinc sulphate applied",                  "management",
   "fym_applied",        "Farmyard manure applied",                "management",
   "irrigations",        "Number of irrigations",                  "management",
@@ -38,7 +38,7 @@ PREDICTORS <- tibble::tribble(
   "drainage_class",     "Land type (drainage class)",             "context",
   "soil_perception",    "Farmer's rating of soil quality",        "context",
   "access_to_irrgation", "Access to irrigation",                  "context",
-  "plot_area_ha",       "Plot size (ha)",                         "context",
+  "surveyed_plot_ha",       "Plot size (ha)",                         "context",
   "edu",                "Farmer's education",                     "context",
   "sex",                "Farmer's gender",                        "context",
   "c_drought",          "Drought stress reported",                "context",
@@ -65,10 +65,10 @@ fmt_level <- function(v) if (is.numeric(v)) format(round(v, 1), nsmall = 0, trim
 
 yield_gap_table <- function(d, by, min_n) {
   d %>%
-    filter(!is.na(yield_t_ha), !is.na(.data[[by]])) %>%
+    filter(!is.na(yield_lp_t_ha), !is.na(.data[[by]])) %>%
     group_by(area = .data[[by]]) %>%
-    summarise(n = n(), mean_yield = mean(yield_t_ha), median_yield = median(yield_t_ha),
-              attainable_yield = unname(quantile(yield_t_ha, 0.9)), .groups = "drop") %>%
+    summarise(n = n(), mean_yield = mean(yield_lp_t_ha), median_yield = median(yield_lp_t_ha),
+              attainable_yield = unname(quantile(yield_lp_t_ha, 0.9)), .groups = "drop") %>%
     filter(n >= min_n) %>%
     mutate(yield_gap = attainable_yield - mean_yield,
            yield_gap_pct = 100 * yield_gap / attainable_yield) %>%
@@ -78,9 +78,9 @@ yield_gap_table <- function(d, by, min_n) {
 constraint_table <- function(d) {
   out <- lapply(names(CONSTRAINTS), function(v) {
     x <- d[[v]]
-    ok <- !is.na(x) & !is.na(d$yield_t_ha) & !is.na(d$ADM2)
+    ok <- !is.na(x) & !is.na(d$yield_lp_t_ha) & !is.na(d$ADM2)
     if (sum(ok) < 50 || length(unique(x[ok])) < 2) return(NULL)
-    dd <- data.frame(y = d$yield_t_ha[ok], x = as.numeric(x[ok]), a = factor(d$ADM2[ok]))
+    dd <- data.frame(y = d$yield_lp_t_ha[ok], x = as.numeric(x[ok]), a = factor(d$ADM2[ok]))
     # difference within the same district, so areas with more stress and
     # lower yields for other reasons do not drive the estimate
     dd$y_dm <- dd$y - ave(dd$y, dd$a)
@@ -104,7 +104,7 @@ stated_table <- function(d, v) {
 
 driver_table <- function(d, seed = 2026, pd_sample = 500) {
   vars <- PREDICTORS$variable[PREDICTORS$variable %in% names(d)]
-  m <- d[!is.na(d$yield_t_ha), c("yield_t_ha", vars)]
+  m <- d[!is.na(d$yield_lp_t_ha), c("yield_lp_t_ha", vars)]
   # drop predictors that are empty or constant
   keep <- vapply(vars, function(v) sum(!is.na(m[[v]])) >= 0.5 * nrow(m) && length(unique(na.omit(m[[v]]))) > 1, logical(1))
   dropped <- vars[!keep]
@@ -122,9 +122,9 @@ driver_table <- function(d, seed = 2026, pd_sample = 500) {
     }
     m[[v]] <- x
   }
-  m <- m[, c("yield_t_ha", vars)]
+  m <- m[, c("yield_lp_t_ha", vars)]
   set.seed(seed)
-  rf <- ranger(yield_t_ha ~ ., data = m, num.trees = 500, importance = "permutation",
+  rf <- ranger(yield_lp_t_ha ~ ., data = m, num.trees = 500, importance = "permutation",
                respect.unordered.factors = "order", min.node.size = 10, seed = seed)
 
   s <- m[sample(nrow(m), min(pd_sample, nrow(m))), ]
@@ -162,13 +162,24 @@ driver_table <- function(d, seed = 2026, pd_sample = 500) {
   res <- bind_rows(rows) %>% arrange(desc(kind == "management"), desc(expected_gain_t_ha))
   list(table = res,
        model = list(n = nrow(m), r_squared_oob = rf$r.squared, rmse_oob = sqrt(rf$prediction.error),
-                    mean_yield = mean(m$yield_t_ha), predictors_used = vars, predictors_dropped = dropped,
+                    mean_yield = mean(m$yield_lp_t_ha), predictors_used = vars, predictors_dropped = dropped,
                     values_imputed = as.list(imputed)))
+}
+
+# Farmer-reported yield against crop-cut yield on the plots that have both.
+crop_cut_table <- function(d) {
+  if (!"yield_cropcut_t_ha" %in% names(d)) return(NULL)
+  ok <- !is.na(d$yield_cropcut_t_ha) & !is.na(d$yield_lp_t_ha)
+  if (sum(ok) < 30) return(NULL)
+  r <- d$yield_lp_t_ha[ok]; cc <- d$yield_cropcut_t_ha[ok]
+  list(n = sum(ok), mean_reported_t_ha = mean(r), mean_crop_cut_t_ha = mean(cc), mean_difference_t_ha = mean(r - cc),
+       correlation = if (sd(r) > 0 && sd(cc) > 0) cor(r, cc) else NA_real_,
+       note = "Difference is reported minus crop-cut yield on the same plots. All other results use reported yield.")
 }
 
 lcas_prioritize <- function(d, crop, min_n = 100, min_n_area = 30) {
   dc <- d[!is.na(d$crop_name) & d$crop_name == crop, ]
-  n_yield <- sum(!is.na(dc$yield_t_ha))
+  n_yield <- sum(!is.na(dc$yield_lp_t_ha))
   if (n_yield < min_n) {
     return(list(crop = crop, n = nrow(dc), n_with_yield = n_yield, skipped = TRUE,
                 reason = sprintf("only %d plots with a valid yield; %d needed", n_yield, min_n)))
@@ -176,13 +187,14 @@ lcas_prioritize <- function(d, crop, min_n = 100, min_n_area = 30) {
   drv <- driver_table(dc)
   list(
     crop = crop, n = nrow(dc), n_with_yield = n_yield, skipped = FALSE,
-    yield_overall = list(mean = mean(dc$yield_t_ha, na.rm = TRUE), median = median(dc$yield_t_ha, na.rm = TRUE),
-                         p10 = unname(quantile(dc$yield_t_ha, 0.1, na.rm = TRUE)),
-                         p90 = unname(quantile(dc$yield_t_ha, 0.9, na.rm = TRUE))),
+    yield_overall = list(mean = mean(dc$yield_lp_t_ha, na.rm = TRUE), median = median(dc$yield_lp_t_ha, na.rm = TRUE),
+                         p10 = unname(quantile(dc$yield_lp_t_ha, 0.1, na.rm = TRUE)),
+                         p90 = unname(quantile(dc$yield_lp_t_ha, 0.9, na.rm = TRUE))),
     yield_gap_by_state = yield_gap_table(dc, "ADM1", min_n_area),
     yield_gap_by_district = yield_gap_table(dc, "ADM2", min_n_area),
     drivers = drv$table, model = drv$model,
     constraints = constraint_table(dc),
+    crop_cut = crop_cut_table(dc),
     stated_constraint = stated_table(dc, "apt_main_constraint"),
     stated_support = stated_table(dc, "apt_support_wanted")
   )

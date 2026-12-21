@@ -1,0 +1,337 @@
+module_number,module,variable,type,kind,read_by_pipeline,in_rapid_form,note,label
+02,Survey metadata,deviceid,deviceid,automatic,yes,yes,,
+02,Survey metadata,start_time,start,automatic,yes,yes,,
+02,Survey metadata,end_time,end,automatic,yes,yes,,
+02,Survey metadata,UID,text,automatic,yes,yes,,
+02,Survey metadata,collection_date,today,automatic,yes,yes,,
+02,Survey metadata,consent,select_one,question,yes,yes,,Would you like to participate in the survey?
+03,Location,country,select_one,question,yes,yes,,Select your country
+03,Location,ADM1,select_one,question,yes,yes,,Select your state
+03,Location,ADM2,select_one,question,yes,yes,,Select your district
+03,Location,ADM3,select_one,question,yes,yes,,Select your block/mandal/upazila/(rural) municipality
+03,Location,ADM4,text,question,yes,yes,,Enter village name
+04,Cropcut,cropcut_done,select_one,question,no,no,,Was crop cut done in your field?
+04,Cropcut,fname,select_one,question,no,no,Personal data: dropped at import,Select the farmer. The name you select here should be matching linked with the farmer name that you entered before
+04,Cropcut,district,calculate,calculated,no,no,,
+04,Cropcut,farmerName,calculate,calculated,no,no,Personal data: dropped at import,
+04,Cropcut,block,calculate,calculated,no,no,,
+04,Cropcut,village,calculate,calculated,no,no,,
+04,Cropcut,mobile_1,calculate,calculated,no,no,Personal data: dropped at import,
+04,Cropcut,tagb_quad_1,calculate,calculated,no,no,,
+04,Cropcut,grain_weight_quad_1,calculate,calculated,no,no,,
+04,Cropcut,moist_quad_1,calculate,calculated,no,no,,
+04,Cropcut,tagb_quad_2,calculate,calculated,no,no,,
+04,Cropcut,grain_weight_quad_2,calculate,calculated,no,no,,
+04,Cropcut,moist_quad_2,calculate,calculated,no,no,,
+04,Cropcut,tagb_quad_3,calculate,calculated,no,no,,
+04,Cropcut,grain_weight_quad_3,calculate,calculated,no,no,,
+04,Cropcut,moist_quad_3,calculate,calculated,no,no,,
+04,Cropcut,grainYield_tonPerHa,calculate,calculated,yes,no,"Crop-cut yield, compared with reported yield when present",
+05,Respondent,name,text,question,no,no,Personal data: dropped at import,Farmer's name
+05,Respondent,sex,select_one,question,yes,yes,,Gender of ${name}
+05,Respondent,edu,select_one,question,yes,yes,,Education level of ${name}
+05,Respondent,group,select_one,question,no,no,,Social category of ${name}
+05,Respondent,mobile,text,question,no,no,Personal data: dropped at import,Mobile number of ${name}
+05,Respondent,crop_name,select_one,question,yes,yes,,Select the crop for the survey
+05,Respondent,survey_season,select_one,question,yes,yes,,Select the season of the ${crop_name}
+05,Respondent,harvest_year,select_one,question,yes,yes,,Select the year in which ${crop_name} was harvested
+06,Land unit and ownership,llu,select_one,question,yes,yes,,Select the local land unit used by ${name} referring to the largest plot
+06,Land unit and ownership,local_to_acre,decimal,question,yes,yes,,How many ${llu} are in 1 acre?
+06,Land unit and ownership,total_cultivated_land,decimal,question,yes,yes,,Total cultivated land (owned and leased) in this season in ${llu}
+06,Land unit and ownership,total_crop_cult_area,decimal,question,yes,yes,,Total ${crop_name} cultivated land (owned and leased) in this season in ${llu}
+06,Land unit and ownership,surveyed_plot,decimal,question,yes,yes,,Largest ${crop_name} plot (owned or leased) in this season in ${llu}
+06,Land unit and ownership,cropLarestAreaAcre,calculate,calculated,yes,yes,,
+06,Land unit and ownership,ownership,select_one,question,yes,yes,,Type of ownership of the largest [${surveyed_plot}__${llu} ] ${crop_name} plot ?
+07,Site characteristics and crop establishment,soil_texture,select_one,question,yes,yes,,Soil texture of the largest [${surveyed_plot}__${llu}] ${crop_name} plot
+07,Site characteristics and crop establishment,dry_field,select_one,question,no,no,,"At the end of the Kharif season, when is your largest ${surveyed_plot}__${llu} plot dry enough to have access for Rabi c"
+07,Site characteristics and crop establishment,dry_field_five_year_avg,select_one,question,no,no,,"Over the last five years, at the end of the Kharif season, when is your largest ${surveyed_plot}__${llu} plot dry enough"
+07,Site characteristics and crop establishment,recede_water,select_one,question,no,no,,"After flooding/flood irrigation, how long does it take to recede water from your largest ${surveyed_plot}__${llu} plot?"
+07,Site characteristics and crop establishment,drainage_class,select_one,question,yes,yes,,Drainage class of the largest [${surveyed_plot}__${llu}] ${crop_name} plot
+07,Site characteristics and crop establishment,soil_perception,select_one,question,yes,yes,,Farmer’s perception of soil quality on the plot of ${surveyed_plot}__${llu}
+07,Site characteristics and crop establishment,previous_crop,select_one,question,yes,yes,,Previous major crop cultivated before ${crop_name} in ${surveyed_plot}__${llu} plot
+07,Site characteristics and crop establishment,third_crop_yesno,select_one,question,no,no,,Have you grown any third crop on ${surveyed_plot}__${llu} plot
+07,Site characteristics and crop establishment,third_crop_name,select_one,question,no,no,,Select the third crop grown on ${surveyed_plot}__${llu} plot
+07,Site characteristics and crop establishment,prev_crop_tillage,select_multiple,question,no,no,,What was the tillage type for previous ${previous_crop} crop in ${surveyed_plot}__${llu} plot? (select all that apply)
+07,Site characteristics and crop establishment,prev_crop_harvest_date,date,question,no,no,,Enter date of previous ${previous_crop} crop HARVEST in ${surveyed_plot}__${llu} plot
+07,Site characteristics and crop establishment,prev_crop_harvest,calculate,calculated,no,no,,
+07,Site characteristics and crop establishment,prev_crop_harvest_method,select_one,question,no,no,,What was the method of previous crop harvesting?
+07,Site characteristics and crop establishment,prev_crop_residue,select_one,question,no,no,,${previous_crop} crop residue was-
+07,Site characteristics and crop establishment,variety_name,select_one,question,yes,yes,,Variety name of ${crop_name}
+07,Site characteristics and crop establishment,variety_name_other,text,question,yes,yes,,Enter name of other ${crop_name} variety
+07,Site characteristics and crop establishment,variety_type,select_one,question,yes,yes,,What is the variety type of ${crop_name}?
+07,Site characteristics and crop establishment,ce_method,select_one,question,yes,yes,,${crop_name} establishment method in the largest ${surveyed_plot}__${llu} plot
+07,Site characteristics and crop establishment,ce_irrigation,select_one,question,no,no,,Did you apply irrigation at the time of crop establishment in the largest [${surveyed_plot}__${llu}] ${crop_name} plot?
+07,Site characteristics and crop establishment,land_prep_method,select_multiple,question,yes,yes,,Land preparation method in the largest [${surveyed_plot}__${llu}] ${crop_name} plot (select all that apply)
+07,Site characteristics and crop establishment,rotavator_till_number_of_years,select_one,question,no,no,,"If tillage by rotavator, number of years of continuous use in ${surveyed_plot}__${llu} plot"
+07,Site characteristics and crop establishment,date_nursery_estd,date,question,no,no,,"If rice transplanted, date of nursery establishment for ${surveyed_plot}__${llu} plot"
+07,Site characteristics and crop establishment,rcNursEstDate,calculate,calculated,no,no,,
+07,Site characteristics and crop establishment,planting_date_dsr,date,question,yes,yes,,Previous ${previous_crop} crop harvesting date from this plot: ${prev_crop_harvest_date} Date of seeding / transplanting
+07,Site characteristics and crop establishment,seeding_sowing_trans_date,calculate,calculated,yes,yes,,
+07,Site characteristics and crop establishment,seedling_age,calculate,calculated,no,no,,
+07,Site characteristics and crop establishment,delay_reasons,select_multiple,question,no,no,,"If wheat planting was delayed past November 30 in this season, why? Sowing date : ${seeding_sowing_trans_date} (Select a"
+07,Site characteristics and crop establishment,delay_reason_others,text,question,no,no,,Enter other reason in delay of sowing this season
+07,Site characteristics and crop establishment,delay_reasons_calc,calculate,calculated,no,no,,
+07,Site characteristics and crop establishment,delay_common_reason,select_multiple,question,no,no,,"If wheat planting is commonly delayed past November 30th in most years, why? (Select all that apply)"
+07,Site characteristics and crop establishment,delay_common_reason_oth,text,question,no,no,,Enter other reason if wheat planting is commonly delayed past Nov 30th in most year.
+07,Site characteristics and crop establishment,wh_common_delay_reason,calculate,calculated,no,no,,
+07,Site characteristics and crop establishment,nursery_determining_factor,select_multiple,question,no,no,,What mostly determines the timing of rice nursery establishment? (Select all that apply)
+07,Site characteristics and crop establishment,timing_determing_factor,select_multiple,question,no,no,,What mostly determines the timing of rice planting in the largest ${surveyed_plot}__${llu} plot? (Select all that apply)
+07,Site characteristics and crop establishment,seed_amount,decimal,question,yes,yes,,${crop_name} seed amount used for the largest ${surveyed_plot}__${llu} plot in kg
+07,Site characteristics and crop establishment,seed_source,select_one,question,yes,yes,,What is the source of seed for ${crop_name} used for the largest ${surveyed_plot}__${llu} plot?
+08,Fertility management,shc_recommendation,select_one,question,no,no,,Are soil health card recommendations available for the largest ${surveyed_plot}__${llu} plot?
+08,Fertility management,fym_applied,select_one,question,yes,yes,,Was Farm Yard Manure (FYM) applied in the largest ${surveyed_plot}__${llu} plot in last one year?
+08,Fertility management,fym_no_applied,select_one,question,no,no,,"If no, What is your reason for not using FYM?"
+08,Fertility management,fym_applied_qty,decimal,question,yes,yes,,How much FYM in quintal is applied during each application in the largest [${surveyed_plot}__${llu}] ${crop_name} plot?
+08,Fertility management,fym_applied_avg_five_year_times,select_one,question,no,no,,"Over the last five years, how many times FYM was applied in the largest ${surveyed_plot}__${llu} plot?"
+08,Fertility management,apply_minfert,select_one,question,yes,yes,,Did you apply mineral fertilizer in the largest [${surveyed_plot}__${llu}] ${crop_name} plot?
+09,Detailed fertility management,chem_fert_applied,select_multiple,question,no,no,,Select the fertilizer(s) applied at planting (basal) for ${crop_name} (Select all that apply)
+09,Detailed fertility management,amt_dap_basal,decimal,question,yes,no,"Rapid form asks the season total, total_dap_applied",DAP at planting (basal) in kg
+09,Detailed fertility management,amt_npk_basal,decimal,question,yes,no,"Rapid form asks the season total, total_npk_applied",NPK product (mixture fertilizer)at planting (basal) in kg
+09,Detailed fertility management,amt_urea_basal,decimal,question,yes,no,"Rapid form asks the season total, total_urea_applied",Urea at planting (basal) in kg
+09,Detailed fertility management,amt_npks_basal,decimal,question,yes,no,,NPKS at planting (basal) in kg
+09,Detailed fertility management,amt_mop_basal,decimal,question,yes,no,"Rapid form asks the season total, total_mop_applied",MoP at planting (basal) in kg
+09,Detailed fertility management,amt_ssp_basal,decimal,question,yes,no,"Rapid form asks the season total, total_ssp_applied",SSP at planting (basal) in kg
+09,Detailed fertility management,amt_tsp_basal,decimal,question,yes,no,,TSP at planting (basal) in kg
+09,Detailed fertility management,amt_znso4_basal,decimal,question,yes,no,"Rapid form asks the season total, total_znso4_applied",Zinc Sulphate at planting (basal) in kg
+09,Detailed fertility management,amt_gypsum_basal,decimal,question,no,no,,Gypsum at planting (basal) in kg
+09,Detailed fertility management,amt_boron_basal,decimal,question,no,no,,Boron at planting (basal) in kg
+09,Detailed fertility management,other_chem_ferts,text,question,no,no,,Enter name of other basal fertilizer applied
+09,Detailed fertility management,amt_other_chem_ferts,decimal,question,no,no,,Total ${other_chem_ferts} applied in kg
+09,Detailed fertility management,td1_fert_applied,select_multiple,question,no,no,,Select the fertilizer(s) applied at first top dressing for ${crop_name} (Select all that apply)
+09,Detailed fertility management,td1_amt_dap,decimal,question,yes,no,"Rapid form asks the season total, total_dap_applied",Basal DAP applied: ${amt_dap_basal} kg Enter DAP amount applied at first top dressing in KG
+09,Detailed fertility management,fert_dap_td1_das,integer,question,no,no,,Timing of first DAP top dressing (in days after sowing/transplanting)
+09,Detailed fertility management,td1_amt_npk,decimal,question,yes,no,"Rapid form asks the season total, total_npk_applied",Basal NPK applied: ${amt_npk_basal} kg Enter NPK amount applied at first top dressing in kg
+09,Detailed fertility management,fert_npk_td1_das,integer,question,no,no,,Timing of first NPK top dressing (in days after sowing/transplanting)
+09,Detailed fertility management,td1_amt_urea,decimal,question,yes,no,"Rapid form asks the season total, total_urea_applied",Basal Urea applied: ${amt_urea_basal} kg Enter Urea amount applied at first top dressing in kg
+09,Detailed fertility management,fert_urea_td1_das,integer,question,no,no,,Timing of first Urea top dressing (in days after sowing/transplanting)
+09,Detailed fertility management,td1_amt_npks,decimal,question,yes,no,,Basal NPKS applied: ${amt_npks_basal} kg Enter NPKS amount applied at first top dressing in kg
+09,Detailed fertility management,fert_npks_td1_das,integer,question,no,no,,Timing of first NPKS top dressing (in days after sowing/transplanting)
+09,Detailed fertility management,td1_amt_mop,decimal,question,yes,no,"Rapid form asks the season total, total_mop_applied",Basal MoP applied: ${amt_mop_basal} kg Enter MoP amount applied at first top dressing in kg
+09,Detailed fertility management,fert_mop_td1_das,integer,question,no,no,,Timing of first MoP top dressing (in days after sowing/transplanting)
+09,Detailed fertility management,td1_amt_ssp,decimal,question,yes,no,"Rapid form asks the season total, total_ssp_applied",Basal SSP applied: ${amt_ssp_basal} kg Enter SSP amount applied at first top dressing in kg
+09,Detailed fertility management,fert_ssp_td1_das,integer,question,no,no,,Timing of first SSP top dressing (in days after sowing/transplanting)
+09,Detailed fertility management,td1_amt_tsp,decimal,question,yes,no,,Basal TSP applied: ${amt_tsp_basal} kg Enter TSP amount applied at first top dressing in kg
+09,Detailed fertility management,fert_tsp_td1_das,integer,question,no,no,,Timing of first TSP top dressing (in days after sowing/transplanting)
+09,Detailed fertility management,td1_amt_znso4,decimal,question,yes,no,"Rapid form asks the season total, total_znso4_applied",Basal Zinc Sulphate applied: ${amt_znso4_basal} Enter Zinc Sulphate amount applied at first top dressing in kg
+09,Detailed fertility management,fert_znso4_td1_das,integer,question,no,no,,Timing of first Zinc Sulphate top dressing (in days after sowing/transplanting)
+09,Detailed fertility management,td1_amt_gypsum,decimal,question,no,no,,Basal Gypsum applied: ${amt_gypsum_basal} Total Gypsum amount applied at first top dressing in kg
+09,Detailed fertility management,fert_gypsum_td1_das,integer,question,no,no,,Timing of first Gypsum top dressing (in days after sowing/transplanting)
+09,Detailed fertility management,td1_amt_boron,decimal,question,no,no,,Basal Boron applied: ${amt_boron_basal} Enter Boron amount applied at first top dressing in kg
+09,Detailed fertility management,fert_boron_td1_das,integer,question,no,no,,Timing of first Boron top dressing (in days after sowing/transplanting)
+09,Detailed fertility management,td1_oth_name,text,question,no,no,,Enter other fertilizer name applied
+09,Detailed fertility management,td1_amt_oth,integer,question,no,no,,${td1_oth_name} amount applied in kg
+09,Detailed fertility management,fert_oth_td1_das,decimal,question,no,no,,Timing of first ${td1_oth_name} top dressing (in days after sowing/transplanting)
+09,Detailed fertility management,td2_fert_applied,select_multiple,question,no,no,,Select the fertilizer(s) applied for second top dressing in ${surveyed_plot}__${llu} plot in KG (Select all that apply)
+09,Detailed fertility management,td2_amt_dap,decimal,question,yes,no,"Rapid form asks the season total, total_dap_applied",Basal DAP applied: ${amt_dap_basal} kg DAP applied at First top dressing: ${td1_amt_dap} kg Enter DAP amount applied at 
+09,Detailed fertility management,fert_dap_td2_das,integer,question,no,no,,Days of application of second top dressing DAP after sowing / transplanting in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td2_amt_npk,decimal,question,yes,no,"Rapid form asks the season total, total_npk_applied",Basal NPK applied: ${amt_npk_basal} kg NPK applied at First top dress: ${td1_amt_npk} kg Enter NPK product amount applie
+09,Detailed fertility management,fert_npk_td2_das,integer,question,no,no,,Days of application of second top dressing NPK after sowing / transplanting in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td2_amt_urea,decimal,question,yes,no,"Rapid form asks the season total, total_urea_applied",Basal Urea applied: ${amt_urea_basal} kg Urea applied at First top dress : ${td1_amt_urea} kg Enter Urea amount applied 
+09,Detailed fertility management,fert_urea_td2_das,integer,question,no,no,,Days of application of second top dressing Urea after sowing / transplanting in ${surveyed_plot}__${llu} plot in KG
+09,Detailed fertility management,td2_amt_npks,decimal,question,yes,no,,Basal NPKS applied: ${amt_npks_basal} kg NPKS applied at First top dress : ${td1_amt_npks} kg Enter NPKS amount applied 
+09,Detailed fertility management,fert_npks_td2_das,integer,question,no,no,,Days of application of second top dressing NPKS after sowing / transplanting in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td2_amt_mop,decimal,question,yes,no,"Rapid form asks the season total, total_mop_applied",Basal MoP applied: ${amt_mop_basal} kg MoP applied at First top dress: ${td1_amt_mop} kg Enter MoP amount applied at sec
+09,Detailed fertility management,fert_mop_td2_das,integer,question,no,no,,Days of application of second top dressing MoP after sowing / transplanting in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td2_amt_ssp,decimal,question,yes,no,"Rapid form asks the season total, total_ssp_applied",Basal SSP applied: ${amt_ssp_basal} kg SSP applied at First top dress: ${td1_amt_ssp} kg Enter SSP amount applied at sec
+09,Detailed fertility management,fert_ssp_td2_das,integer,question,no,no,,Days of application of second top dressing SSP after sowing / transplanting in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td2_amt_tsp,decimal,question,yes,no,,Basal TSP applied: ${amt_tsp_basal} kg TSP applied at First top dress: ${td1_amt_tsp} kg Enter TSP amount applied at sec
+09,Detailed fertility management,fert_tsp_td2_das,integer,question,no,no,,Days of application of second top dressing TSP after sowing / transplanting in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td2_amt_znso4,decimal,question,yes,no,"Rapid form asks the season total, total_znso4_applied",Basal Zinc Sulphate applied: ${amt_znso4_basal} Zinc Sulphate applied at First top dress: ${td1_amt_znso4} kg Enter Zinc
+09,Detailed fertility management,fert_znso4_td2_das,integer,question,no,no,,Days of application of second top dressing Zinc Sulphate after sowing / transplanting in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td2_amt_gypsum,decimal,question,no,no,,Basal Gypsum applied: ${amt_gypsum_basal} Gypsum applied at First top dress: ${td1_amt_gypsum} Enter Gypsum amount appli
+09,Detailed fertility management,fert_gypsum_td2_das,integer,question,no,no,,Days of application of second top dressing Gypsum after sowing / transplanting in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td2_amt_boron,decimal,question,no,no,,Basal Boron applied: ${amt_boron_basal} Boron applied at First top dress: ${td1_amt_boron} kg Enter Boron amount applied
+09,Detailed fertility management,fert_boron_td2_das,integer,question,no,no,,Days of application of second top dressing Boron after sowing / transplanting in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td2_oth_name,text,question,no,no,,Enter other fertilizer name applied in ${surveyed_plot}__${llu} plot in KG
+09,Detailed fertility management,td2_amt_oth,integer,question,no,no,,${td2_oth_name} amount applied in ${surveyed_plot}__${llu} plot in KG
+09,Detailed fertility management,fert_oth_td2_das,decimal,question,no,no,,Days of application of second top dressing ${td2_oth_name} in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td3_fert_applied,select_multiple,question,no,no,,Select the fertilizer(s) applied for third top dressing (Select all that apply)
+09,Detailed fertility management,td3_amt_dap,decimal,question,yes,no,"Rapid form asks the season total, total_dap_applied",Basal DAP applied: ${amt_dap_basal} kg DAP applied at First top dressing: ${td1_amt_dap} kg DAP applied at Second top dr
+09,Detailed fertility management,fert_dap_td3_das,integer,question,no,no,,Days of application of third top dressing DAP after sowing / transplanting in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td3_amt_npk,decimal,question,yes,no,"Rapid form asks the season total, total_npk_applied",Basal NPK applied: ${amt_npk_basal} kg NPK applied at First top dress: ${td1_amt_npk} kg NPK applied at Second top dress
+09,Detailed fertility management,fert_npk_td3_das,integer,question,no,no,,Days of application of third top dressing NPK after sowing / transplanting in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td3_amt_urea,decimal,question,yes,no,"Rapid form asks the season total, total_urea_applied",Basal Urea applied: ${amt_urea_basal} kg Urea applied at First top dress : ${td1_amt_urea} kg Urea applied at Second top
+09,Detailed fertility management,fert_urea_td3_das,integer,question,no,no,,Days of application of third top dressing Urea after sowing / transplanting in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td3_amt_npks,decimal,question,yes,no,,Basal NPKS applied: ${amt_npks_basal} kg NPKS applied at First top dress : ${td1_amt_npks} kg NPKS applied at Second top
+09,Detailed fertility management,fert_npks_td3_das,integer,question,no,no,,Days of application of third top dressing NPKS after sowing / transplanting in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td3_amt_mop,decimal,question,yes,no,"Rapid form asks the season total, total_mop_applied",Basal MoP applied: ${amt_mop_basal} kg MoP applied at First top dress: ${td1_amt_mop} kg MoP applied at Second top dress
+09,Detailed fertility management,fert_mop_td3_das,integer,question,no,no,,Days of application of third top dressing MoP after sowing / transplanting in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td3_amt_ssp,decimal,question,yes,no,"Rapid form asks the season total, total_ssp_applied",Basal SSP applied: ${amt_ssp_basal} kg SSP applied at First top dress: ${td1_amt_ssp} kg SSP applied at Second top dress
+09,Detailed fertility management,fert_ssp_td3_das,integer,question,no,no,,Days of application of third top dressing SSP after sowing / transplanting in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td3_amt_tsp,decimal,question,yes,no,,Basal TSP applied: ${amt_tsp_basal} kg TSP applied at First top dress: ${td1_amt_tsp} kg TSP applied at Second top dress
+09,Detailed fertility management,fert_tsp_td3_das,integer,question,no,no,,Days of application of third top dressing TSP after sowing / transplanting in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td3_amt_znso4,decimal,question,yes,no,"Rapid form asks the season total, total_znso4_applied",Basal Zinc Sulphate applied: ${amt_znso4_basal} kg Zinc Sulphate applied at First top dress: ${td1_amt_znso4} kg Zinc Su
+09,Detailed fertility management,fert_znso4_td3_das,integer,question,no,no,,Days of application of third top dressing Zinc Sulphate after sowing / transplanting in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td3_amt_gypsum,decimal,question,no,no,,Basal Gypsum applied: ${amt_gypsum_basal} kg Gypsum applied at First top dress: ${td1_amt_gypsum} kg Gypsum applied at S
+09,Detailed fertility management,fert_gypsum_td3_das,integer,question,no,no,,Days of application of third top dressing Gypsum after sowing / transplanting in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td3_amt_boron,decimal,question,no,no,,Basal Boron applied: ${amt_boron_basal} Boron applied at First top dress: ${td1_amt_boron} kg Boron applied at Second to
+09,Detailed fertility management,fert_boron_td3_das,integer,question,no,no,,Days of application of third top dressing Boron after sowing / transplanting in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,td3_oth_name,text,question,no,no,,Enter other fertilizer name applied in ${surveyed_plot}__${llu} plot in KG
+09,Detailed fertility management,td3_amt_oth,integer,question,no,no,,${td3_oth_name} amount applied in ${surveyed_plot}__${llu} plot in KG
+09,Detailed fertility management,fert_oth_td3_das,decimal,question,no,no,,Days of application of third top dressing ${td3_oth_name} in ${surveyed_plot}__${llu} plot
+09,Detailed fertility management,total_dap_applied,calculate,calculated,yes,yes,,
+09,Detailed fertility management,total_npk_applied,calculate,calculated,yes,yes,,
+09,Detailed fertility management,total_urea_applied,calculate,calculated,yes,yes,Template formula adds td3_amt_npk where td3_amt_urea is meant; the pipeline sums the applications itself,
+09,Detailed fertility management,total_npks_applied,calculate,calculated,yes,no,,
+09,Detailed fertility management,grade_N,select_one,question,yes,no,"Rapid form asks the grade as one question, grade_npk",Select the grade of Nitrogen in NPK/NPKS mixture applied in ${surveyed_plot}__${llu} plot in KG
+09,Detailed fertility management,grade_P,select_one,question,yes,no,See grade_N,Select the grade of Phosphorous in NPK/NPKS mixture applied in ${surveyed_plot}__${llu} plot in KG
+09,Detailed fertility management,grade_K,select_one,question,yes,no,See grade_N,Select the grade of Potassium in NPK/NPKS mixture applied in ${surveyed_plot}__${llu} plot in KG
+09,Detailed fertility management,grade_S,select_one,question,no,no,,Select the grade of Sulphur in NPK/NPKS mixture applied in ${surveyed_plot}__${llu} plot in KG
+09,Detailed fertility management,total_mop_applied,calculate,calculated,yes,yes,,
+09,Detailed fertility management,total_ssp_applied,calculate,calculated,yes,yes,,
+09,Detailed fertility management,total_tsp_applied,calculate,calculated,yes,no,,
+09,Detailed fertility management,total_znso4_applied,calculate,calculated,yes,yes,,
+09,Detailed fertility management,total_gypsum_applied,calculate,calculated,no,no,,
+09,Detailed fertility management,total_boron_applied,calculate,calculated,no,no,,
+09,Detailed fertility management,n_rate,calculate,calculated,no,no,,
+09,Detailed fertility management,p_rate,calculate,calculated,no,no,,
+09,Detailed fertility management,k_rate,calculate,calculated,no,no,,
+09,Detailed fertility management,dap_price,decimal,question,no,no,,DAP price per kg
+09,Detailed fertility management,npk_price,decimal,question,no,no,,NPK price per kg
+09,Detailed fertility management,urea_price,decimal,question,no,no,,Urea price per kg
+09,Detailed fertility management,mop_price,decimal,question,no,no,,Price of MoP per kg
+09,Detailed fertility management,znso4_price,decimal,question,no,no,,Zinc Sulphate price per kg
+09,Detailed fertility management,gypsum_price,decimal,question,no,no,,Gypsum price per kg
+09,Detailed fertility management,boron_price,decimal,question,no,no,,Boron price per kg
+09,Detailed fertility management,npks_price,decimal,question,no,no,,Price of NPKS per kg
+09,Detailed fertility management,ssp_price,decimal,question,no,no,,Price of SSP per kg
+09,Detailed fertility management,tsp_price,decimal,question,no,no,,Price of TSP per kg
+09,Detailed fertility management,fert_info_source,select_multiple,question,no,no,,What is your source of information on fertilizer/micronutrient use? (Select all that apply)
+09,Detailed fertility management,source_dap,select_one,question,no,no,,Source of purchase of DAP
+09,Detailed fertility management,source_npk,select_one,question,no,no,,Source of purchase of NPK product
+09,Detailed fertility management,source_urea,select_one,question,no,no,,Source of purchase of Urea
+09,Detailed fertility management,source_znso4,select_one,question,no,no,,Source of purchase of ZnSO4
+09,Detailed fertility management,source_gypsum,select_one,question,no,no,,Source of purchase of Gypsum
+09,Detailed fertility management,source_boron,select_one,question,no,no,,Source of purchase of Boron
+09,Detailed fertility management,fert_timely_available,select_one,question,no,no,,Is fertilizer / micronutrients generally available on time?
+09,Detailed fertility management,avg_delay_chem_fert,select_one,question,no,no,,"If ‘no’, average delay in fertilizer availability in weeks (Select one)"
+10,Irrigation,access_to_irrgation,select_one,question,yes,yes,,Do you have access to irrigation for the largest ${surveyed_plot}__${llu} plot of ${crop_name}?
+10,Irrigation,irrigation_done,select_one,question,yes,yes,,Did you irrigate your largest [${surveyed_plot}__${llu}] ${crop_name} plot?
+10,Irrigation,source_of_irrigation,select_multiple,question,yes,yes,,Source of irrigation for ${surveyed_plot}__${llu} plot for ${crop_name} (Select all that apply)
+10,Irrigation,application_stage,select_multiple,question,no,no,,At what stage was irrigation applied in ${surveyed_plot}__${llu} plot for ${crop_name}? (Select all that apply)
+10,Irrigation,irrigation_times,select_one,question,yes,yes,,Number of irrigations applied after crop establishment in ${surveyed_plot}__${llu} plot for ${crop_name} (Select one)
+10,Irrigation,irrigation_decision_factor,select_multiple,question,no,no,,How do you decide when to irrigate the ${surveyed_plot}__${llu} for ${crop_name}? (Select all that apply)
+10,Irrigation,constraint_factor,select_multiple,question,yes,yes,,"If ${crop_name} was not irrigated when required, why? (Select all that apply)"
+10,Irrigation,tubewell_depth,decimal,question,no,no,,Depth of tubewell in FEET used to irrigate ${surveyed_plot}__${llu} plot
+10,Irrigation,pump_use,select_one,question,no,no,,Did ${name} use pump to irrigate ${surveyed_plot}__${llu} plot?
+10,Irrigation,pump_energy_src,select_one,question,no,no,,Energy source for the pump
+10,Irrigation,pump_hp,select_one,question,no,no,,Select the Horsepower of the pump
+10,Irrigation,lay_flat_pipe,select_one,question,no,no,,Did you use lay – flat pipe to irrigate the ${surveyed_plot}__${llu} plot?
+11,Production constraints,face_drought,select_one,question,yes,yes,,Did your ${crop_name} crop face drought stress? (in ${surveyed_plot}__${llu})
+11,Production constraints,drought_growth_stage,select_multiple,question,yes,yes,,In which growth stage(s) did drought affect the crop? (in ${surveyed_plot}__${llu}) (Select all that apply)
+11,Production constraints,flood_stress,select_one,question,yes,yes,,Did your ${crop_name} crop face flood stress? (in ${surveyed_plot}__${llu})
+11,Production constraints,flood_growth_stage,select_multiple,question,yes,yes,,In which growth stage(s) did flood affect the crop? (in ${surveyed_plot}__${llu}) (Select all that apply)
+11,Production constraints,insecticide_applied,select_one,question,yes,yes,,Were insecticides applied in the largest [${surveyed_plot}__${llu}] ${crop_name}?
+11,Production constraints,insecticide_name,text,question,no,no,,"If yes, name of insecticides"
+11,Production constraints,insecticide_app_method,select_multiple,question,no,no,,Method of Insecticide application
+11,Production constraints,pesticide_applied,select_one,question,yes,yes,,Were pesticides applied in ${surveyed_plot}__${llu} for disease control for ${crop_name}?
+11,Production constraints,pesticide_name,text,question,no,no,,"If yes, name of pesticides"
+11,Production constraints,pesticide_app_method,select_multiple,question,no,no,,Method of Pesticide application
+11,Production constraints,lodging_perc,select_one,question,yes,yes,,Percentage of crop that lodged (%) in ${surveyed_plot}__${llu}
+12,Weed and pest control,herbicide_applied,select_one,question,yes,yes,,Did you apply herbicide for ${crop_name}?
+12,Weed and pest control,herbicide_times_applied,select_one,question,yes,yes,,How many times did you apply herbicide in ${surveyed_plot}__${llu}?
+12,Weed and pest control,herbicide_type,select_one,question,no,no,,Type of herbicide applied for ${crop_name}
+12,Weed and pest control,herbicide_name.1,text,question,no,no,,Name of herbicide for first application in ${surveyed_plot}__${llu} plot
+12,Weed and pest control,herbicide_timing_das.1,integer,question,no,no,,Timing of first herbicide application (in days after sowing/transplanting) plot
+12,Weed and pest control,herbicide_name.2,text,question,no,no,,Name of herbicide for second application in ${surveyed_plot}__${llu} plot
+12,Weed and pest control,herbicide_timing_das.2,integer,question,no,no,,Timing of second herbicide application (in days after sowing/transplanting)
+12,Weed and pest control,herbicide_name.3,text,question,no,no,,Name of herbicide for third application in ${surveyed_plot}__${llu} plot
+12,Weed and pest control,herbicide_timing_das.3,integer,question,no,no,,Timing of third herbicide application (in days after sowing/transplanting)
+12,Weed and pest control,manual_weeding_times,select_one,question,yes,yes,,How many times did you do manual weeding in ${surveyed_plot}__${llu}?
+12,Weed and pest control,manual_weeding_das.1,integer,question,no,no,,Time of first manual weeding ( days after crop establishment / sowing in ${surveyed_plot}__${llu} plot)
+12,Weed and pest control,manual_weeding_das.2,integer,question,no,no,,Time of second manual weeding ( days after crop establishment / sowing in ${surveyed_plot}__${llu} plot)
+12,Weed and pest control,manual_weeding_das.3,integer,question,no,no,,Time of third manual weeding ( days after crop establishment / sowing in ${surveyed_plot}__${llu} plot)
+12,Weed and pest control,all_weeds,select_multiple,question,no,no,,"Identify top ten weeds for surveyed crop in the largest plot based on severity, occurrence and damage in ${surveyed_plot"
+12,Weed and pest control,severity_1_weed,select_one,question,no,no,,Rank the first weed based on severity of damage in ${surveyed_plot}__${llu}
+12,Weed and pest control,severity_2_weed,select_one,question,no,no,,Rank the second weed based on severity of damage in ${surveyed_plot}__${llu}
+12,Weed and pest control,severity_3_weed,select_one,question,no,no,,Rank the third weed based on severity of damage in ${surveyed_plot}__${llu}
+12,Weed and pest control,severity_4_weed,select_one,question,no,no,,Rank the fourth weed based on severity of damage in ${surveyed_plot}__${llu}
+12,Weed and pest control,severity_5_weed,select_one,question,no,no,,Rank the fifth weed based on severity of damage in ${surveyed_plot}__${llu}
+13,Harvest,harvest_date,date,question,yes,yes,,Harvest date of ${crop_name} in ${surveyed_plot}__${llu}
+13,Harvest,harvest_date_calc,calculate,calculated,yes,yes,,
+13,Harvest,harvest_days,calculate,calculated,yes,yes,,
+13,Harvest,harvest_method,select_one,question,yes,yes,,Harvesting method of ${crop_name} in ${surveyed_plot}__${llu}
+13,Harvest,crop_residue,select_one,question,yes,yes,,${crop_name} crop residue was-
+13,Harvest,threshing_method,select_one,question,no,no,,"If reaper or manual, threshing method in ${surveyed_plot}__${llu}"
+13,Harvest,total_production_lp,decimal,question,yes,yes,,Total ${crop_name} yield from ${surveyed_plot}__${llu} in QUINTAL (self –reported)
+13,Harvest,qunital_per_acre,calculate,calculated,yes,yes,,
+13,Harvest,ton_per_hc,calculate,calculated,yes,yes,,
+13,Harvest,avg_farm_gate_price,decimal,question,yes,yes,,What was the farm gate price per quintal for ${crop_name} at the time of harvest? (Rs / Taka per quintal)
+13,Harvest,production_compare_5_years,select_one,question,yes,yes,,How is the production compared of ${crop_name} to the last five years?
+14,Household economics and market,total_members,select_one,question,no,no,,Number of household members
+14,Household economics and market,members_in_ag,select_one,question,no,no,,Number of household members engaged in agriculture
+14,Household economics and market,ruminants,select_one,question,no,no,,How many ruminants (Cow(s) / Buffalo(es) ) are maintained by you?
+14,Household economics and market,market_sale_share,select_one,question,no,no,,Share of total ${crop_name} crop production sold to market (%)
+14,Household economics and market,agri_income_importance,select_one,question,no,no,,How important is agriculture to your household income?
+14,Household economics and market,crop_income_importance,select_one,question,no,no,,How important is ${crop_name} crop to your household income?
+14,Household economics and market,current_crop_sellingprice,decimal,question,no,no,,Current selling price for ${crop_name} crop sold to market? (Rs/ quintal)
+14,Household economics and market,crop_avg_sellingprice,decimal,question,no,no,,Average selling price for ${crop_name} crop sold to market (Rs / quintal) (average over the last five years)
+15,Technology adoption,new_practices,select_multiple,question,yes,yes,,Did you use new practices for surveyed crop management this season? (Select all that apply)
+16,Cost of cultivation,coc_consent,select_one,question,no,no,,Would you like to share details for cost of cultivation?
+16,Cost of cultivation,amount_paid_labor_land_prep,decimal,question,no,no,,Amount paid to labors engaged in land preperation of your ${surveyed_plot}__${llu} plot for ${crop_name} plot
+16,Cost of cultivation,amount_paid_hiring_machine_land_prep,decimal,question,no,no,,Amount paid/incurred for hiring/using machine in land preperation of your ${surveyed_plot}__${llu} plot for ${crop_name}
+16,Cost of cultivation,land_prep_cost_calc,calculate,calculated,no,no,,
+16,Cost of cultivation,cost_of_seed,decimal,question,no,no,,Cost of seed for your ${surveyed_plot}__${llu} plot for ${crop_name} plot
+16,Cost of cultivation,amount_paid_broadcasting,decimal,question,no,no,,Amount paid to labors for broadcasting seed on your ${surveyed_plot}__${llu} plot for ${crop_name} plot
+16,Cost of cultivation,amunt_paid_machine_seeing,decimal,question,no,no,,Amount paid/incurred for hiring/using machine for seeding on your ${surveyed_plot}__${llu} plot for ${crop_name} plot
+16,Cost of cultivation,cost_raising_buying_nursery,decimal,question,no,no,,Cost incurred for raising/buying nursery for your ${surveyed_plot}__${llu} plot for ${crop_name} plot
+16,Cost of cultivation,total_cost_seedling_trasnplanting,decimal,question,no,no,,Total labor/machine cost incurred for seedling transplanting on your ${surveyed_plot}__${llu} plot for ${crop_name} plot
+16,Cost of cultivation,crop_estab_cost_calc,calculate,calculated,no,no,,
+16,Cost of cultivation,fym_price_quintal,decimal,question,no,no,,FYM price per quintal
+16,Cost of cultivation,dap_price_kg,decimal,question,no,no,,DAP price per kg
+16,Cost of cultivation,npk_price_kg,decimal,question,no,no,,NPK price per kg
+16,Cost of cultivation,urea_price_kg,decimal,question,no,no,,Urea price per kg
+16,Cost of cultivation,mop_price_kg,decimal,question,no,no,,MoP price per kg
+16,Cost of cultivation,znso4_price_kg,decimal,question,no,no,,Zinc Sulphate price per kg
+16,Cost of cultivation,gypsum_price_kg,decimal,question,no,no,,Gypsum price per kg
+16,Cost of cultivation,boron_price_kg,decimal,question,no,no,,Boron price per kg
+16,Cost of cultivation,npks_price_kg,decimal,question,no,no,,NPKS price per kg
+16,Cost of cultivation,ssp_price_kg,decimal,question,no,no,,SSP price per kg
+16,Cost of cultivation,tsp_price_kg,decimal,question,no,no,,TSP price per kg
+16,Cost of cultivation,other_chem_fert_price_kg,decimal,question,no,no,,Total Cost for OtherFertilizer
+16,Cost of cultivation,labor_cost_basal_fert_app,decimal,question,no,no,,Labor cost incurred for basal fertilizer application on your ${surveyed_plot}__${llu} plot for ${crop_name}
+16,Cost of cultivation,labor_cost_td1,decimal,question,no,no,,Labor cost incurred for first top dressing on your ${surveyed_plot}__${llu} plot for ${crop_name}
+16,Cost of cultivation,labor_cost_td2,decimal,question,no,no,,Labor cost incurred for second top dressing on your ${surveyed_plot}__${llu} plot for ${crop_name}
+16,Cost of cultivation,labor_cost_td3,decimal,question,no,no,,Labor cost incurred for third top dressing on your ${surveyed_plot}__${llu} plot for ${crop_name}
+16,Cost of cultivation,total_fertilizer_cost_calc,calculate,calculated,no,no,,Fertilizer Cost
+16,Cost of cultivation,avg_one_irrigation_cost,decimal,question,no,no,,Average cost incurred for applying one irrigation in your ${surveyed_plot}__${llu} plot for ${crop_name}
+16,Cost of cultivation,irrigation_cost_calc,calculate,calculated,no,no,,IrrigationExpenses
+16,Cost of cultivation,cost_manual_weeding,decimal,question,no,no,,Cost incurred in manual weeding(s) for your ${surveyed_plot}__${llu} plot for ${crop_name}
+16,Cost of cultivation,cost_herbicide_purchased,decimal,question,no,no,,Cost of herbicide(s) purchased for your ${surveyed_plot}__${llu} plot for ${crop_name}
+16,Cost of cultivation,cost_herbicide_first_spray,decimal,question,no,no,,Sparying cost for first spray of herbicide in your ${surveyed_plot}__${llu} plot for ${crop_name}
+16,Cost of cultivation,cost_herbicide_second_spray,decimal,question,no,no,,Sparying cost for second spray of herbicide in your ${surveyed_plot}__${llu} plot for ${crop_name}
+16,Cost of cultivation,cost_herbicide_third_spray,decimal,question,no,no,,Sparying cost for third spray of herbicide in your ${surveyed_plot}__${llu} plot for ${crop_name}
+16,Cost of cultivation,weeding_cost_calc,calculate,calculated,no,no,,Weeding price per kg
+16,Cost of cultivation,cost_pesticide,decimal,question,no,no,,Cost of pesticide(s) purchased for your ${surveyed_plot}__${llu} plot for ${crop_name}
+16,Cost of cultivation,cost_spraying_pesticide,decimal,question,no,no,,Total sparying cost of pesticide(s) in your ${surveyed_plot}__${llu} plot for ${crop_name}
+16,Cost of cultivation,pest_mgmt_cost_calc,calculate,calculated,no,no,,price per kg
+16,Cost of cultivation,labor_cost_harvesting,decimal,question,no,no,,Total labour cost for harvesting of ${crop_name} in your ${surveyed_plot}__${llu} plot
+16,Cost of cultivation,machine_cost_harvesting,decimal,question,no,no,,Total machine cost for harvesting of ${crop_name} in your ${surveyed_plot}__${llu} plot
+16,Cost of cultivation,labor_cost_threshing,decimal,question,no,no,,Total labour cost for threshing of ${crop_name} harvested from your ${surveyed_plot}__${llu} plot
+16,Cost of cultivation,machine_cost_threshing,decimal,question,no,no,,Total machine cost for threshing of ${crop_name} harvested from your ${surveyed_plot}__${llu} plot
+16,Cost of cultivation,harvest_cost_calc,calculate,calculated,no,no,,HarvetThresh price per kg
+16,Cost of cultivation,ghg_module_consent,select_one,question,no,no,,Do you wish to share information on Green house gas emissions?
+17,Greenhouse gas tracking,flood_frequency,select_one,question,no,no,,What is the frequency of flooding of the largest [${surveyed_plot}__${llu}] ${crop_name} plot in a given season
+17,Greenhouse gas tracking,number_passespuddling,select_one,question,no,no,,What is the avearge number of passes for Puddling?
+17,Greenhouse gas tracking,number_passestyne,select_one,question,no,no,,What is the avearge number of passes for Tyne Cultivator?
+17,Greenhouse gas tracking,number_passesdisc,select_one,question,no,no,,What is the avearge number of passes for Disc Harrow?
+17,Greenhouse gas tracking,number_passes4wt,select_one,question,no,no,,What is the avearge number of passes for Four Wheel Tractor Rotavator?
+17,Greenhouse gas tracking,number_passes2wt,select_one,question,no,no,,What is the avearge number of passes for Two Wheel Tractor Rotavator?
+17,Greenhouse gas tracking,number_passesbullock,select_one,question,no,no,,What is the avearge number of passes for Bullock drawn plough?
+17,Greenhouse gas tracking,perc_residue_removed,select_one,question,no,no,,What is the percentage of residue removed by tyne cultivation?
+17,Greenhouse gas tracking,fym_used_how,select_multiple,question,no,no,,How is FYM used on your farm?
+17,Greenhouse gas tracking,perc_soil_amendement,select_one,question,no,no,,What percentage of your FYM is used as a soil amendment?
+17,Greenhouse gas tracking,rice_standing_water_early_growth,decimal,question,no,no,,For how many days was there standing water in the largest [${surveyed_plot}__${llu}] ${crop_name} plot during early vege
+17,Greenhouse gas tracking,rice_standing_water_mid_growth,decimal,question,no,no,,For how many days was there standing water in the largest [${surveyed_plot}__${llu}] ${crop_name} plot during mid-vegeta
+17,Greenhouse gas tracking,rice_standing_water_flowering,decimal,question,no,no,,For how many days was there standing water in the largest [${surveyed_plot}__${llu}] ${crop_name} plot during flowering 
+17,Greenhouse gas tracking,rice_standing_water_grain_filling,decimal,question,no,no,,For how many days was there standing water in the largest [${surveyed_plot}__${llu}] ${crop_name} plot during grain fill
+18,Geolocation,longitude,geopoint,question,yes,no,The plot GPS point. The rapid form calls it gps,GPS from the center of the ${surveyed_plot}__${llu} plot for ${crop_name}. Unique ID : ${UID}
+,(not in the standard template),grade_npk,select_one,question,yes,yes,"LCAS module (edited, see note)",
+,(not in the standard template),drought_severity,select_one,question,yes,yes,LCAS harmonized dataset variable (not in current module forms),
+,(not in the standard template),flood_severity,select_one,question,yes,yes,LCAS harmonized dataset variable (not in current module forms),
+,(not in the standard template),weed_density,select_one,question,yes,yes,LCAS harmonized dataset variable (not in current module forms),
+,(not in the standard template),insect_severity,select_one,question,yes,yes,LCAS harmonized dataset variable (not in current module forms),
+,(not in the standard template),disease_severity,select_one,question,yes,yes,LCAS harmonized dataset variable (not in current module forms),
+,(not in the standard template),apt_main_constraint,select_one,question,yes,yes,LCAS-APT extension (new),
+,(not in the standard template),apt_support_wanted,select_one,question,yes,yes,LCAS-APT extension (new),
+,(not in the standard template),gps,geopoint,question,yes,yes,"LCAS module (edited, see note)",
