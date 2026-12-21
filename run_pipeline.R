@@ -15,12 +15,16 @@
 #   --legacy   same as --format harmonized
 #   --min-n    minimum plots with a valid yield to analyse a crop (default 100)
 #
-# Run it from the repository root. Needs: readr, readxl, dplyr, stringr,
-# ranger, ggplot2, jsonlite.
+# Can be run from any folder: the R scripts and the data dictionary are found
+# beside this file. Needs: readr, readxl, dplyr, stringr, ranger, ggplot2,
+# jsonlite.
 
 PIPELINE_VERSION <- "1.2.0"
 
 args <- commandArgs(trailingOnly = TRUE)
+# Folder this script is in, so it can be called from anywhere
+self <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
+home <- if (length(self)) dirname(normalizePath(self[1])) else getwd()
 get_arg <- function(flag, default = NULL) {
   i <- match(flag, args)
   if (is.na(i)) return(default)
@@ -34,11 +38,15 @@ fmt <- get_arg("--format", if (legacy) "harmonized" else "auto")
 if (!fmt %in% c("auto", "standard", "harmonized", "protocol", "rapid", "legacy")) stop("--format must be auto, standard, harmonized or protocol")
 crop_arg <- get_arg("--crop")
 min_n <- as.integer(get_arg("--min-n", "100"))
-dict_path <- get_arg("--dictionary", file.path("form", "LCAS-APT_data_dictionary.csv"))
+dict_path <- get_arg("--dictionary", file.path(home, "form", "LCAS-APT_data_dictionary.csv"))
 if (is.null(input) || !file.exists(input)) stop("Give an existing file with --input")
-if (!file.exists(dict_path)) stop("Data dictionary not found: ", dict_path, " (run from the repository root)")
+if (!file.exists(dict_path)) stop("Data dictionary not found: ", dict_path)
 
-for (f in sprintf("R/%s.R", c("01_import", "02_clean", "03_derive", "04_prioritize", "05_report"))) source(f)
+need <- c("readr", "readxl", "dplyr", "stringr", "ranger", "ggplot2", "jsonlite")
+lacking <- need[!vapply(need, requireNamespace, logical(1), quietly = TRUE)]
+if (length(lacking)) stop("Install these R packages first: install.packages(c(", paste0('"', lacking, '"', collapse = ", "), "))")
+
+for (f in c("01_import", "02_clean", "03_derive", "04_prioritize", "05_report")) source(file.path(home, "R", paste0(f, ".R")))
 
 dict <- readr::read_csv(dict_path, show_col_types = FALSE)
 

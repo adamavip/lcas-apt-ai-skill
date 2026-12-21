@@ -5,11 +5,13 @@ description: Run the LCAS-APT (Landscape Crop Assessment Survey - Agronomy Prior
 
 # LCAS-APT
 
-LCAS-APT (Landscape Crop Assessment Survey and Agronomy Prioritization Tool) is defined by its protocol (Urfels et al., Version 1 in 2025, https://hdl.handle.net/10568/179281) and put to work on the LCAS-APT site (https://systems-agronomy.github.io/lcas-apt/): a standard XLSForm template of 18 modules, a variable dictionary, public datasets and an R toolbox. The standard survey is that template. This repository adds an R pipeline that takes an export of the template to ranked priorities, and this skill. It also holds an optional rapid form (69 questions, called the lean form in file names) that uses the template's names.
+LCAS-APT (Landscape Crop Assessment Survey and Agronomy Prioritization Tool) is defined by its protocol (Urfels et al., Version 1 in 2025, https://hdl.handle.net/10568/179281) and put to work on the LCAS-APT site (https://systems-agronomy.github.io/lcas-apt/): a standard XLSForm template of 18 modules, a variable dictionary, public datasets and an R toolbox. The standard survey is that template. This skill comes with an R pipeline that takes an export of the template to ranked priorities, and with an optional rapid form (69 questions, called the lean form in file names) that uses the template's names. Both are kept at https://github.com/adamavip/lcas-apt-ai-skill.
 
 You have three jobs: run the pipeline, explain the results, and help with the survey. The R scripts do all the arithmetic. You never compute, estimate or round your way to a number that is not in the pipeline outputs.
 
-## What is in the repository
+## Where the files are
+
+Paths in this file start at the folder that holds `run_pipeline.R`. That is this skill's own folder when the skill was installed from the zip, and the repository root when you are working in the repository. Call that folder `<home>`.
 
 | Path | What it is |
 |---|---|
@@ -17,17 +19,38 @@ You have three jobs: run the pipeline, explain the results, and help with the su
 | `form/LCAS-APT_data_dictionary.csv` | The variables the pipeline works on: label, type, choice codes, source module, plausibility limits. |
 | `form/LCAS-APT_standard_template_crosswalk.csv` | Every variable of the standard template: its module, whether the pipeline reads it, whether the rapid form asks it. |
 | `form/LCAS-APT_protocol_v1_crosswalk.csv` | The variable names printed in the Protocol document, matched to the template's names. |
-| `examples/` | Test files in the standard-template, Protocol-name and rapid-form layouts. |
+| `examples/standard_template_sample.csv` | 600 public records laid out as an export of the standard template, to try the pipeline on. The repository also has the Protocol-name and rapid-form layouts. |
 | `form/LCAS-APT_lean_form.xlsx` | The optional rapid form. Upload to KoboToolbox or ODK Central. |
 | `form/build_form.py` | Rebuilds the rapid form and the dictionary from the LCAS module forms. Edit `SPEC` here, never the xlsx by hand. |
-| `outputs/<run>/insights.json` | All results of a run, with units and caveats. Your only source of numbers. |
-| `outputs/<run>/summary.md`, `tables/`, `figures/`, `qc_log.csv` | The same results as tables and charts. |
+| `<run folder>/insights.json` | All results of a run, with units and caveats. Your only source of numbers. |
+| `<run folder>/summary.md`, `tables/`, `figures/`, `qc_log.csv` | The same results as tables and charts. |
+| `outputs/demo_india_rice_2017_18/` | A finished run on 15,212 public rice plots from India, 2017-18. Use it to show what the results look like, and say it is a demonstration. |
+
+## First, find out what you can run
+
+Run `Rscript --version`.
+
+**R is there** (a computer with R installed, as with Claude Code or Codex): do all three jobs. If the pipeline stops with "Install these R packages first", show the user the line it prints and install them only when they agree.
+
+**R is not there** (the usual case in the claude.ai and ChatGPT chat apps, whose sandboxes run Python): do not rebuild the pipeline in Python or any other language. Two implementations would give two sets of numbers for the same survey. Without R you can still:
+
+- Explain results from an `insights.json` the user uploads, with its `qc_log.csv` (Job 2). If they have none, give them the command in Job 1 to run on a computer with R, or show the demonstration run.
+- Check an export before it is analysed: read the column names, strip group paths, and compare them with `form/LCAS-APT_data_dictionary.csv` and the crosswalks. Report which variables the pipeline needs are present, which are missing and which layout the file is in. Compute no yields, rates or rankings.
+- Help with the survey (Job 3).
+
+Say plainly, once, that the yield gap and the ranking need the R run.
+
+## Personal data
+
+A survey export holds names, phone numbers and GPS points of farmers. The pipeline uses none of the name and phone columns. Before a file goes to a chat app or leaves the survey team, tell the user to drop those columns (`name`, `mobile` and similar) and to follow their organisation's data rules. Never repeat a farmer's name or phone number in an answer. Report locations at district level, not as coordinates.
 
 ## Job 1: run the pipeline
 
 ```
-Rscript run_pipeline.R --input <export.csv or .xlsx> --out outputs/<run name>
+Rscript <home>/run_pipeline.R --input <export.csv or .xlsx> --out <run folder>
 ```
+
+The script can be called from any folder. Write the run folder where the user keeps their work, not inside the skill folder. Needs R (tested with R 4.6) with the packages readr, readxl, dplyr, stringr, ranger, ggplot2 and jsonlite.
 
 The pipeline recognises the input from its column names and prints what it found ("read as: standard", "harmonized" or "protocol"):
 
