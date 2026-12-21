@@ -3,9 +3,8 @@
 | File | What it is |
 |---|---|
 | [`lcas-apt-skill.zip`](lcas-apt-skill.zip) | The skill: `SKILL.md`, the R pipeline, the data dictionary and crosswalks, the rapid form, one example export and the demonstration run. One folder, `lcas-apt/`, in the Agent Skills format. |
-| [`LCAS-APT_skill_setup.pdf`](LCAS-APT_skill_setup.pdf) | One-page setup guide to print or share. The same page as a picture: [`LCAS-APT_skill_setup.png`](LCAS-APT_skill_setup.png). |
-| `build_skill_zip.py`, `build_flyer.py` | The scripts that make the two files above. |
-| `qr_download.svg` | The guide's QR code. Its photos are in `../report/images/`: the rice harvest photo is from the cover of the LCAS-APT Protocol v1; the maize farmer photo is from the CIMMYT slide template. |
+| [`LCAS-APT_skill_setup.png`](LCAS-APT_skill_setup.png) | One-page setup guide to share. The rice harvest photo is from the cover of the LCAS-APT Protocol v1; the maize farmer photo is from the CIMMYT slide template. |
+| `qr_download.svg` | The guide's QR code, which points to this folder. |
 
 ## Set it up
 
@@ -55,12 +54,3 @@ Remove farmers' names and phone numbers from the export. The pipeline does not u
 ## Status
 
 The zip was unpacked into an empty folder and the pipeline was run from there on the example file; it gave the same results as the repository. The upload itself has not been tried in Claude or ChatGPT by the authors yet.
-
-## Rebuild
-
-```
-python skill/build_skill_zip.py
-python skill/build_flyer.py
-```
-
-The first needs only Python. The second needs Chrome or Edge and the Python package `pymupdf`.

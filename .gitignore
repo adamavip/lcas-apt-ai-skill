@@ -10,3 +10,10 @@ report/*.work.pdf
 report/*.tmp.pdf
 skill/*.work.pdf
 skill/*.tmp.pdf
+
+# Kept local only: the report and the setup-guide sources
+report/
+skill/build_skill_zip.py
+skill/build_flyer.py
+skill/LCAS-APT_skill_setup.html
+skill/LCAS-APT_skill_setup.pdf

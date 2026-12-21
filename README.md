@@ -33,7 +33,7 @@ File names still say "lean form". That is the rapid form, a 69-question subset o
 | `form/LCAS-APT_standard_template_crosswalk.csv` | The template's 327 variables by module: whether the pipeline reads each one and whether the rapid form asks it. Rebuild with `python form/build_template_crosswalk.py <standard-template.xlsx>`. |
 | `form/LCAS-APT_protocol_v1_crosswalk.csv` | The variables of the Protocol document, matched to the template's names. Rebuild with `python form/build_crosswalk.py`. |
 | `.claude/skills/lcas-apt/SKILL.md` | The AI skill. Loaded automatically when this folder is opened in Claude Code. |
-| `skill/lcas-apt-skill.zip` | The skill packed for Claude, ChatGPT and coding agents, with the pipeline inside. Setup steps are in `skill/README.md` and on the one-page guide `skill/LCAS-APT_skill_setup.pdf`. Rebuild with `python skill/build_skill_zip.py`. |
+| `skill/lcas-apt-skill.zip` | The skill packed for Claude, ChatGPT and coding agents, with the pipeline inside. Setup steps are in `skill/README.md` and on the one-page guide `skill/LCAS-APT_skill_setup.png`. |
 | `examples/standard_template_sample.csv` | 600 public LCAS records laid out as a KoboToolbox export of the standard template, for testing. |
 | `examples/protocol_v1_sample.csv` | The same 600 records under the Protocol document's names and units. |
 | `examples/lean_export_sample.csv` | The same 600 records in the rapid form's export layout. |
@@ -41,12 +41,11 @@ File names still say "lean form". That is the rapid form, a 69-question subset o
 | `form/build_form.py` | Rebuilds the rapid form and the dictionary from the LCAS module forms. |
 | `tests/` | Scripts that build the three example files from the public India rice file. |
 | `outputs/demo_india_rice_2017_18/` | A full run on the public India rice dataset (15,212 plots). |
-| `report/LCAS-APT_technical_report.pdf` | The technical report for CGSpace (16 pages). Rebuild with `python report/make_pdf.py`. Brand notes are in `report/brand/README.md`. |
 | [Short report](https://claude.ai/artifact/8BJSqSfUSJsNsyzyF2t1Qm) | An earlier 2-3 page version as an editable doc. |
 
 ## Use the skill in Claude or ChatGPT
 
-Download [`skill/lcas-apt-skill.zip`](skill/lcas-apt-skill.zip) and follow the one-page guide, [`skill/LCAS-APT_skill_setup.pdf`](skill/LCAS-APT_skill_setup.pdf). The chat apps usually have no R: there the skill checks exports and explains a results file, and the pipeline is run with one command on a computer with R. Details are in [`skill/README.md`](skill/README.md).
+Download [`skill/lcas-apt-skill.zip`](skill/lcas-apt-skill.zip) and follow the one-page guide, [`skill/LCAS-APT_skill_setup.png`](skill/LCAS-APT_skill_setup.png). The chat apps usually have no R: there the skill checks exports and explains a results file, and the pipeline is run with one command on a computer with R. Details are in [`skill/README.md`](skill/README.md).
 
 ## Collect data
 
