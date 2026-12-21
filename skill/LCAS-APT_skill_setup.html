@@ -7,123 +7,111 @@
 html, body { margin: 0; padding: 0; }
 html { background: #033529; }
 body { width: 210mm; height: 297mm; overflow: hidden; font-family: Arial, Helvetica, sans-serif; font-size: 8.35pt;
-        line-height: 1.38; color: #1c1c1c; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; position: relative; }
-h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; margin: 0; }
+        line-height: 1.4; color: #1c1c1c; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; position: relative; }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; margin: 0; color: #033529; }
 p { margin: 0; }
 code { font-family: Consolas, "Courier New", monospace; font-size: 0.94em; }
 b { color: #033529; }
+a { color: inherit; text-decoration: none; }
 
-.head { position: relative; height: 68mm; background: #033529; color: #fff; overflow: hidden; border-bottom: 1.6mm solid #18F2BE; }
-.head .photo { position: absolute; right: 0; top: 0; width: 118mm; height: 100%; object-fit: cover; object-position: 30% 0%; }
-.head .shade { position: absolute; right: 70mm; top: 0; width: 48mm; height: 100%;
-               background: linear-gradient(90deg, #033529 8%, rgba(3,53,41,0.72) 45%, rgba(3,53,41,0) 100%); }
-.head .txt { position: absolute; left: 13mm; top: 8mm; width: 104mm; }
+/* header: as the cover of the program's reports, the photo sits in a frame of the grain-weave pattern */
+.head { position: relative; height: 70mm; background: #033529; color: #fff; overflow: hidden; }
+.head .frame { position: absolute; right: 0; top: 0; width: 96mm; height: 100%; background: url(../report/brand/sfp-weave-pattern.jpg) center / cover; }
+.head .frame img { position: absolute; left: 5mm; top: 5mm; right: 0; width: 91mm; height: 60mm; object-fit: cover; object-position: 30% 10%; }
+.head .txt { position: absolute; left: 19mm; top: 8mm; width: 90mm; }
 .head .lockup { width: 33mm; display: block; }
-.kicker { margin-top: 5.5mm; font-size: 7pt; letter-spacing: 0.16em; text-transform: uppercase; color: #18F2BE; font-weight: bold; }
-.head h1 { margin-top: 1.6mm; font-size: 24pt; line-height: 1.08; color: #fff; }
-.head h1 em { font-style: normal; color: #18F2BE; }
-.head .sub { margin-top: 2.8mm; font-size: 9pt; line-height: 1.42; color: #e8f1ed; max-width: 92mm; }
-.credit { position: absolute; right: 2.5mm; bottom: 3mm; font-size: 5.6pt; color: rgba(255,255,255,0.85);
-          text-shadow: 0 0 1.5mm rgba(0,0,0,0.7); }
+.head .type { margin-top: 5mm; font-size: 9.5pt; color: #18F2BE; font-weight: bold; }
+.head h1 { margin-top: 1.2mm; font-size: 21.5pt; line-height: 1.1; color: #fff; }
+.head .sub { margin-top: 2.6mm; font-size: 8.8pt; line-height: 1.42; color: #d9d3b8; }
+.credit { position: absolute; right: 2.5mm; bottom: 7mm; font-size: 5.6pt; color: #fff; text-shadow: 0 0 1.5mm rgba(0,0,0,0.8); }
 
-.body { padding: 6.5mm 13mm 0 13mm; }
-.does { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
-.does > div { display: flex; gap: 3mm; align-items: flex-start; }
-.does h3 { font-size: 11pt; color: #033529; margin-bottom: 0.7mm; }
-.icon { flex: none; width: 10mm; height: 10mm; border-radius: 50%; background: #F6F7F3; border: 0.35mm solid #A8A07D;
-        display: flex; align-items: center; justify-content: center; }
-.icon svg { width: 5.6mm; height: 5.6mm; fill: none; stroke: #033529; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+/* body: contour band on the left edge, as on the inner pages of the program's reports */
+.band { position: absolute; left: 0; top: 70mm; width: 9mm; height: 199mm; object-fit: cover; }
+.body { padding: 5mm 13mm 0 19mm; }
+.does { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 0.5mm solid #033529; border-bottom: 0.2mm solid #cfcab3; }
+.does > div { padding: 2mm 3.5mm 2.2mm 0; }
+.does > div + div { border-left: 0.2mm solid #cfcab3; padding-left: 3.5mm; }
+.does h3 { font-size: 10.5pt; margin-bottom: 0.8mm; }
 
-.label { font-size: 7.2pt; letter-spacing: 0.16em; text-transform: uppercase; color: #033529; font-weight: bold;
-          margin: 5.2mm 0 2.2mm 0; display: flex; align-items: center; gap: 3mm; }
-.label::after { content: ""; flex: 1; height: 0.25mm; background: #cfd6d1; }
+h2 { font-size: 12.5pt; margin: 3.8mm 0 1.6mm; }
+.k { font-family: Georgia, serif; color: #A8A07D; font-size: 10pt; display: inline-block; width: 4.5mm; flex: none; }
+.step1 { display: flex; gap: 1mm; padding: 1.6mm 0; border-top: 0.2mm solid #cfcab3; border-bottom: 0.2mm solid #cfcab3; }
 
-.step1 { display: flex; align-items: center; gap: 3.2mm; background: #033529; color: #fff; padding: 2mm 4mm; border-radius: 1.6mm; }
-.step1 b { color: #18F2BE; }
-.step1 code { color: #18F2BE; }
-.num { flex: none; width: 5.4mm; height: 5.4mm; border-radius: 50%; background: #033529; color: #18F2BE; font-family: Georgia, serif;
-        font-size: 9pt; display: flex; align-items: center; justify-content: center; line-height: 1; }
-.step1 .num { background: #18F2BE; color: #033529; }
-
-.apps { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 2.4mm; }
-.app { background: #F6F7F3; border-radius: 1.6mm; padding: 2.8mm 4mm 3mm 4mm; }
-.app h2 { font-size: 14pt; color: #033529; }
-.app .plans { font-size: 7.3pt; color: #5f5f5f; margin: 0.2mm 0 1.6mm 0; }
+.apps { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 2.4mm; }
+.app { background: #f3f1e9; border-top: 0.6mm solid #033529; border-bottom: 0.2mm solid #A8A07D; padding: 2.2mm 4mm 2.4mm 4mm; }
+.app h3 { font-size: 13pt; }
+.app .plans { font-size: 7.3pt; color: #5f5f5f; margin: 0.2mm 0 1.2mm 0; }
 .app ol { list-style: none; margin: 0; padding: 0; }
-.app li { display: flex; gap: 2.6mm; margin-top: 1.9mm; }
-.app li .num { margin-top: 0.2mm; }
+.app li { display: flex; gap: 1mm; margin-top: 1.3mm; }
 .app .alt { display: block; font-size: 7.2pt; color: #5f5f5f; margin-top: 0.5mm; line-height: 1.32; }
 .ui { font-weight: bold; color: #033529; white-space: nowrap; }
 
-.agents { margin-top: 2.4mm; border: 0.25mm solid #cfd6d1; border-radius: 1.6mm; padding: 2mm 4mm; }
+.agents { margin-top: 2.4mm; padding: 1.6mm 0; border-top: 0.2mm solid #cfcab3; border-bottom: 0.2mm solid #cfcab3; }
 
 .two { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 7mm; }
-.two h3 { font-size: 11pt; color: #033529; margin-bottom: 1mm; }
-.cmd { background: #033529; color: #18F2BE; border-radius: 1.2mm; padding: 1.5mm 2.6mm; margin: 1.5mm 0; font-family: Consolas, "Courier New", monospace;
-        font-size: 7.3pt; white-space: nowrap; }
-.asks { list-style: none; margin: 0; padding: 0; }
-.asks li { border-left: 0.9mm solid #18F2BE; background: #F6F7F3; padding: 1mm 2.6mm; margin-bottom: 1.2mm; font-style: italic; }
+.two h3 { font-size: 10.5pt; margin-bottom: 1mm; }
+.cmd { background: #F6F7F3; color: #1c1c1c; border-left: 0.6mm solid #033529; padding: 1.5mm 2.6mm; margin: 1.6mm 0; font-family: Consolas, "Courier New", monospace;
+        font-size: 7.1pt; white-space: nowrap; }
+.asks { list-style: none; margin: 0; padding: 0; border-top: 0.2mm solid #cfcab3; }
+.asks li { display: flex; gap: 1mm; padding: 0.9mm 0; font-size: 8pt; border-bottom: 0.2mm solid #cfcab3; font-style: italic; }
+.asks .k { font-style: normal; }
 .asks .tag { font-style: normal; font-size: 6.8pt; color: #5f5f5f; white-space: nowrap; }
 
-.care { margin-top: 4mm; display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; font-size: 7.6pt; color: #333; }
-.care p { border-top: 0.25mm solid #cfd6d1; padding-top: 1.5mm; }
+.care { margin-top: 3.2mm; display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; font-size: 7.6pt; color: #333; }
+.care p { border-top: 0.5mm solid #033529; padding-top: 1.5mm; }
 
-.foot { position: absolute; left: 0; right: 0; bottom: 0; height: 30mm; background: #033529; color: #fff; overflow: hidden; border-top: 1.6mm solid #18F2BE; }
-.foot .photo { position: absolute; left: 0; top: 0; width: 100mm; height: 100%; object-fit: cover; object-position: 50% 24%; }
-.foot .fade { position: absolute; left: 70mm; top: 0; width: 31mm; height: 100%; background: linear-gradient(90deg, rgba(3,53,41,0), #033529 85%); }
-.foot .qr { position: absolute; right: 13mm; top: 5mm; width: 21mm; height: 21mm; background: #fff; border-radius: 1mm; padding: 0.6mm; }
+.foot { position: absolute; left: 0; right: 0; bottom: 0; height: 28mm; background: #033529; color: #fff; overflow: hidden; }
+.foot .photo { position: absolute; left: 0; top: 0; width: 78mm; height: 100%; object-fit: cover; object-position: 50% 24%; }
+.foot .logo { position: absolute; left: 86mm; top: 8.5mm; width: 9mm; }
+.foot .qr { position: absolute; right: 13mm; top: 3.5mm; width: 21mm; height: 21mm; background: #fff; padding: 0.6mm; }
 .foot .qr svg { width: 100%; height: 100%; display: block; }
-.foot .txt { position: absolute; right: 38mm; top: 5mm; width: 72mm; text-align: right; font-size: 7.2pt; line-height: 1.42; color: #dbe7e2; }
-.foot .get { font-family: Georgia, serif; font-size: 12pt; color: #18F2BE; line-height: 1.15; }
-.foot .url { font-size: 8.6pt; color: #fff; font-weight: bold; margin-bottom: 1.2mm; }
-.foot a { color: inherit; text-decoration: none; }
+.foot .txt { position: absolute; right: 38mm; top: 3.4mm; width: 70mm; text-align: right; font-size: 7.2pt; line-height: 1.42; color: #dbe7e2; }
+.foot .get { font-family: Georgia, serif; font-size: 12pt; color: #fff; line-height: 1.15; }
+.foot .url { font-size: 8.6pt; color: #18F2BE; font-weight: bold; margin-bottom: 1.2mm; }
 .foot .credit { left: 2.5mm; right: auto; bottom: 2mm; }
 </style></head><body>
 
 <div class="head">
-  <img class="photo" src="../report/images/photo_rice_harvest.jpg" alt="Five women harvesting rice by hand">
-  <div class="shade"></div>
+  <div class="frame"><img src="../report/images/photo_rice_harvest.jpg" alt="Five women harvesting rice by hand"></div>
   <div class="txt">
     <img class="lockup" src="../report/brand/cgiar-sustainable-farming-lockup.png" alt="CGIAR Sustainable Farming">
-    <div class="kicker">AI skill - Setup guide</div>
-    <h1>The LCAS-APT skill<br><em>in Claude or ChatGPT</em></h1>
+    <p class="type">AI skill - Setup guide</p>
+    <h1>The LCAS-APT skill in Claude or ChatGPT</h1>
     <p class="sub">Add one file to your AI assistant. It then checks a farm survey export, runs the LCAS-APT analytics pipeline and explains what limits yield in the area surveyed.</p>
   </div>
   <div class="credit">Photo: cover of the LCAS-APT Protocol v1</div>
 </div>
+<img class="band" src="../report/brand/sfp-contour-band-thin.png" alt="">
 
 <div class="body">
   <div class="does">
-    <div><span class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 12.5l2.2 2.2 4.8-4.8"/></svg></span>
-      <div><h3>Checks a survey export</h3><p>Compares the file with the LCAS-APT standard template and lists what is missing, before any analysis.</p></div></div>
-    <div><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-3M12 16V9M16 16V6"/></svg></span>
-      <div><h3>Runs the pipeline</h3><p>One R command gives the yield gap, the management factors ranked by expected yield gain, and the stresses.</p></div></div>
-    <div><span class="icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 15.5h7M9 19h4"/></svg></span>
-      <div><h3>Explains the results</h3><p>Writes a one-page brief per crop. Every number comes from the pipeline's results file, never from the assistant.</p></div></div>
+    <div><h3>Checks a survey export</h3><p>Compares the file with the LCAS-APT standard template and lists what is missing, before any analysis.</p></div>
+    <div><h3>Runs the pipeline</h3><p>One R command gives the yield gap, the management factors ranked by expected yield gain, and the stresses.</p></div>
+    <div><h3>Explains the results</h3><p>Writes a one-page brief per crop. Every number comes from the pipeline's results file, never from the assistant.</p></div>
   </div>
 
-  <div class="label">Set it up</div>
-  <div class="step1"><span class="num">1</span><p><b>Download</b> <code>lcas-apt-skill.zip</code> from <b><a href="https://github.com/adamavip/lcas-apt-ai-skill/tree/main/skill" style="color:inherit;text-decoration:none">github.com/adamavip/lcas-apt-ai-skill</a></b>, folder <code>skill</code>. Keep the file zipped.</p></div>
+  <h2>Set it up</h2>
+  <p class="step1"><span class="k">1</span><span><b>Download</b> <code>lcas-apt-skill.zip</code> from <b><a href="https://github.com/adamavip/lcas-apt-ai-skill/tree/main/skill">github.com/adamavip/lcas-apt-ai-skill</a></b>, folder <code>skill</code>. Keep the file zipped.</span></p>
 
   <div class="apps">
     <div class="app">
-      <h2>Claude</h2>
+      <h3>Claude</h3>
       <p class="plans">Any plan, including Free</p>
       <ol>
-        <li><span class="num">2</span><p>Open <span class="ui">Settings &gt; Capabilities</span> and turn on <span class="ui">Code execution and file creation</span>.</p></li>
-        <li><span class="num">3</span><p>Click <span class="ui">Plugins</span> in the sidebar, then <span class="ui">Add &gt; Upload plugin</span>, and choose the zip.
+        <li><span class="k">2</span><p>Open <span class="ui">Settings &gt; Capabilities</span> and turn on <span class="ui">Code execution and file creation</span>.</p></li>
+        <li><span class="k">3</span><p>Click <span class="ui">Plugins</span> in the sidebar, then <span class="ui">Add &gt; Upload plugin</span>, and choose the zip.
           <span class="alt">If the sidebar shows Customize: Customize &gt; Skills &gt; + &gt; Create skill &gt; Upload a skill.</span></p></li>
-        <li><span class="num">4</span><p>Start a new chat and ask about your LCAS-APT data. Claude loads the skill when the question calls for it.</p></li>
+        <li><span class="k">4</span><p>Start a new chat and ask about your LCAS-APT data. Claude loads the skill when the question calls for it.</p></li>
       </ol>
     </div>
     <div class="app">
-      <h2>ChatGPT</h2>
+      <h3>ChatGPT</h3>
       <p class="plans">Business, Enterprise, Edu and Healthcare workspaces</p>
       <ol>
-        <li><span class="num">2</span><p>If uploading is off, ask your workspace admin to turn on <span class="ui">Enable skill uploading</span>.</p></li>
-        <li><span class="num">3</span><p>Click <span class="ui">Plugins</span> in the sidebar, open the <span class="ui">Skills</span> tab, then <span class="ui">Add &gt; Upload from your computer</span>.
+        <li><span class="k">2</span><p>If uploading is off, ask your workspace admin to turn on <span class="ui">Enable skill uploading</span>.</p></li>
+        <li><span class="k">3</span><p>Click <span class="ui">Plugins</span> in the sidebar, open the <span class="ui">Skills</span> tab, then <span class="ui">Add &gt; Upload from your computer</span>.
           <span class="alt">Choose the zip. ChatGPT scans it before you can use it.</span></p></li>
-        <li><span class="num">4</span><p>Start a new chat and ask about your LCAS-APT data.
+        <li><span class="k">4</span><p>Start a new chat and ask about your LCAS-APT data.
           <span class="alt">No Skills tab on your plan? Unzip the file, attach SKILL.md to a chat and ask ChatGPT to follow it.</span></p></li>
       </ol>
     </div>
@@ -131,7 +119,7 @@ b { color: #033529; }
 
   <p class="agents"><b>Claude Code or Codex on your own computer:</b> unzip the file and put the <code>lcas-apt</code> folder in <code>~/.claude/skills/</code> (Claude Code) or <code>~/.agents/skills/</code> (Codex). With R installed, the skill runs the pipeline for you.</p>
 
-  <div class="label">Use it</div>
+  <h2>Use it</h2>
   <div class="two">
     <div>
       <h3>The numbers come from R</h3>
@@ -142,10 +130,10 @@ b { color: #033529; }
     <div>
       <h3>Things to ask</h3>
       <ul class="asks">
-        <li>Show me the LCAS-APT demonstration run and write the brief for rice.</li>
-        <li>Check this export against the LCAS-APT dictionary. What is missing?</li>
-        <li>Here is my insights.json. What should we work on first in these districts?</li>
-        <li>Run the pipeline on my_export.csv. <span class="tag">(needs R)</span></li>
+        <li><span class="k">a</span><span>Show me the LCAS-APT demonstration run and write the brief for rice.</span></li>
+        <li><span class="k">b</span><span>Check this export against the LCAS-APT dictionary. What is missing?</span></li>
+        <li><span class="k">c</span><span>Here is my insights.json. What should we work on first in these districts?</span></li>
+        <li><span class="k">d</span><span>Run the pipeline on my_export.csv. <span class="tag">(needs R)</span></span></li>
       </ul>
     </div>
   </div>
@@ -158,7 +146,7 @@ b { color: #033529; }
 
 <div class="foot">
   <img class="photo" src="../report/images/photo_maize_farmer.jpg" alt="A farmer and two children walking through a maize field">
-  <div class="fade"></div>
+  <img class="logo" src="../report/brand/cgiar-logo-khaki.png" alt="CGIAR">
   <div class="txt">
     <div class="get">Get the skill</div>
     <div class="url"><a href="https://github.com/adamavip/lcas-apt-ai-skill/tree/main/skill">github.com/adamavip/lcas-apt-ai-skill</a></div>
