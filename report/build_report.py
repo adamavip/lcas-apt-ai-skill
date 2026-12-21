@@ -49,7 +49,7 @@ stress = rows(os.path.join(RUN, "tables", "rice_constraints.csv"))
 dictionary = rows("form/LCAS-APT_data_dictionary.csv")
 # Page numbers for the contents list. make_pdf.py writes this file after a first print.
 TOC_PAGES = json.load(open("report/toc_pages.json")) if os.path.exists("report/toc_pages.json") else {}
-TOC = [("1", "s1", "Where this work fits in LCAS-APT"), ("2", "s2", "The analytics pipeline"), ("3", "s3", "The AI skill"),
+TOC = [("", "sum", "Summary"), ("1", "s1", "Where this work fits in LCAS-APT"), ("2", "s2", "The analytics pipeline"), ("3", "s3", "The AI skill"),
        ("4", "s4", "Demonstration on public rice data"), ("5", "s5", "An optional rapid form"), ("6", "s6", "Limits and next steps"),
        ("A", "sa", "Annex: the pipeline's data dictionary")]
 toc_html = "".join(f'<li><span class="n">{n}</span><a href="#{i}">{t}</a><span class="pg">{TOC_PAGES.get(i, "")}</span></li>' for n, i, t in TOC)
@@ -216,14 +216,18 @@ STEPS = [("1", "Import", "Reads csv or xlsx and recognises the layout: the stand
          ("3", "Derive", "Plot area, yield in t/ha, N, P2O5 and K2O rates, sowing date against the state median, stress flags."),
          ("4", "Prioritize", "Yield gap by area, ranked management factors, stress prevalence and yield difference."),
          ("5", "Report", "Tables, charts, a numbers-only summary and insights.json for the AI skill.")]
-steps_html = "".join(f'<div class="step"><div class="num">{n}</div><h4>{t}</h4><p>{d}</p></div>' for n, t, d in STEPS)
+steps_html = "".join(f'<tr><td><span class="k">{n}</span>{t}</td><td>{d}</td></tr>' for n, t, d in STEPS)
 
+# Page layout follows the program's report template (LCAS-APT Protocol v1): contour band on the left edge,
+# lockup top left, CGIAR logo bottom left. make_pdf.py stamps the band and both logos on every inner page.
 CSS = f"""
-@page {{ size: A4; margin: 24mm 19mm 21mm 19mm;
-  @top-left {{ content: "CGIAR Sustainable Farming Science Program Report  |  {SHORT}"; font: 7.5pt Arial, sans-serif; color: {GREY}; padding-top: 9mm; vertical-align: top; }}
-  @bottom-left {{ content: "Technical report  |  {DATE}"; font: 7.5pt Arial, sans-serif; color: {GREY}; }}
-  @bottom-right {{ content: "Page " counter(page) " of " counter(pages); font: 7.5pt Arial, sans-serif; color: {GREY}; }} }}
-@page bleed {{ margin: 0; @top-left {{ content: none; }} @bottom-left {{ content: none; }} @bottom-right {{ content: none; }} }}
+@page {{ size: A4; margin: 27mm 19mm 22mm 25mm;
+  @top-right {{ content: "CGIAR Sustainable Farming Science Program Report  |  {SHORT}"; font: bold 7.3pt Arial, sans-serif; color: {GREEN};
+               vertical-align: top; padding-top: 15.5mm; }}
+  @bottom-right {{ content: "{DATE}  |  Page " counter(page) " of " counter(pages); font: 7.3pt Arial, sans-serif; color: {GREY};
+                  vertical-align: top; padding-top: 7.5mm; }} }}
+@page bleed {{ margin: 0; @top-right {{ content: none; }} @bottom-right {{ content: none; }} }}
+@page toc {{ @top-right {{ content: none; }} @bottom-right {{ content: none; }} }}
 * {{ box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
 html {{ font: 10pt/1.52 Arial, Helvetica, sans-serif; color: {INK}; }}
 body {{ margin: 0; }}
@@ -234,47 +238,55 @@ h4 {{ font: bold 9.5pt Arial, sans-serif; color: {GREEN}; margin: 0 0 1mm; }}
 p {{ margin: 0 0 2.9mm; }}
 a {{ color: {GREEN}; }}
 ul, ol {{ margin: 0 0 3mm; padding-left: 5mm; }} li {{ margin-bottom: 1.3mm; }}
-code {{ font: 8.8pt Consolas, "Courier New", monospace; background: {PAPER}; padding: 0 1.2mm; border-radius: 1mm; }}
+code {{ font: 8.8pt Consolas, "Courier New", monospace; background: {PAPER}; padding: 0 1.2mm; }}
 sup {{ font-size: 62%; line-height: 0; }}
-.kicker {{ font: bold 8pt Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: {GREEN}; display: flex; align-items: center; gap: 3mm; margin-bottom: 2.5mm; }}
-.kicker::before {{ content: ""; width: 12mm; height: 1.6mm; background: {MINT}; }}
+h2 .no {{ color: {KHAKI}; display: inline-block; min-width: 9mm; }}
+h2 .no.wide {{ min-width: 0; margin-right: 3mm; }}
 section {{ break-before: page; }}
 #s2 h3 {{ margin-top: 4mm; }}
 /* cover */
-.cover, .back {{ page: bleed; width: 210mm; height: 297mm; background: {GREEN}; color: #fff; position: relative; overflow: hidden; break-after: page; }}
-.cover .lockup {{ position: absolute; left: 19mm; top: 15mm; width: 37mm; }}
-.cover .block {{ position: absolute; left: 19mm; right: 22mm; top: 47mm; }}
-.cover h1 {{ color: {MINT}; font-size: 28pt; line-height: 1.16; margin: 0 0 7mm; }}
-
-.cover .sub {{ font: 14.5pt/1.3 Georgia, serif; color: #fff; margin: -2mm 0 9mm; max-width: 150mm; }}
-.cover .type {{ font-size: 15pt; margin: 0 0 1mm; }}
-.cover .authors {{ font-size: 10.2pt; line-height: 1.5; margin-top: 7mm; max-width: 150mm; color: #e9f3ef; }}
-.cover .prog {{ position: absolute; left: 19mm; bottom: 131mm; font-size: 8pt; color: #fff; }}
-.cover img.art {{ position: absolute; left: 0; bottom: 0; width: 210mm; height: 127mm; object-fit: cover; object-position: 50% 62%; }}
+.cover, .back {{ page: bleed; width: 210mm; height: 297mm; position: relative; overflow: hidden; break-after: page; }}
+.cover {{ background: {GREEN}; color: #fff; }}
+.cover .lockup {{ position: absolute; left: 25mm; top: 23mm; width: 34mm; }}
+.cover .block {{ position: absolute; left: 25mm; right: 24mm; top: 52mm; }}
+.cover h1 {{ color: #fff; font-size: 27pt; line-height: 1.16; margin: 0 0 4mm; }}
+.cover .sub {{ font: 13.5pt/1.32 Georgia, serif; color: #d9d3b8; margin: 0 0 9mm; max-width: 150mm; }}
+.cover .type {{ font-size: 12pt; margin: 0; color: {MINT}; font-weight: bold; letter-spacing: .02em; }}
+.cover .date {{ font-size: 10.5pt; margin: 0.6mm 0 0; }}
+.cover .authors {{ font-size: 9.6pt; line-height: 1.5; margin-top: 6mm; max-width: 150mm; color: #e9f3ef; }}
+.cover .frame {{ position: absolute; left: 0; right: 0; bottom: 0; height: 129mm; background: url(brand/sfp-weave-pattern.jpg) center / cover; }}
+.cover .frame img {{ position: absolute; left: 10mm; top: 2mm; width: 190mm; height: 123mm; object-fit: cover; object-position: 50% 30%; }}
+.cover .credit {{ position: absolute; right: 13mm; bottom: 6.5mm; font-size: 6.5pt; color: #fff; text-shadow: 0 0 1.5mm rgba(0,0,0,.8); }}
 /* front matter */
 .front {{ font-size: 9pt; line-height: 1.5; }}
 .front h3 {{ font: bold 9pt Arial, sans-serif; margin: 4.6mm 0 1mm; }}
 .front .who {{ font-size: 10.5pt; }}
 .cc {{ border-top: .3mm solid {KHAKI}; margin-top: 7mm; padding-top: 3mm; color: #444; }}
-/* contents */
-.toc {{ list-style: none; padding: 0; margin: 2mm 0 0; }}
-.toc li {{ display: flex; align-items: baseline; gap: 3mm; padding: 1.7mm 0; border-bottom: .2mm solid #dcdccf; margin: 0; }}
-.toc .n {{ font: bold 8pt Arial; color: {GREEN}; width: 8mm; }} .toc a {{ text-decoration: none; color: {INK}; flex: 1; }}
-.toc .pg {{ color: {GREY}; font-variant-numeric: tabular-nums; }}
-/* tiles */
-.tiles {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 5mm 0 6mm; break-inside: avoid; }}
-.tile {{ background: {GREEN}; color: #fff; padding: 4mm 3.6mm 3.6mm; }}
-.tile b {{ display: block; font: normal 22pt/1 Georgia, serif; color: {MINT}; margin-bottom: 1.8mm; }}
-.tile span {{ font-size: 8.3pt; line-height: 1.35; display: block; }}
+/* contents: the wide contour band sits on the right of this page (stamped by make_pdf.py) */
+.contents {{ max-width: 104mm; page: toc; }}
+.contents h2 {{ margin-bottom: 7mm; }}
+.toc {{ list-style: none; padding: 0; margin: 0; font-size: 10.5pt; }}
+.toc li {{ display: flex; align-items: baseline; gap: 3mm; padding: 2.4mm 0; border-bottom: .2mm solid #d9d6c6; margin: 0; }}
+.toc .n {{ font: 10.5pt Georgia, serif; color: {KHAKI}; width: 9mm; }} .toc a {{ text-decoration: none; color: {INK}; flex: 1; }}
+.toc .pg {{ color: {GREEN}; font-variant-numeric: tabular-nums; }}
+/* key figures */
+.glance {{ display: grid; grid-template-columns: repeat(4, 1fr); border-top: .5mm solid {GREEN}; border-bottom: .2mm solid #cfcab3;
+          margin: 5mm 0 6mm; break-inside: avoid; }}
+.glance div {{ padding: 3.2mm 3.5mm 3.2mm 0; }}
+.glance div + div {{ border-left: .2mm solid #cfcab3; padding-left: 3.5mm; }}
+.glance b {{ display: block; font: normal 21pt/1 Georgia, serif; color: {GREEN}; margin-bottom: 1.6mm; }}
+.glance span {{ font-size: 8.2pt; line-height: 1.35; display: block; color: #444; }}
 /* figures and tables */
 figure {{ margin: 4mm 0 5mm; break-inside: avoid; }}
 figure img {{ width: 100%; display: block; }}
-figure.banner img {{ height: 38mm; object-fit: cover; }}
-figure.tall img {{ height: 44mm; object-fit: cover; object-position: 50% 35%; }}
+figure.photo img {{ height: 42mm; object-fit: cover; object-position: 50% 32%; }}
+.tcap {{ font: bold 8.8pt Arial, sans-serif; color: {GREEN}; margin: 5mm 0 1.6mm; break-after: avoid; }}
+.tcap + table {{ margin-top: 0; }}
 table.tight td {{ padding: 1.05mm 2.2mm; }}
 table.pairs {{ font-size: 7.1pt; table-layout: fixed; }} table.pairs th:nth-child(odd) {{ width: 24%; }} table.pairs td {{ overflow-wrap: anywhere; }} table.pairs .var {{ font-family: Consolas, 'Courier New', monospace; }} table.pairs td:nth-child(even), table.pairs th:nth-child(even) {{ border-right: 2mm solid #fff; }}
 table.cov {{ font-size: 8.2pt; }} table.cov td {{ padding: .8mm 2.2mm; }} table.cov .tot td {{ font-weight: bold; border-top: .4mm solid {GREEN}; background: #fff !important; }}
 figure.chart {{ border-top: .5mm solid {GREEN}; padding-top: 3mm; }}
+figure.chart svg {{ width: 88%; display: block; }}
 figure.chart .ft {{ font: bold 10pt Arial; color: {GREEN}; margin-bottom: .6mm; }}
 figure.chart .fs {{ font-size: 8.5pt; color: {GREY}; margin-bottom: 2.5mm; }}
 figcaption {{ font-size: 7.8pt; color: {GREY}; margin-top: 1.6mm; }}
@@ -284,13 +296,12 @@ td {{ padding: 1.6mm 2.2mm; border-bottom: .2mm solid #dcdccf; vertical-align: t
 tbody tr:nth-child(even) td {{ background: {PAPER}; }}
 .n {{ text-align: right; font-variant-numeric: tabular-nums; }}
 .two {{ display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }}
-.box {{ background: {PAPER}; border-left: 1.6mm solid {MINT}; padding: 3.5mm 4.5mm; margin: 4mm 0 5mm; break-inside: avoid; }}
+.box {{ background: #f3f1e9; border-top: .6mm solid {GREEN}; border-bottom: .2mm solid {KHAKI}; padding: 3.2mm 4.5mm 3.4mm; margin: 4.5mm 0 5mm; break-inside: avoid; }}
+.box .bt {{ font: bold 9pt Arial, sans-serif; color: {GREEN}; margin-bottom: 1.4mm; }}
 .box p:last-child, .box ul:last-child {{ margin-bottom: 0; }}
-.steps {{ display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.2mm; margin: 4mm 0 5mm; break-inside: avoid; }}
-.step {{ background: {PAPER}; padding: 3mm 2.8mm; border-top: 1.2mm solid {GREEN}; position: relative; }}
-.step .num {{ font: 17pt/1 Georgia, serif; color: {KHAKI}; margin-bottom: 1.5mm; }}
-.step p {{ font-size: 7.9pt; line-height: 1.38; margin: 0; }}
-.cmd {{ background: {GREEN}; color: {MINT2}; font: 8.8pt Consolas, "Courier New", monospace; padding: 2.8mm 4mm; margin: 3mm 0 4mm; }}
+table.list td:first-child {{ font-weight: bold; color: {GREEN}; white-space: nowrap; }}
+table.list .k {{ font: 9pt Georgia, serif; color: {KHAKI}; font-weight: normal; display: inline-block; width: 5mm; }}
+.cmd {{ background: {PAPER}; color: {INK}; border-left: .6mm solid {GREEN}; font: 8.8pt Consolas, "Courier New", monospace; padding: 2.4mm 4mm; margin: 3mm 0 4mm; }}
 .annex {{ font-size: 7.4pt; break-inside: auto; }} .annex td {{ padding: .95mm 1.8mm; }} .annex tr {{ break-inside: avoid; }}
 .annex thead {{ display: table-header-group; }}
 
@@ -299,12 +310,19 @@ tbody tr:nth-child(even) td {{ background: {PAPER}; }}
 .annex .grp td {{ background: #e6e4d6 !important; font-weight: bold; color: {GREEN}; break-after: avoid; }}
 .tag {{ font-size: 6.6pt; padding: .3mm 1.5mm; border-radius: 1mm; white-space: nowrap; }}
 .t1 {{ background: #e8ece9; }} .t2 {{ background: #d9d6c6; }} .t3 {{ background: #cfc9a8; color: {INK}; }} .t4 {{ background: {GREEN}; color: {MINT}; }} .t5 {{ background: #f0f0f0; color: {GREY}; }}
-/* back */
-.back .inner {{ position: absolute; left: 19mm; right: 30mm; bottom: 26mm; }}
-.back .lockup {{ width: 37mm; margin-bottom: 10mm; display: block; }}
-.back p {{ font-size: 9.3pt; color: #e9f3ef; max-width: 135mm; }}
-.back a {{ color: {MINT}; text-decoration: none; }}
-.back img.art {{ position: absolute; left: 0; top: 0; width: 210mm; height: 118mm; object-fit: cover; }}
+/* back page, after the program template */
+.back {{ background: #fff; }}
+.back .band {{ position: absolute; left: 0; top: 0; width: 13mm; height: 297mm; }}
+.back .about {{ position: absolute; left: 25mm; right: 22mm; top: 196mm; display: grid; grid-template-columns: 34mm 1fr; gap: 9mm; }}
+.back .about img {{ width: 34mm; }}
+.back h3 {{ font: bold 11pt Arial, sans-serif; color: {GREEN}; margin: 0 0 2mm; line-height: 1.25; }}
+.back .rule {{ width: 11mm; height: .8mm; background: {KHAKI}; margin-bottom: 3mm; }}
+.back p {{ font-size: 8.6pt; line-height: 1.5; color: {INK}; margin-bottom: 4mm; }}
+.back .links {{ display: flex; gap: 9mm; font-size: 8.2pt; color: {GREEN}; }}
+.back .links b {{ color: {KHAKI}; font-weight: bold; margin-right: 1.5mm; }}
+.back a {{ color: {GREEN}; text-decoration: none; }}
+.back .cc {{ position: absolute; left: 68mm; top: 252mm; font-size: 7.3pt; color: {GREY}; border: 0; margin: 0; padding: 0; }}
+.back svg.corner {{ position: absolute; right: 0; bottom: 0; width: 210mm; height: 46mm; }}
 """
 
 # ------------------------------------------------------------ crosswalks ---
@@ -378,16 +396,15 @@ HTML = f"""<!DOCTYPE html>
     <h1>{e(TITLE_MAIN)}</h1>
     <p class="sub">{e(TITLE_SUB)}</p>
     <p class="type">Technical report</p>
-    <p>{DATE}</p>
+    <p class="date">{DATE}</p>
     <p class="authors">{authors_html()}</p>
   </div>
-  <div class="prog">Sustainable Farming Science Program</div>
-  <img class="art" src="images/cover_landscape_print.jpg" alt="A patchwork of small rice and wheat plots with two people at a field edge">
+  <div class="frame"><img src="images/photo_maize_farmer.jpg" alt="A farmer and two children walking through a maize field"></div>
+  <div class="credit">Photo: CIMMYT</div>
 </div>
 
 <section class="front" style="break-before:auto">
-  <div class="kicker">About this report</div>
-  <h3>Authors</h3>
+  <h3 style="margin-top:0">Authors</h3>
   <p class="who">{authors_html()}</p>
   <p><sup>1</sup> {AFFIL[1]}<br><sup>2</sup> {AFFIL[2]}</p>
   <h3>Suggested citation</h3>
@@ -400,41 +417,43 @@ HTML = f"""<!DOCTYPE html>
   <h3>Acknowledgements</h3>
   <p>This work was carried out under the CGIAR Sustainable Farming Science Program. We would like to thank all funders who supported this research through their contributions to the CGIAR Trust Fund: <a href="https://www.cgiar.org/funders/">https://www.cgiar.org/funders/</a>.</p>
   <p>LCAS-APT was developed under the CGIAR Initiative on Excellence in Agronomy and continues under the Sustainable Farming Science Program, with IRRI, CIMMYT, IITA, CIP, IWMI, AfricaRice, IFPRI and university partners. It grew out of the Landscape Crop Assessment Survey of the Cereal Systems Initiative for South Asia (CSISA), which was supported by the Bill &amp; Melinda Gates Foundation and USAID. Forms and public data are from the LCAS-APT site and its repositories.</p>
-  <h3>Use of artificial intelligence</h3>
-  <p>An AI assistant (Claude, Anthropic) helped write the code and draft this report. The authors are responsible for the content.</p>
   <h3>Disclaimer</h3>
   <p>This report has not been peer reviewed. The opinions expressed are those of the authors and do not necessarily reflect the views of CGIAR, CIMMYT, IRRI or the funders. The results in section 4 come from a demonstration on public survey data and are not recommendations.</p>
+  <h3>Photos</h3>
+  <p>Cover: CIMMYT. Figure 1: from the cover of the LCAS-APT Protocol Version 1.</p>
   <h3>Contact</h3>
-  <p>Adama Ndour, CIMMYT, <a href="mailto:adama.ndour@cimmyt.org">adama.ndour@cimmyt.org</a></p>
+  <p>Adama Ndour, CIMMYT, <a href="mailto:adama.ndour@cgiar.org">adama.ndour@cgiar.org</a></p>
   <p class="cc">© 2026 CIMMYT and IRRI. This publication is licensed for use under a Creative Commons Attribution 4.0 International Licence (CC BY 4.0). To view this licence, visit <a href="https://creativecommons.org/licenses/by/4.0">https://creativecommons.org/licenses/by/4.0</a>.</p>
 </section>
 
-<section>
-  <div class="kicker">Summary</div>
-  <h2>An analytics pipeline and an AI skill for LCAS-APT</h2>
-  <p>LCAS-APT, the Landscape Crop Assessment Survey and Agronomy Prioritization Tool, is a short household survey about a farmer's largest plot, with tools that turn the answers into agronomy priorities. Its protocol reached Version 1 in December 2025 (Urfels et al.). The LCAS-APT site now holds the working standard: an XLSForm template of 18 modules, a variable dictionary, public datasets and an R toolbox that imports, cleans and describes survey data.</p>
-  <p>The standardized data collection tool of this deliverable is therefore that template. This report documents what was added to it: an R pipeline that takes an export of the template to a ranked list of what limits yield in one command, a results file written for AI models, and an AI skill that runs the pipeline and explains the results. All of it sits in one repository of R scripts.</p>
-  <div class="tiles">
-    <div class="tile"><b>1</b><span>command from a survey export to ranked priorities</span></div>
-    <div class="tile"><b>{len(T_READ)}</b><span>of the standard template's {len(T_ROWS)} variables read by the pipeline</span></div>
-    <div class="tile"><b>{N_ALL:,}</b><span>public rice plots used for the demonstration</span></div>
-    <div class="tile"><b>{MODEL['r_squared_oob'] * 100:.0f}%</b><span>of yield variation explained by the driver model, out of sample</span></div>
-  </div>
-  <p>The pipeline works in the template's variable names, so an export needs no renaming. It also reads the public LCAS datasets and forms that use the names printed in the Protocol document. It leaves to the site's toolbox what the toolbox already does: downloading from survey servers, adding climate and soil data, and combining surveys.</p>
-  <p>No new survey could be fielded before the end of 2026, so the pipeline was demonstrated on the public LCAS rice dataset for India. There, the number of irrigations stood well ahead of every other management factor. The template input was tested on public records laid out as a template export. It has not yet run on an export from a live survey.</p>
-  <h3>Contents</h3>
+<section class="contents">
+  <h2>Contents</h2>
   <ol class="toc">
     {toc_html}
   </ol>
 </section>
 
+<section id="sum">
+  <h2>Summary</h2>
+  <p>LCAS-APT, the Landscape Crop Assessment Survey and Agronomy Prioritization Tool, is a short household survey about a farmer's largest plot, with tools that turn the answers into agronomy priorities. Its protocol reached Version 1 in December 2025 (Urfels et al.). The LCAS-APT site now holds the working standard: an XLSForm template of 18 modules, a variable dictionary, public datasets and an R toolbox that imports, cleans and describes survey data.</p>
+  <p>For this deliverable, the standardized data collection tool is that standard template. We did not create a new standard survey. What we added is the analysis that follows data collection: an R pipeline that turns an export of the template into a ranked list of what limits yield with one command, a results file that AI models can read, and an AI skill that runs the pipeline and explains its results. All three are in one repository of R scripts.</p>
+  <div class="glance">
+    <div><b>1</b><span>command from a survey export to ranked priorities</span></div>
+    <div><b>{len(T_READ)}</b><span>of the standard template's {len(T_ROWS)} variables read by the pipeline</span></div>
+    <div><b>{N_ALL:,}</b><span>public rice plots used for the demonstration</span></div>
+    <div><b>{MODEL['r_squared_oob'] * 100:.0f}%</b><span>of yield variation explained by the driver model, out of sample</span></div>
+  </div>
+  <p>The pipeline uses the variable names of the standard template, so an export can be analysed without renaming any column. It also reads the public LCAS datasets and any form that uses the variable names printed in the Protocol document. Tasks that the LCAS-APT R toolbox already does are left to the toolbox: downloading data from survey servers, adding climate and soil data, and combining surveys.</p>
+  <p>No new survey could be run before the end of 2026, so the pipeline was tested in two ways. First, it was run on the public LCAS rice dataset for India ({N_ALL:,} plots), where the number of irrigations had by far the largest expected yield gain of all management factors. Second, public records were laid out as an export of the standard template, and the pipeline read them correctly. It has not yet been run on an export from a live survey.</p>
+</section>
+
 <section id="s1">
-  <div class="kicker">Section 1</div>
-  <h2>Where this work fits in LCAS-APT</h2>
-  <figure class="tall"><img src="images/survey_interview_print.jpg" alt="An enumerator with a tablet talking with a farmer at the edge of a rice field"></figure>
+  <h2><span class="no">1</span>Where this work fits in LCAS-APT</h2>
+  <figure class="photo"><img src="images/photo_rice_harvest.jpg" alt="Five women harvesting rice by hand"><figcaption>Figure 1. Harvesting rice by hand. Photo from the cover of the LCAS-APT Protocol Version 1.</figcaption></figure>
   <p>The Landscape Crop Assessment Survey began in South Asia under CSISA. Its site reports more than 50,000 records collected, of which 25,012 are public, for rice, wheat and lentil in India and Nepal. The LCAS-APT Protocol turns that experience into a standard for any crop and country. Version 0.1 was published in December 2024 and Version 1 in December 2025, under the Sustainable Farming Science Program. The survey is short by design: it interviews the main decision-maker about the largest plot only, against a benchmark of 30 minutes on average and 45 at most.</p>
   <p>The LCAS-APT site (<a href="https://systems-agronomy.github.io/lcas-apt/">systems-agronomy.github.io/lcas-apt</a>) holds the working version of the standard. Its XLSForm template has 18 modules and {len(T_ROWS)} variables, of which {len(T_ASKED)} are questions. Beside it are templates adapted for Nepal and Thailand, a variable dictionary, six public datasets and an R toolbox. The template uses the variable names of the public LCAS datasets, so new surveys can be pooled with old ones.</p>
-  <p>For 2026, Version 1 of the protocol names stronger reporting, visualization and analytics pipelines among its next steps. This report works on that step. The table sets what the site offers beside what is added here.</p>
+  <p>For 2026, Version 1 of the protocol names stronger reporting, visualization and analytics pipelines among its next steps. This report works on that step. Table 1 sets what the site offers beside what is added here.</p>
+  <p class="tcap">Table 1. What the LCAS-APT site offers and what this work adds</p>
   <table class="tight"><thead><tr><th style="width:19%">Part of LCAS-APT</th><th style="width:40%">On the LCAS-APT site</th><th>Added in this report</th></tr></thead><tbody>
   <tr><td>Survey</td><td>The standard XLSForm template, single-module forms, and templates for Nepal and Thailand</td><td>No new standard. An optional rapid form of {len(ASKED)} questions under the template's names (section 5)</td></tr>
   <tr><td>Import and cleaning</td><td>R functions to download from ODK or KoboToolbox, rename variables with a country dictionary, add climate and soil data, and anonymize</td><td>Checks of ranges, codes, dates, duplicates and consent, each logged with the number of records it touched</td></tr>
@@ -446,33 +465,33 @@ HTML = f"""<!DOCTYPE html>
 </section>
 
 <section id="s2">
-  <div class="kicker">Section 2</div>
-  <h2>The analytics pipeline</h2>
-  <figure class="banner"><img src="images/plots_to_priorities_print.jpg" alt="Farm plots turning into a grid of tiles and then a ranked bar list"></figure>
-  <p>One command takes a KoboToolbox or ODK export of the standard template to a ranked list of what limits yield. The same command reads the public LCAS files and the rapid form of section 5.</p>
+  <h2><span class="no">2</span>The analytics pipeline</h2>
+  <p>One command takes a KoboToolbox or ODK export of the standard template to a ranked list of what limits yield. The same command reads the public LCAS files and the rapid form of section 5. The command runs five steps in turn (Table 2).</p>
   <div class="cmd">Rscript run_pipeline.R --input export.csv --out outputs/my_run</div>
-  <div class="steps">{steps_html}</div>
+  <p class="tcap">Table 2. The five steps of the pipeline</p>
+  <table class="tight list"><thead><tr><th style="width:21%">Step</th><th>What it does</th></tr></thead><tbody>{steps_html}</tbody></table>
   <h3>How priorities are ranked</h3>
   <p><b>Yield gap.</b> Attainable yield is the 90th percentile of farmer yields in the same state or district. The gap is attainable yield minus mean yield, so it measures distance to the best local farmers and not to a research-station potential.</p>
   <p><b>Management factors.</b> A random forest predicts plot yield from 16 management factors and 13 site, farmer and location factors. For each management factor, the pipeline predicts the average yield change if every plot moved to the best commonly observed level, with everything else as recorded. Factors are ranked by that expected gain.</p>
   <p><b>Stresses and farmers' view.</b> For drought, flood, lodging and high weed, insect or disease pressure, the pipeline reports the share of plots affected and the yield difference against other plots in the same district. The rapid form's two questions on farmers' own priorities are tabulated when present.</p>
-  <div class="box"><h4>What makes the output AI-ready</h4><p>Each run writes <code>insights.json</code>. It holds every result with its unit, the number of plots behind it, the data checks and the caveats that apply. A language model can then explain the results without doing arithmetic, and a person can trace each number in a brief back to the file. Nothing is changed silently: each check and the action taken is written to <code>qc_log.csv</code>.</p></div>
+  <div class="box"><p class="bt">Box 1. What makes the output AI-ready</p><p>Each run writes <code>insights.json</code>. It holds every result with its unit, the number of plots behind it, the data checks and the caveats that apply. A language model can then explain the results without doing arithmetic, and a person can trace each number in a brief back to the file. Nothing is changed silently: each check and the action taken is written to <code>qc_log.csv</code>.</p></div>
   <h3 style="break-before: page; margin-top: 0">What it reads</h3>
   <p>The pipeline works in the variable names of the standard template, so an export needs no renaming. It removes the group paths that KoboToolbox adds to column names, splits the plot GPS point into latitude and longitude, and builds the NPK grade from the three numbers the template records. Of the template's {len(T_ROWS)} variables it reads {len(T_READ)}. Farmer names and phone numbers are dropped at the first step.</p>
   <p>For fertilizer, the pipeline adds up eight products across planting and three top-dressings. Where a total stored in the file differs from that sum, the sum is used and the difference is logged. Crop-cut yield, when the survey pulled it in, is set beside the yield the farmer reported.</p>
+  <p class="tcap">Table 3. Variables of the standard template read by the pipeline, by module</p>
   {coverage_table()}
   <p>Two other layouts are recognised from their column names: the public LCAS harmonized files, and forms that use the names printed in the Protocol document, such as <code>lp_area</code>. Of the protocol's {len(P_ROWS)} core variables, {len(P_READ)} are read that way. Calculated variables carry the names of the site's R toolbox (<code>surveyed_plot_ha</code>, <code>yield_lp_t_ha</code>, <code>n_rate</code>, <code>p_rate</code>, <code>k_rate</code>), so the cleaned file can go on to the toolbox's other functions.</p>
 </section>
 
 <section id="s3">
-  <div class="kicker">Section 3</div>
-  <h2>The AI skill</h2>
-  <p>The skill is a set of written instructions that an AI assistant loads when someone opens the repository and asks about LCAS-APT data. It does three jobs, and the R scripts do all the arithmetic.</p>
-  <div class="steps" style="grid-template-columns: repeat(3, 1fr)">
-    <div class="step"><div class="num">A</div><h4>Run the pipeline</h4><p>Runs the five steps and reads the data-check log first. If more than 20% of records lose their yield, area or dates, it stops and reports that before anything else.</p></div>
-    <div class="step"><div class="num">B</div><h4>Write the brief</h4><p>One page per crop: coverage, yield and gap, the top three to five priorities, stresses, what farmers say, and what the data cannot show.</p></div>
-    <div class="step"><div class="num">C</div><h4>Help with the survey</h4><p>Points to the standard template for a full survey. For the rapid form, adds a crop or a country's administrative units without renaming variables, then rebuilds and validates it.</p></div>
-  </div>
+  <h2><span class="no">3</span>The AI skill</h2>
+  <p>The skill is a set of written instructions that an AI assistant loads when someone opens the repository and asks about LCAS-APT data. It does three jobs (Table 4), and the R scripts do all the arithmetic.</p>
+  <p class="tcap">Table 4. The three jobs of the AI skill</p>
+  <table class="tight list"><thead><tr><th style="width:24%">Job</th><th>What the skill does</th></tr></thead><tbody>
+    <tr><td><span class="k">A</span>Run the pipeline</td><td>Runs the five steps and reads the data-check log first. If more than 20% of records lose their yield, area or dates, it stops and reports that before anything else.</td></tr>
+    <tr><td><span class="k">B</span>Write the brief</td><td>One page per crop: coverage, yield and gap, the top three to five priorities, stresses, what farmers say, and what the data cannot show.</td></tr>
+    <tr><td><span class="k">C</span>Help with the survey</td><td>Points to the standard template for a full survey. For the rapid form, adds a crop or a country's administrative units without renaming variables, then rebuilds and validates it.</td></tr>
+  </tbody></table>
   <h3>Rules the skill works under</h3>
   <ul>
     <li>Every number comes from <code>insights.json</code>, with its unit and the number of plots behind it. The assistant does not calculate.</li>
@@ -482,29 +501,28 @@ HTML = f"""<!DOCTYPE html>
     <li>Each top factor is checked against agronomy before it is recommended. Pesticide use, for example, often marks better-resourced farmers, and a best observed nitrogen rate above the regional recommendation is not advice to apply more.</li>
     <li>Results are not extended to districts, crops or seasons that are not in the data.</li>
   </ul>
-  <div class="box"><h4>Example requests</h4><ul><li>“Run LCAS-APT on this export and write the prioritization brief.”</li><li>“What limits rice yield most in the districts with the largest yield gap?”</li><li>“Which checks did this export fail, and how many records did each one touch?”</li></ul></div>
+  <div class="box"><p class="bt">Box 2. Example requests</p><ul><li>“Run LCAS-APT on this export and write the prioritization brief.”</li><li>“What limits rice yield most in the districts with the largest yield gap?”</li><li>“Which checks did this export fail, and how many records did each one touch?”</li></ul></div>
   <p>The skill is a plain text file in the repository. Any team can read it, change the rules and see exactly what the assistant has been told to do.</p>
 </section>
 
 <section id="s4">
-  <div class="kicker">Section 4</div>
-  <h2>Demonstration on public rice data</h2>
+  <h2><span class="no">4</span>Demonstration on public rice data</h2>
   <p>The data are the public LCAS rice dataset for India, {N_ALL:,} plots in eight states in 2017 and 2018, which the LCAS-APT site offers under the standard names. Three records failed the yield check, leaving {N_Y:,}. Mean yield was {YO['mean']:.2f} t/ha and the 90th percentile {YO['p90']:.2f} t/ha. The driver model explained {MODEL['r_squared_oob'] * 100:.0f}% of yield variation out of sample (error {MODEL['rmse_oob']:.2f} t/ha).</p>
-  <figure class="chart"><div class="ft">Number of irrigations has the largest expected yield gain, {float(irr['expected_gain_t_ha']):.2f} t/ha</div><div class="fs">Average predicted change if all plots moved to the best commonly observed level. Pale bars are under 0.05 t/ha, too small to rank.</div>{svg_pri}<figcaption>Source: LCAS-APT pipeline run on the public LCAS India rice file, {N_Y:,} plots, 2017 and 2018.</figcaption></figure>
+  <figure class="chart"><div class="ft">Figure 2. Number of irrigations has the largest expected yield gain, {float(irr['expected_gain_t_ha']):.2f} t/ha</div><div class="fs">Average predicted change if all plots moved to the best commonly observed level. Pale bars are under 0.05 t/ha, too small to rank.</div>{svg_pri}<figcaption>Source: LCAS-APT pipeline run on the public LCAS India rice file, {N_Y:,} plots, 2017 and 2018.</figcaption></figure>
+  <p class="tcap">Table 5. The five management factors with the largest expected yield gain</p>
   {driver_table()}
-  <div class="box"><h4>Reading the ranking</h4><p>Plots at the best observed level had {irr['best_level']} irrigations against a typical {irr['typical_level']}, and {float(irr['share_at_best_pct']):.0f}% of plots were already there. Nitrogen, potassium, phosphorus and seed rate follow with expected gains of {float(top[4]['expected_gain_t_ha']):.2f} to {float(top[1]['expected_gain_t_ha']):.2f} t/ha each. The best observed nitrogen rate of {float(nit['best_level']):.0f} kg N/ha, against a typical {float(nit['typical_level']):.0f}, is a pattern in the data and not a recommendation to apply more. The remaining factors fall under 0.05 t/ha and are not ranked. Location carried more weight in the model than any management factor: latitude, longitude and state were its three most important predictors.</p></div>
+  <div class="box"><p class="bt">Box 3. Reading the ranking</p><p>Plots at the best observed level had {irr['best_level']} irrigations against a typical {irr['typical_level']}, and {float(irr['share_at_best_pct']):.0f}% of plots were already there. Nitrogen, potassium, phosphorus and seed rate follow with expected gains of {float(top[4]['expected_gain_t_ha']):.2f} to {float(top[1]['expected_gain_t_ha']):.2f} t/ha each. The best observed nitrogen rate of {float(nit['best_level']):.0f} kg N/ha, against a typical {float(nit['typical_level']):.0f}, is a pattern in the data and not a recommendation to apply more. The remaining factors fall under 0.05 t/ha and are not ranked. Location carried more weight in the model than any management factor: latitude, longitude and state were its three most important predictors.</p></div>
   <h3 style="break-before: page; margin-top: 0">Yield gap by state</h3>
   <p>The gap to the best local farmers is between {min(float(d['yield_gap']) for d in gaps):.1f} and {max(float(d['yield_gap']) for d in gaps):.1f} t/ha. It is smallest, as a share of attainable yield, in Punjab and Haryana, where mean yields are highest.</p>
-  <figure class="chart"><div class="ft">Farmers in the eastern states reach about three quarters of the yield of their best neighbours</div><div class="fs">Mean and attainable rice yield by state, self-reported, t/ha.</div>{svg_gap}<figcaption>Source: as above. n is the number of plots. The gap is attainable minus mean yield, in t/ha and as a share of attainable yield.</figcaption></figure>
+  <figure class="chart"><div class="ft">Figure 3. Farmers in the eastern states reach about three quarters of the yield of their best neighbours</div><div class="fs">Mean and attainable rice yield by state, self-reported, t/ha.</div>{svg_gap}<figcaption>Source: as above. n is the number of plots. The gap is attainable minus mean yield, in t/ha and as a share of attainable yield.</figcaption></figure>
   <h3>Reported stresses</h3>
   <p>Drought was reported on {float(drought['share_affected_pct']):.0f}% of plots, and those plots yielded {abs(float(drought['yield_difference_t_ha'])):.2f} t/ha less than others in the same district. Flood was reported on {float(flood['share_affected_pct']):.0f}% of plots and lodging on {float(lodging['share_affected_pct']):.0f}%.</p>
-  <figure class="chart"><div class="ft">Drought is the most common stress; lodging goes with the largest yield difference per affected plot</div><div class="fs">Share of plots affected. In brackets: yield difference against other plots in the same district.</div>{svg_stress}<figcaption>Source: as above.</figcaption></figure>
-  <div class="box"><h4>Test of the three layouts</h4><p>To test the route a new survey would take, 600 public Bihar records were laid out as an export of the standard template, under the Protocol document's names, and as a rapid-form export. The pipeline recognised each layout and returned identical plot areas, yields, nutrient rates and stress flags.</p></div>
+  <figure class="chart"><div class="ft">Figure 4. Drought is the most common stress; lodging goes with the largest yield difference per affected plot</div><div class="fs">Share of plots affected. In brackets: yield difference against other plots in the same district.</div>{svg_stress}<figcaption>Source: as above.</figcaption></figure>
+  <div class="box"><p class="bt">Box 4. Test of the three layouts</p><p>To test the route a new survey would take, 600 public Bihar records were laid out as an export of the standard template, under the Protocol document's names, and as a rapid-form export. The pipeline recognised each layout and returned identical plot areas, yields, nutrient rates and stress flags.</p></div>
 </section>
 
 <section id="s5">
-  <div class="kicker">Section 5</div>
-  <h2>An optional rapid form</h2>
+  <h2><span class="no">5</span>An optional rapid form</h2>
   <p>The standard template holds {len(T_ASKED)} questions, {FERT_Q} of them on fertilizer. Skip logic hides many, but some uses still need less: a first look at a new area, or a short module added to another survey. For those cases we propose a rapid form drawn from the template. It sits beside the template as an option and does not replace it.</p>
   <p>The form asks at most {len(ASKED)} questions. {len(ALWAYS)} are asked of every farmer and {len(ASKED) - len(ALWAYS)} appear only when an earlier answer calls for them. From the question count we estimate about 15 minutes per interview, a figure that has not been timed in the field. The form is an XLSForm for KoboToolbox or ODK Central and passes ODK Validate. {len(T_RAPID)} of its variables are in the standard template under the same names and answer codes, so data from the two forms can be pooled without a dictionary.</p>
   <h3>Three choices that save most of the time</h3>
@@ -520,8 +538,8 @@ HTML = f"""<!DOCTYPE html>
 </section>
 
 <section id="s6">
-  <div class="kicker">Section 6</div>
-  <h2>Limits and next steps</h2>
+  <h2><span class="no">6</span>Limits and next steps</h2>
+  <p class="tcap" style="margin-top:0">Table 6. Limits of this work</p>
   <table class="tight"><thead><tr><th style="width:34%">Limit</th><th>What it means and what would address it</th></tr></thead><tbody>
   <tr><td><b>No export from a live survey has been run</b></td><td>The template input was tested on public records laid out as a template export. A first live export will show whether the column names written by ODK Central or KoboToolbox need more handling.</td></tr>
   <tr><td><b>Part of the template is not analysed yet</b></td><td>Costs, prices, household economics, greenhouse gas questions and the timing of each fertilizer application are not read. The public data hold no crop cuts, so the comparison of crop-cut and reported yield has not run on real measurements.</td></tr>
@@ -530,7 +548,7 @@ HTML = f"""<!DOCTYPE html>
   <tr><td><b>Some steps overlap with the site's R toolbox</b></td><td>Both calculate area, yield and nutrient rates. The pipeline uses the toolbox's variable names but its own code. Bringing the two into one set of functions needs agreement with the toolbox's maintainers.</td></tr>
   <tr><td><b>The rapid form and the skill are untested with users</b></td><td>The form has not been used with farmers, so interview time, wording and skip logic are unknown. The skill has been used by the authors only.</td></tr>
   </tbody></table>
-  <div class="box"><h4>Three points noted in the standard template (version 9052301)</h4><ul>
+  <div class="box"><p class="bt">Box 5. Three points noted in the standard template (version 9052301)</p><ul>
   <li>The calculation of <code>total_urea_applied</code> adds the third top-dressing of NPK, <code>td3_amt_npk</code>, where urea is meant. In the template-layout test file the stored total differed from the sum of urea applications on {UREA_DIFF} of 600 plots.</li>
   <li>The plot GPS point is named <code>longitude</code>, so exports carry the whole point under that name.</li>
   <li>The choice lists hold a severity scale that no question uses, while the variable dictionary lists <code>drought_severity</code>, <code>flood_severity</code>, <code>insect_severity</code> and <code>disease_severity</code>.</li>
@@ -547,11 +565,12 @@ HTML = f"""<!DOCTYPE html>
 </section>
 
 <section id="sa">
-  <div class="kicker">Annex</div>
-  <h2>The pipeline's data dictionary</h2>
+  <h2><span class="no wide">Annex</span>The pipeline's data dictionary</h2>
   <p>The pipeline checks every input against these variables. All but {len(FORM_ONLY)} are variables of the standard template. They are listed in the order the rapid form asks them, with its question text. [crop] and [plot] stand for the crop and plot named earlier in the interview. The last column gives the name printed in the tables of the Protocol document, where there is one. Origin: <span class="tag t1">LCAS</span> copied from an LCAS module form without change; <span class="tag t2">LCAS, edited</span> label, type or relevance changed; <span class="tag t3">LCAS dataset</span> in the LCAS variable dictionary and public data but not asked in the template; <span class="tag t4">New</span> added in this work.</p>
+  <p class="tcap">Table A1. Variables the pipeline checks, in the order of the rapid form</p>
   {annex_table()}
   <h3>Files in the repository, <a href="{REPO_URL}">{REPO_URL.replace("https://", "")}</a></h3>
+  <p class="tcap" style="margin-top:2mm">Table A2. Main files of the repository</p>
   <table class="tight" style="break-inside:auto"><thead><tr><th style="width:52%">File</th><th>Content</th></tr></thead><tbody>
   <tr><td><code>run_pipeline.R</code> and <code>R/</code></td><td>The five pipeline steps</td></tr>
   <tr><td><code>form/LCAS-APT_data_dictionary.csv</code></td><td>The {len(dictionary)} variables the pipeline works on, with label, codes, origin and plausibility limits</td></tr>
@@ -565,13 +584,18 @@ HTML = f"""<!DOCTYPE html>
 </section>
 
 <div class="back" style="break-before:page; break-after:auto">
-  <img class="art" src="images/plots_to_priorities_print.jpg" alt="">
-  <div class="inner">
-    <img class="lockup" src="brand/cgiar-sustainable-farming-lockup.png" alt="CGIAR Sustainable Farming">
-    <p>The CGIAR Sustainable Farming Science Program integrates agronomic practices, plant health innovations and farming-system approaches to raise productivity and profitability on smallholder farms while using water and fertilizer more efficiently.</p>
-    <p><a href="https://www.cgiar.org">www.cgiar.org</a></p>
-    <p style="font-size:8pt; margin-top:8mm; color:#b9cdc5">© 2026 CIMMYT and IRRI. Licensed under CC BY 4.0.</p>
+  <img class="band" src="brand/sfp-contour-band-thin.png" alt="">
+  <div class="about">
+    <img src="brand/cgiar-sustainable-farming-lockup.png" alt="CGIAR Sustainable Farming">
+    <div>
+      <h3>About CGIAR Sustainable Farming<br>Science Program</h3>
+      <div class="rule"></div>
+      <p>The CGIAR Sustainable Farming Science Program integrates agronomic practices, plant health innovations and farming-system approaches to raise productivity and profitability on smallholder farms while using water and fertilizer more efficiently.</p>
+      <div class="links"><span><b>Web</b><a href="https://sfp.cgiar.org">sfp.cgiar.org</a></span><span><b>Email</b><a href="mailto:sfp@cgiar.org">sfp@cgiar.org</a></span><span><b>X</b>@CgiarFarming</span></div>
+    </div>
   </div>
+  <svg class="corner" viewBox="0 0 210 46" preserveAspectRatio="none"><path d="M0 46 L0 26 C 40 30, 70 38, 96 46 Z" fill="{KHAKI}"/><path d="M168 46 C 182 40, 196 30, 210 18 L210 46 Z" fill="{GREEN}"/></svg>
+  <p class="cc">© 2026 CIMMYT and IRRI. Licensed under CC BY 4.0.</p>
 </div>
 </body></html>
 """

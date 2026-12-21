@@ -20,7 +20,8 @@ HTML = ROOT / "report" / "LCAS-APT_technical_report.html"
 PDF = ROOT / "report" / "LCAS-APT_technical_report.pdf"
 WORK = ROOT / "report" / "LCAS-APT_technical_report.work.pdf"   # printed here, moved to PDF at the end
 TOC = ROOT / "report" / "toc_pages.json"
-HEADINGS = {"s1": "Where this work fits in LCAS-APT", "s2": "The analytics pipeline", "s3": "The AI skill",
+BRAND = ROOT / "report" / "brand"
+HEADINGS = {"sum": "Summary", "s1": "Where this work fits in LCAS-APT", "s2": "The analytics pipeline", "s3": "The AI skill",
             "s4": "Demonstration on public rice data", "s5": "An optional rapid form", "s6": "Limits and next steps",
             "sa": "The pipeline's data dictionary"}
 BROWSERS = [r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -41,18 +42,40 @@ def print_pdf():
                     f"--print-to-pdf={WORK}", HTML.as_uri()], check=True, stderr=subprocess.DEVNULL)
 
 
+def big_text(page):
+    return " ".join(span["text"] for block in page.get_text("dict")["blocks"] for line in block.get("lines", [])
+                    for span in line["spans"] if span["size"] > 18)
+
+
 def section_pages():
     doc = pymupdf.open(WORK)
     pages = {}
     for key, heading in HEADINGS.items():
         for number, page in enumerate(doc, start=1):
-            big = [span["text"] for block in page.get_text("dict")["blocks"] for line in block.get("lines", [])
-                   for span in line["spans"] if span["size"] > 18]
-            if heading in " ".join(big):
+            if heading in big_text(page):
                 pages[key] = number
                 break
     doc.close()
     return pages
+
+
+def stamp(doc):
+    """Put the program template's page furniture on every page but the covers: the thin contour band on the
+    left edge, the lockup top left and the CGIAR logo bottom left (positions as in the LCAS-APT Protocol v1).
+    The contents page also gets the wide contour band on the right."""
+    mm = 72 / 25.4
+    xref = {}
+    for page in list(doc)[1:-1]:
+        w, h = page.rect.width, page.rect.height
+        for name, rect in (("sfp-contour-band-thin.png", pymupdf.Rect(0, 0, 13 * mm, h)),
+                           ("cgiar-sustainable-farming-lockup.png", pymupdf.Rect(25 * mm, 10 * mm, 59.6 * mm, 23.9 * mm)),
+                           ("cgiar-logo-khaki.png", pymupdf.Rect(25 * mm, h - 17 * mm, 33.1 * mm, h - 7.6 * mm))):
+            if name in xref:
+                page.insert_image(rect, xref=xref[name])
+            else:
+                xref[name] = page.insert_image(rect, filename=str(BRAND / name))
+        if big_text(page).startswith("Contents"):
+            page.insert_image(pymupdf.Rect(w - 68 * mm, 0, w, h), filename=str(BRAND / "sfp-contour-band-wide.png"), keep_proportion=False)
 
 
 if TOC.exists():
@@ -70,6 +93,7 @@ if section_pages() != pages:
     sys.exit("Page numbers moved after the contents list was filled in. Run again.")
 
 doc = pymupdf.open(WORK)
+stamp(doc)
 doc.set_metadata({
     "title": "LCAS-APT analytics pipeline and AI skill: from a survey export to AI-ready agronomy priorities",
     "author": "Adama Ndour; Deo-Gratias Judrita Mawugnon Hougni; Anton Urfels; Vimbayi Grace Petrova Chimonyo",

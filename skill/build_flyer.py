@@ -6,7 +6,10 @@ Run from the repository root. Writes skill/LCAS-APT_skill_setup.html, prints
 it to skill/LCAS-APT_skill_setup.pdf with Chrome or Edge and saves a picture of
 the page as skill/LCAS-APT_skill_setup.png. Needs the Python package pymupdf.
 
-Colours, type and the lockup follow report/brand/README.md. The QR code
+Colours, type and the lockup follow report/brand/README.md. The photos in
+report/images are real: the rice harvest is the cover photo of the LCAS-APT
+Protocol v1 (hdl.handle.net/10568/179281) and the maize farmer comes from the
+CIMMYT slide template (2026). The QR code
 (skill/qr_download.svg) points to the skill folder of the repository. To make
 it again: segno.make(URL, error="m").save("skill/qr_download.svg", scale=1,
 border=2, dark="#033529", light="#ffffff", xmldecl=False, omitsize=True).
@@ -27,7 +30,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 HERE = ROOT / "skill"
 HTML, PDF, PNG = (HERE / f"LCAS-APT_skill_setup.{x}" for x in ("html", "pdf", "png"))
 REPO = "github.com/adamavip/lcas-apt-ai-skill"
-CHECKED = "21 December 2026"
+CHECKED = "21 December 2026"  # date the menu names were read; not printed on the page
+EMAIL = "adama.ndour@cgiar.org"
 GREEN, MINT, KHAKI, INK, GREY, PAPER = "#033529", "#18F2BE", "#A8A07D", "#1c1c1c", "#5f5f5f", "#F6F7F3"
 BROWSERS = [r"C:\Program Files\Google\Chrome\Application\chrome.exe",
             r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
@@ -41,27 +45,33 @@ CSS = f"""
 * {{ box-sizing: border-box; }}
 html, body {{ margin: 0; padding: 0; }}
 html {{ background: {GREEN}; }}
-body {{ width: 210mm; height: 296.6mm; overflow: hidden; font-family: Arial, Helvetica, sans-serif; font-size: 8.35pt;
+body {{ width: 210mm; height: 297mm; overflow: hidden; font-family: Arial, Helvetica, sans-serif; font-size: 8.35pt;
         line-height: 1.38; color: {INK}; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; position: relative; }}
 h1, h2, h3 {{ font-family: Georgia, "Times New Roman", serif; font-weight: normal; margin: 0; }}
 p {{ margin: 0; }}
 code {{ font-family: Consolas, "Courier New", monospace; font-size: 0.94em; }}
 b {{ color: {GREEN}; }}
 
-.head {{ position: relative; height: 65mm; background: {GREEN}; color: #fff; overflow: hidden; }}
-.head .art {{ position: absolute; right: 0; top: 0; width: 86mm; height: 65mm; object-fit: cover; object-position: 40% 38%;
-              clip-path: polygon(14mm 0, 100% 0, 100% 100%, 0 100%); }}
-.head .txt {{ position: absolute; left: 13mm; top: 7.5mm; width: 112mm; }}
+.head {{ position: relative; height: 68mm; background: {GREEN}; color: #fff; overflow: hidden; border-bottom: 1.6mm solid {MINT}; }}
+.head .photo {{ position: absolute; right: 0; top: 0; width: 118mm; height: 100%; object-fit: cover; object-position: 30% 0%; }}
+.head .shade {{ position: absolute; right: 70mm; top: 0; width: 48mm; height: 100%;
+               background: linear-gradient(90deg, {GREEN} 8%, rgba(3,53,41,0.72) 45%, rgba(3,53,41,0) 100%); }}
+.head .txt {{ position: absolute; left: 13mm; top: 8mm; width: 104mm; }}
 .head .lockup {{ width: 33mm; display: block; }}
-.kicker {{ margin-top: 5mm; font-size: 7pt; letter-spacing: 0.16em; text-transform: uppercase; color: {MINT}; font-weight: bold; }}
-.head h1 {{ margin-top: 1.4mm; font-size: 23pt; line-height: 1.08; color: {MINT}; }}
-.head .sub {{ margin-top: 2.4mm; font-size: 9pt; line-height: 1.4; color: #e8f1ed; max-width: 100mm; }}
+.kicker {{ margin-top: 5.5mm; font-size: 7pt; letter-spacing: 0.16em; text-transform: uppercase; color: {MINT}; font-weight: bold; }}
+.head h1 {{ margin-top: 1.6mm; font-size: 24pt; line-height: 1.08; color: #fff; }}
+.head h1 em {{ font-style: normal; color: {MINT}; }}
+.head .sub {{ margin-top: 2.8mm; font-size: 9pt; line-height: 1.42; color: #e8f1ed; max-width: 92mm; }}
+.credit {{ position: absolute; right: 2.5mm; bottom: 3mm; font-size: 5.6pt; color: rgba(255,255,255,0.85);
+          text-shadow: 0 0 1.5mm rgba(0,0,0,0.7); }}
 
-.body {{ padding: 6mm 13mm 0 13mm; }}
+.body {{ padding: 6.5mm 13mm 0 13mm; }}
 .does {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }}
-.does div {{ border-top: 0.9mm solid {KHAKI}; padding-top: 2mm; }}
-.does h3 {{ font-size: 11pt; color: {GREEN}; margin-bottom: 0.6mm; }}
-.does .n {{ font-family: Georgia, serif; color: {KHAKI}; font-size: 11pt; margin-right: 1.4mm; }}
+.does > div {{ display: flex; gap: 3mm; align-items: flex-start; }}
+.does h3 {{ font-size: 11pt; color: {GREEN}; margin-bottom: 0.7mm; }}
+.icon {{ flex: none; width: 10mm; height: 10mm; border-radius: 50%; background: {PAPER}; border: 0.35mm solid {KHAKI};
+        display: flex; align-items: center; justify-content: center; }}
+.icon svg {{ width: 5.6mm; height: 5.6mm; fill: none; stroke: {GREEN}; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }}
 
 .label {{ font-size: 7.2pt; letter-spacing: 0.16em; text-transform: uppercase; color: {GREEN}; font-weight: bold;
           margin: 5.2mm 0 2.2mm 0; display: flex; align-items: center; gap: 3mm; }}
@@ -97,15 +107,16 @@ b {{ color: {GREEN}; }}
 .care {{ margin-top: 4mm; display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; font-size: 7.6pt; color: #333; }}
 .care p {{ border-top: 0.25mm solid #cfd6d1; padding-top: 1.5mm; }}
 
-.foot {{ position: absolute; left: 0; right: 0; bottom: 0; height: 29mm; background: {GREEN}; color: #fff; overflow: hidden; }}
-.foot .art {{ position: absolute; left: 0; top: 50%; width: 104mm; transform: translateY(-50%); }}
-.foot .fade {{ position: absolute; left: 74mm; top: 0; width: 31mm; height: 100%; background: linear-gradient(90deg, rgba(3,53,41,0), {GREEN} 82%); }}
-.foot .qr {{ position: absolute; right: 13mm; top: 4mm; width: 21mm; height: 21mm; background: #fff; border-radius: 1mm; padding: 0.6mm; }}
+.foot {{ position: absolute; left: 0; right: 0; bottom: 0; height: 30mm; background: {GREEN}; color: #fff; overflow: hidden; border-top: 1.6mm solid {MINT}; }}
+.foot .photo {{ position: absolute; left: 0; top: 0; width: 100mm; height: 100%; object-fit: cover; object-position: 50% 24%; }}
+.foot .fade {{ position: absolute; left: 70mm; top: 0; width: 31mm; height: 100%; background: linear-gradient(90deg, rgba(3,53,41,0), {GREEN} 85%); }}
+.foot .qr {{ position: absolute; right: 13mm; top: 5mm; width: 21mm; height: 21mm; background: #fff; border-radius: 1mm; padding: 0.6mm; }}
 .foot .qr svg {{ width: 100%; height: 100%; display: block; }}
-.foot .txt {{ position: absolute; right: 38mm; top: 3.6mm; width: 66mm; text-align: right; font-size: 7pt; line-height: 1.38; color: #dbe7e2; }}
-.foot .get {{ font-family: Georgia, serif; font-size: 11.5pt; color: {MINT}; line-height: 1.15; }}
-.foot .url {{ font-size: 8.6pt; color: #fff; font-weight: bold; margin-bottom: 1mm; }}
+.foot .txt {{ position: absolute; right: 38mm; top: 5mm; width: 72mm; text-align: right; font-size: 7.2pt; line-height: 1.42; color: #dbe7e2; }}
+.foot .get {{ font-family: Georgia, serif; font-size: 12pt; color: {MINT}; line-height: 1.15; }}
+.foot .url {{ font-size: 8.6pt; color: #fff; font-weight: bold; margin-bottom: 1.2mm; }}
 .foot a {{ color: inherit; text-decoration: none; }}
+.foot .credit {{ left: 2.5mm; right: auto; bottom: 2mm; }}
 """
 
 HTML_TEXT = f"""<!doctype html>
@@ -114,20 +125,25 @@ HTML_TEXT = f"""<!doctype html>
 <style>{CSS}</style></head><body>
 
 <div class="head">
-  <img class="art" src="../report/images/survey_interview_print.jpg" alt="A survey worker with a tablet talks with a farmer in a rice field">
+  <img class="photo" src="../report/images/photo_rice_harvest.jpg" alt="Five women harvesting rice by hand">
+  <div class="shade"></div>
   <div class="txt">
     <img class="lockup" src="../report/brand/cgiar-sustainable-farming-lockup.png" alt="CGIAR Sustainable Farming">
-    <div class="kicker">AI skill &nbsp;·&nbsp; Setup guide</div>
-    <h1>The LCAS-APT skill<br>in Claude or ChatGPT</h1>
+    <div class="kicker">AI skill - Setup guide</div>
+    <h1>The LCAS-APT skill<br><em>in Claude or ChatGPT</em></h1>
     <p class="sub">Add one file to your AI assistant. It then checks a farm survey export, runs the LCAS-APT analytics pipeline and explains what limits yield in the area surveyed.</p>
   </div>
+  <div class="credit">Photo: cover of the LCAS-APT Protocol v1</div>
 </div>
 
 <div class="body">
   <div class="does">
-    <div><h3><span class="n">1</span>Checks a survey export</h3><p>Compares the file with the LCAS-APT standard template and lists what is missing, before any analysis.</p></div>
-    <div><h3><span class="n">2</span>Runs the pipeline</h3><p>One R command gives the yield gap, the management factors ranked by expected yield gain, and the stresses.</p></div>
-    <div><h3><span class="n">3</span>Explains the results</h3><p>Writes a one-page brief per crop. Every number comes from the pipeline's results file, never from the assistant.</p></div>
+    <div><span class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 12.5l2.2 2.2 4.8-4.8"/></svg></span>
+      <div><h3>Checks a survey export</h3><p>Compares the file with the LCAS-APT standard template and lists what is missing, before any analysis.</p></div></div>
+    <div><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-3M12 16V9M16 16V6"/></svg></span>
+      <div><h3>Runs the pipeline</h3><p>One R command gives the yield gap, the management factors ranked by expected yield gain, and the stresses.</p></div></div>
+    <div><span class="icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 15.5h7M9 19h4"/></svg></span>
+      <div><h3>Explains the results</h3><p>Writes a one-page brief per crop. Every number comes from the pipeline's results file, never from the assistant.</p></div></div>
   </div>
 
   <div class="label">Set it up</div>
@@ -185,16 +201,17 @@ HTML_TEXT = f"""<!doctype html>
 </div>
 
 <div class="foot">
-  <img class="art" src="../report/images/plots_to_priorities_print.jpg" alt="">
+  <img class="photo" src="../report/images/photo_maize_farmer.jpg" alt="A farmer and two children walking through a maize field">
   <div class="fade"></div>
   <div class="txt">
     <div class="get">Get the skill</div>
     <div class="url"><a href="https://{REPO}/tree/main/skill">{REPO}</a></div>
     CGIAR Sustainable Farming Science Program<br>
-    CIMMYT and IRRI &nbsp;·&nbsp; adama.ndour@cimmyt.org<br>
-    Menu names as on the Claude and ChatGPT help pages, {CHECKED}
+    CIMMYT and IRRI<br>
+    <a href="mailto:{EMAIL}">{EMAIL}</a>
   </div>
   <div class="qr">{QR}</div>
+  <div class="credit">Photo: CIMMYT</div>
 </div>
 
 </body></html>

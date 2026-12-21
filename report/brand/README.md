@@ -7,6 +7,10 @@ What the report uses, and where each item came from. Collected on 20 December 20
 | File or link | What it is | Source |
 |---|---|---|
 | `cgiar-sustainable-farming-lockup.png` | Program lockup "CGIAR Sustainable Farming" (287 x 116 px) | Extracted from the program's MELIA Plan (June 2025), where it sits top-left on the cover |
+| `cgiar-logo-khaki.png` | CGIAR logo in program khaki (62 x 72 px), footer of every inner page | Extracted from the LCAS-APT Protocol Version 1, a CGIAR Sustainable Farming Science Program Report (hdl.handle.net/10568/179281) |
+| `sfp-contour-band-thin.png` | Topographic contour band on the left edge of every inner page | Same Protocol report, cropped to the A4 height |
+| `sfp-contour-band-wide.png` | Wide contour band on the right of the contents page | Same Protocol report, contents page |
+| `sfp-weave-pattern.jpg` | Khaki grain-weave pattern that frames the cover photo | Same Protocol report, cover |
 | `cimmyt-cgiar-logo-horizontal.svg` | CIMMYT-CGIAR horizontal logo | Local CIMMYT brand assets. Not used in the report |
 | https://www.cgiar.org/assets/img/cgiar/logo.svg | CGIAR logo, dark green | cgiar.org. Not saved here |
 | https://www.cgiar.org/assets/img/cgiar/logo-white.svg | CGIAR logo, white | cgiar.org. Not saved here |
@@ -33,11 +37,16 @@ The report follows the MELIA Plan and carries the program lockup only, with no c
 
 CGIAR's website uses Noto Sans and Noto Serif. The program's own reports use a serif for titles and Arial for body text. The report uses Georgia for headings and Arial for body text, because both are installed on every Windows and Mac computer and embed in the PDF.
 
-## Report conventions taken from the program's MELIA Plan
+## Report conventions taken from the program's report template
 
-- Dark green cover, lockup top-left, title in mint serif, date and "Sustainable Farming Science Program" in white, image on the lower half.
-- Running header "CGIAR Sustainable Farming Science Program Report | short title" and footer "Page X of Y", both in grey.
+The layout follows the LCAS-APT Protocol Version 1, which uses the program's report template, and the program's MELIA Plan.
+
+- Cover: dark green upper half with the lockup and title, a photo on the lower half framed by the grain-weave pattern.
+- Inner pages: thin contour band on the left edge, lockup top left, running header "CGIAR Sustainable Farming Science Program Report | short title" top right, CGIAR logo bottom left, page number bottom right. `make_pdf.py` stamps the band and both logos after printing.
+- Contents on its own page, with the wide contour band on the right.
+- Back page: white, with "About CGIAR Sustainable Farming Science Program", the program's web address (sfp.cgiar.org), email (sfp@cgiar.org) and X account (@CgiarFarming), as on the Protocol's back page.
 - Authors with numbered affiliations, a suggested citation, and acknowledgements that end with the CGIAR Trust Fund sentence and https://www.cgiar.org/funders/.
+- Numbered tables, figures and boxes, as in the program's other reports.
 
 ## CGSpace metadata to enter at submission
 
@@ -53,6 +62,13 @@ Taken from an existing record in the collection "CGIAR Science Program on Sustai
 | Language | en |
 | Date issued | 2026-12 |
 
-## Illustrations
+## Photos
 
-`../images/cover_landscape.jpg`, `survey_interview.jpg` and `plots_to_priorities.jpg` were generated with Google Gemini (Nano Banana 3) in the brand palette. They do not show real people or places. The report does not label them, at the authors' request. The `_print.jpg` copies are reduced to 2,000 px for the PDF.
+| File | Used on | Source |
+|---|---|---|
+| `../images/photo_maize_farmer.jpg` | Report cover, setup guide footer | CIMMYT slide template (2026). Photographer not recorded |
+| `../images/photo_rice_harvest.jpg` | Report figure 1, setup guide banner | Cover of the LCAS-APT Protocol Version 1. Photographer not recorded |
+
+Ask the program communications team for the photographers' names before wide distribution, and add them to the credits.
+
+`../images/cover_landscape.jpg`, `survey_interview.jpg` and `plots_to_priorities.jpg` (and their `_print.jpg` copies) are generated illustrations from an earlier version. Neither the report nor the setup guide uses them any more.

@@ -5,6 +5,7 @@
 | [`lcas-apt-skill.zip`](lcas-apt-skill.zip) | The skill: `SKILL.md`, the R pipeline, the data dictionary and crosswalks, the rapid form, one example export and the demonstration run. One folder, `lcas-apt/`, in the Agent Skills format. |
 | [`LCAS-APT_skill_setup.pdf`](LCAS-APT_skill_setup.pdf) | One-page setup guide to print or share. The same page as a picture: [`LCAS-APT_skill_setup.png`](LCAS-APT_skill_setup.png). |
 | `build_skill_zip.py`, `build_flyer.py` | The scripts that make the two files above. |
+| `qr_download.svg` | The guide's QR code. Its photos are in `../report/images/`: the rice harvest photo is from the cover of the LCAS-APT Protocol v1; the maize farmer photo is from the CIMMYT slide template. |
 
 ## Set it up
 
