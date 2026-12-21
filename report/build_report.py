@@ -24,6 +24,7 @@ TITLE_SUB = "From an export of the standard LCAS-APT survey to AI-ready agronomy
 TITLE = f"{TITLE_MAIN}: from a survey export to AI-ready agronomy priorities"
 SHORT = "LCAS-APT analytics pipeline and AI skill"
 DATE = "December 2026"
+REPO_URL = "https://github.com/adamavip/lcas-apt-ai-skill"
 AUTHORS = [("Adama Ndour", 1), ("Deo-Gratias Judrita Mawugnon Hougni", 1), ("Anton Urfels", 2),
            ("Vimbayi Grace Petrova Chimonyo", 1)]
 AFFIL = {1: "International Maize and Wheat Improvement Center (CIMMYT)", 2: "International Rice Research Institute (IRRI)"}
@@ -392,7 +393,7 @@ HTML = f"""<!DOCTYPE html>
   <h3>Suggested citation</h3>
   <p>{e(CITATION)}</p>
   <h3>Deliverable</h3>
-  <p>This report documents a 2026 deliverable of the CGIAR Sustainable Farming Science Program: “Standardized data collection tool (LCAS-APT; Landscape Crop Assessment Survey-Agronomy Prioritization Tool) supported by rapid analytics pipeline for AI-ready insights through a repository of R scripts.”</p>
+  <p>This report documents a 2026 deliverable of the CGIAR Sustainable Farming Science Program: “Standardized data collection tool (LCAS-APT; Landscape Crop Assessment Survey-Agronomy Prioritization Tool) supported by rapid analytics pipeline for AI-ready insights through a repository of R scripts.” The repository is at <a href="{REPO_URL}">{REPO_URL}</a>.</p>
   <h3>Builds on</h3>
   <p>{e(PROTOCOL_V1)} <a href="https://hdl.handle.net/10568/179281">https://hdl.handle.net/10568/179281</a></p>
   <p>The LCAS-APT site, with the standard XLSForm template (version 9052301), the variable dictionary, public datasets and the R toolbox: <a href="https://systems-agronomy.github.io/lcas-apt/">https://systems-agronomy.github.io/lcas-apt/</a>, read in December 2026.</p>
@@ -537,7 +538,7 @@ HTML = f"""<!DOCTYPE html>
   <h3>Next steps</h3>
   <ol>
     <li>Run the pipeline on a first live export of the standard template.</li>
-    <li>Agree with the toolbox's maintainers how the pipeline joins the site's R toolbox, publish the repository beside it, and link it with Carob as the protocol plans.</li>
+    <li>Agree with the toolbox's maintainers how the pipeline joins the site's R toolbox, host the repository beside it, and link it with Carob as the protocol plans.</li>
     <li>Add input costs and the timing of fertilizer applications to the analysis.</li>
     <li>Run the public LCAS wheat data and the Nepal datasets.</li>
     <li>Have program agronomists use the skill on new survey data and record where its briefs need correction.</li>
@@ -550,7 +551,7 @@ HTML = f"""<!DOCTYPE html>
   <h2>The pipeline's data dictionary</h2>
   <p>The pipeline checks every input against these variables. All but {len(FORM_ONLY)} are variables of the standard template. They are listed in the order the rapid form asks them, with its question text. [crop] and [plot] stand for the crop and plot named earlier in the interview. The last column gives the name printed in the tables of the Protocol document, where there is one. Origin: <span class="tag t1">LCAS</span> copied from an LCAS module form without change; <span class="tag t2">LCAS, edited</span> label, type or relevance changed; <span class="tag t3">LCAS dataset</span> in the LCAS variable dictionary and public data but not asked in the template; <span class="tag t4">New</span> added in this work.</p>
   {annex_table()}
-  <h3>Files in the repository, available from the corresponding author</h3>
+  <h3>Files in the repository, <a href="{REPO_URL}">{REPO_URL.replace("https://", "")}</a></h3>
   <table class="tight" style="break-inside:auto"><thead><tr><th style="width:52%">File</th><th>Content</th></tr></thead><tbody>
   <tr><td><code>run_pipeline.R</code> and <code>R/</code></td><td>The five pipeline steps</td></tr>
   <tr><td><code>form/LCAS-APT_data_dictionary.csv</code></td><td>The {len(dictionary)} variables the pipeline works on, with label, codes, origin and plausibility limits</td></tr>

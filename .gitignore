@@ -6,3 +6,5 @@ form/check.xml
 .RData
 __pycache__/
 report/toc_pages.json
+report/*.work.pdf
+report/*.tmp.pdf

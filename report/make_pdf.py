@@ -18,6 +18,7 @@ import pymupdf
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HTML = ROOT / "report" / "LCAS-APT_technical_report.html"
 PDF = ROOT / "report" / "LCAS-APT_technical_report.pdf"
+WORK = ROOT / "report" / "LCAS-APT_technical_report.work.pdf"   # printed here, moved to PDF at the end
 TOC = ROOT / "report" / "toc_pages.json"
 HEADINGS = {"s1": "Where this work fits in LCAS-APT", "s2": "The analytics pipeline", "s3": "The AI skill",
             "s4": "Demonstration on public rice data", "s5": "An optional rapid form", "s6": "Limits and next steps",
@@ -37,11 +38,11 @@ def print_pdf():
     if browser is None:
         sys.exit("Chrome or Edge not found. Open the HTML file and print it to PDF by hand (A4, background graphics on).")
     subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={PDF}", HTML.as_uri()], check=True, stderr=subprocess.DEVNULL)
+                    f"--print-to-pdf={WORK}", HTML.as_uri()], check=True, stderr=subprocess.DEVNULL)
 
 
 def section_pages():
-    doc = pymupdf.open(PDF)
+    doc = pymupdf.open(WORK)
     pages = {}
     for key, heading in HEADINGS.items():
         for number, page in enumerate(doc, start=1):
@@ -68,7 +69,7 @@ print_pdf()
 if section_pages() != pages:
     sys.exit("Page numbers moved after the contents list was filled in. Run again.")
 
-doc = pymupdf.open(PDF)
+doc = pymupdf.open(WORK)
 doc.set_metadata({
     "title": "LCAS-APT analytics pipeline and AI skill: from a survey export to AI-ready agronomy priorities",
     "author": "Adama Ndour; Deo-Gratias Judrita Mawugnon Hougni; Anton Urfels; Vimbayi Grace Petrova Chimonyo",
@@ -79,5 +80,9 @@ n = len(doc)
 tmp = PDF.with_suffix(".tmp.pdf")
 doc.save(tmp, garbage=3, deflate=True)
 doc.close()
-os.replace(tmp, PDF)
+WORK.unlink()
+try:
+    os.replace(tmp, PDF)
+except PermissionError:
+    sys.exit(f"{PDF.name} is open in another program. Close it there, then rename {tmp.name} to {PDF.name}.")
 print(f"{PDF.relative_to(ROOT)}: {n} pages, {PDF.stat().st_size / 1e6:.1f} MB, contents pages {pages}")
