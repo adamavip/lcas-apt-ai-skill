@@ -16,6 +16,9 @@ Paths in this file start at the folder that holds `run_pipeline.R`. That is this
 | Path | What it is |
 |---|---|
 | `run_pipeline.R`, `R/01..05_*.R` | Import, clean, derive, prioritize, report. |
+| `R/03b_secondary.R` | Optional secondary data (`--secondary`): population and elevation from the toolbox's `add_secondary_lcas()`, season climate from NASA POWER, topsoil from SoilGrids. |
+| `R/lcas_toolbox/add_secondary_lcas.R` | The LCAS-APT toolbox's own function, copied unchanged from github.com/Systems-Agronomy/lcas. |
+| `R/04b_minimum.R` | Minimum variable sets: the top 5, 10 and 15 variables that explain yield, location left out. |
 | `form/LCAS-APT_data_dictionary.csv` | The variables the pipeline works on: label, type, choice codes, source module, plausibility limits. |
 | `form/LCAS-APT_standard_template_crosswalk.csv` | Every variable of the standard template: its module, whether the pipeline reads it, whether the rapid form asks it. |
 | `form/LCAS-APT_protocol_v1_crosswalk.csv` | The variable names printed in the Protocol document, matched to the template's names. |
@@ -60,6 +63,18 @@ The pipeline recognises the input from its column names and prints what it found
 
 Use `--format` to force one of these if the guess is wrong. Use `--min-n` to change the minimum number of plots per crop (default 100; do not go below 60).
 
+### Secondary data: `--secondary`
+
+Add `--secondary` to give each plot environmental variables from its GPS point and its season:
+
+- **Site**, through the toolbox's own `add_secondary_lcas()` (in `R/lcas_toolbox/`, called unchanged): population density (GPW v4, 2020) and elevation (WorldClim 2.1). Use this function for these variables; do not write another.
+- **Climate**, from NASA POWER daily data over each plot's season (sowing to harvest): season rainfall, rainy days, longest dry spell, mean maximum and minimum temperature, days above 35 degrees C, solar radiation, growing degree days, and rainfall in the 30 days before sowing.
+- **Soil**, from SoilGrids 2.0: topsoil (0-30 cm) clay, sand, organic carbon, pH, total nitrogen, cation exchange capacity and bulk density.
+
+It needs internet and the R packages httr, terra, geodata, sp, sf and rio. Ask before you run it: the first run downloads about 330 MB of maps (mostly the elevation map) and calls NASA POWER once per half-degree cell. Downloads are kept in `secondary_cache/` beside `run_pipeline.R` (change with `--cache`), so later runs reuse them. NASA POWER receives only the centres of the half-degree cells, never a plot's own coordinates. If a source cannot be reached, the run goes on without it and `qc_log.csv` says so. `--toolbox <file>` points to a newer copy of `add_secondary_lcas.R`.
+
+Each run also computes the minimum variable sets (see Job 2). Add `--no-minimum` to skip them; they take a few minutes on large files.
+
 Before interpreting anything, read `qc_log.csv`:
 
 - If more than 20% of records lost their yield, area or dates, stop and report that first. The usual causes are a wrong land-unit conversion (`local_to_acre`) or production entered in kg instead of quintal.
@@ -70,13 +85,13 @@ Before interpreting anything, read `qc_log.csv`:
 - The pipeline does not read costs, prices, household economics or the greenhouse gas module. Say so if asked for costs or profit.
 - Calculated variables in `analysis_data.csv` use the names of the site's R toolbox: `surveyed_plot_ha`, `yield_lp_t_ha`, `n_rate`, `p_rate`, `k_rate`.
 
-For downloading from a survey server, adding climate and soil data, anonymizing coordinates or combining surveys, point to the R toolbox on the LCAS-APT site. The pipeline does not do these.
+For downloading from a survey server, anonymizing coordinates or combining surveys, point to the R toolbox on the LCAS-APT site. The pipeline does not do these.
 
 Never edit the data file to make a check pass. If records are wrong, say which and why, and let the survey team correct them at source.
 
 ## Job 2: explain the results
 
-Read `insights.json`. Each crop has `yield_overall`, `yield_gap_by_state`, `yield_gap_by_district`, `drivers`, `model`, `constraints`, and, when the data allow, `crop_cut` (reported against crop-cut yield on plots that have both) and, for rapid-form data, `stated_constraint` and `stated_support`.
+Read `insights.json`. Each crop has `yield_overall`, `yield_gap_by_state`, `yield_gap_by_district`, `drivers`, `model`, `constraints`, `minimum_sets`, and, when the data allow, `crop_cut` (reported against crop-cut yield on plots that have both) and, for rapid-form data, `stated_constraint` and `stated_support`.
 
 How to read the driver table:
 
@@ -85,6 +100,14 @@ How to read the driver table:
 - `share_at_best_pct` is how many plots are already there. A large gain with a small share is an opportunity; a large gain with a large share is mostly captured.
 - Treat gains under 0.05 t/ha as too small to rank. Say they are small, do not order them.
 - If `model.r_squared_oob` is below 0.2, do not present a ranking. Report yield levels, gaps and stresses only, and say the data do not explain yield variation well enough.
+
+How to read `minimum_sets` (tables `<crop>_minimum_variables.csv` and `<crop>_minimum_variables_fit.csv`, chart `<crop>_minimum_variables.png`):
+
+- The sets answer "which few variables explain most of the yield variation". They are nested: the top 5 are in the top 10, which are in the top 15. `kind` says whether a variable is management, plot and farmer (from the survey), site (elevation and population), climate or soil.
+- Location (latitude, longitude, state, district, block, village) is left out on purpose, so that climate and soil stand for the environment. Without `--secondary`, the sets have no climate or soil variables; say so, and that the sets then miss most of what location carried.
+- `performance.cv_r2` is the share of yield variation the set explains in districts held out of the model. Quote it, not `oob_r2`, when saying how well a set works, and compare each set with `all candidates`. If the top 5 come close to all candidates, a short list is enough for that crop and area. If `cv_r2` of `all candidates` is below 0.1 (it can be negative), do not present the sets as findings: say the variables do not predict yield in districts outside the model, which is common with few districts, one state or no secondary data, and that the sets should not guide survey design.
+- `importance` has no direction. To say whether more of a variable goes with higher or lower yield, use the driver table for management factors, and for other variables say that the direction is not computed.
+- The sets are associations and were chosen on all the data. When two variables carry the same information (phosphorus and nitrogen rate, rainfall and rainy days), which one is kept is partly chance: say so before anyone drops a question from a survey on this basis. Do not call the sets "the causes of yield".
 
 Rules for every answer:
 

@@ -17,3 +17,6 @@ skill/build_skill_zip.py
 skill/build_flyer.py
 skill/LCAS-APT_skill_setup.html
 skill/LCAS-APT_skill_setup.pdf
+
+# Downloads of the secondary-data step (population, elevation, climate, soil)
+secondary_cache/

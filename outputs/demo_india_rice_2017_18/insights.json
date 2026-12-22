@@ -2,21 +2,149 @@
   "meta": {
     "input_file": "india_rice_17_18.csv",
     "source_format": "LCAS harmonized dataset",
-    "run_date": "2026-12-20",
-    "pipeline_version": "1.2.0",
+    "run_date": "2026-12-22",
+    "pipeline_version": "1.3.0",
     "r_version": "R version 4.6.1 (2026-06-24 ucrt)",
     "n_received": 15212,
     "n_kept": 15212,
     "crops": "Rice",
-    "min_n": 100
+    "min_n": 100,
+    "secondary_data": {
+      "site": {
+        "source": "add_secondary_lcas() of the LCAS-APT R toolbox (github.com/Systems-Agronomy/lcas), called unchanged",
+        "data": "population density: GPW v4 2020, 5 arc-minutes; elevation: WorldClim 2.1, 30 arc-seconds"
+      },
+      "climate": {
+        "source": "NASA POWER daily point data, community AG (https://power.larc.nasa.gov)",
+        "parameters": ["PRECTOTCORR", "T2M_MAX", "T2M_MIN", "ALLSKY_SFC_SW_DWN"],
+        "cells": 150,
+        "window": "each plot's season, sowing to harvest; rainfall also for the 30 days before sowing"
+      },
+      "soil": {
+        "source": "SoilGrids 2.0, ISRIC, 1 km aggregated maps (https://files.isric.org/soilgrids/latest/)",
+        "depth": "0-30 cm, depth-weighted mean of 0-5, 5-15 and 15-30 cm"
+      },
+      "variables": [
+        {
+          "variable": "geo_population_density",
+          "label": "Population density (2020)",
+          "kind": "site",
+          "unit": "people/km2"
+        },
+        {
+          "variable": "geo_elevation_m",
+          "label": "Elevation",
+          "kind": "site",
+          "unit": "m"
+        },
+        {
+          "variable": "clim_rain_presow_mm",
+          "label": "Rainfall in the 30 days before sowing",
+          "kind": "climate",
+          "unit": "mm"
+        },
+        {
+          "variable": "clim_rain_mm",
+          "label": "Season rainfall, sowing to harvest",
+          "kind": "climate",
+          "unit": "mm"
+        },
+        {
+          "variable": "clim_rain_days",
+          "label": "Rainy days in the season (1 mm or more)",
+          "kind": "climate",
+          "unit": "days"
+        },
+        {
+          "variable": "clim_dry_spell_days",
+          "label": "Longest dry spell in the season (days under 1 mm)",
+          "kind": "climate",
+          "unit": "days"
+        },
+        {
+          "variable": "clim_tmax_mean",
+          "label": "Mean daily maximum temperature in the season",
+          "kind": "climate",
+          "unit": "degrees C"
+        },
+        {
+          "variable": "clim_tmin_mean",
+          "label": "Mean daily minimum temperature in the season",
+          "kind": "climate",
+          "unit": "degrees C"
+        },
+        {
+          "variable": "clim_heat_days",
+          "label": "Days above 35 degrees C in the season",
+          "kind": "climate",
+          "unit": "days"
+        },
+        {
+          "variable": "clim_srad_mean",
+          "label": "Mean daily solar radiation in the season",
+          "kind": "climate",
+          "unit": "MJ/m2/day"
+        },
+        {
+          "variable": "clim_gdd",
+          "label": "Growing degree days in the season, base 10 degrees C",
+          "kind": "climate",
+          "unit": "degree days"
+        },
+        {
+          "variable": "soil_clay_pct",
+          "label": "Topsoil clay",
+          "kind": "soil",
+          "unit": "percent"
+        },
+        {
+          "variable": "soil_sand_pct",
+          "label": "Topsoil sand",
+          "kind": "soil",
+          "unit": "percent"
+        },
+        {
+          "variable": "soil_soc_g_kg",
+          "label": "Topsoil organic carbon",
+          "kind": "soil",
+          "unit": "g/kg"
+        },
+        {
+          "variable": "soil_ph",
+          "label": "Topsoil pH in water",
+          "kind": "soil",
+          "unit": "pH"
+        },
+        {
+          "variable": "soil_n_g_kg",
+          "label": "Topsoil total nitrogen",
+          "kind": "soil",
+          "unit": "g/kg"
+        },
+        {
+          "variable": "soil_cec_cmol_kg",
+          "label": "Topsoil cation exchange capacity",
+          "kind": "soil",
+          "unit": "cmol(c)/kg"
+        },
+        {
+          "variable": "soil_bdod_g_cm3",
+          "label": "Topsoil bulk density",
+          "kind": "soil",
+          "unit": "g/cm3"
+        }
+      ]
+    }
   },
   "units": {
     "yield": "t/ha, self-reported, at farmer-reported moisture",
     "nutrients": "kg/ha of N, P2O5, K2O",
     "expected_gain_t_ha": "t/ha, model-predicted average change",
-    "share": "percent of plots"
+    "share": "percent of plots",
+    "r2": "share of yield variation explained, 0 to 1",
+    "importance": "increase in squared prediction error, (t/ha) squared, when a variable is shuffled"
   },
-  "caveats": ["Yields are self-reported by farmers for their largest plot, not measured by crop cut.", "The driver ranking shows associations in survey data. It does not prove that changing a practice causes the yield change shown.", "Expected gain is the model's average predicted change if every plot moved to the best commonly observed level, with all other recorded factors unchanged. It is an upper guide for ranking, not a forecast.", "Attainable yield is the 90th percentile of farmer yields in the same area, so the yield gap is relative to the best local farmers, not to a research-station potential.", "Constraint yield differences compare plots within the same district. Stress and management can be related, so they should be read as indicative.", "Results describe the surveyed plots. They represent the wider area only as far as the sampling does."],
+  "caveats": ["Yields are self-reported by farmers for their largest plot, not measured by crop cut.", "The driver ranking shows associations in survey data. It does not prove that changing a practice causes the yield change shown.", "Expected gain is the model's average predicted change if every plot moved to the best commonly observed level, with all other recorded factors unchanged. It is an upper guide for ranking, not a forecast.", "Attainable yield is the 90th percentile of farmer yields in the same area, so the yield gap is relative to the best local farmers, not to a research-station potential.", "Constraint yield differences compare plots within the same district. Stress and management can be related, so they should be read as indicative.", "Results describe the surveyed plots. They represent the wider area only as far as the sampling does.", "Minimum variable sets leave location out and are chosen by recursive elimination on all the data, so their cross-validated scores are slightly optimistic. Where two variables carry the same information, which one is kept is partly a matter of chance. Like the driver ranking, they show associations, not causes."],
   "qc": [
     {
       "check": "records received",
@@ -203,6 +331,42 @@
       "variable": "sowing_dev_days",
       "n_records": 179,
       "action": "set to missing"
+    },
+    {
+      "check": "population density and elevation added by the toolbox's add_secondary_lcas()",
+      "variable": "geo_*",
+      "n_records": 15211,
+      "action": "GPW v4 2020 and WorldClim 2.1 maps, through geodata"
+    },
+    {
+      "check": "season end set to the median season length (harvest date missing or implausible)",
+      "variable": "harvest_date",
+      "n_records": 417,
+      "action": "127 days after sowing used"
+    },
+    {
+      "check": "climate added from NASA POWER",
+      "variable": "clim_*",
+      "n_records": 15132,
+      "action": "season weather from sowing to harvest"
+    },
+    {
+      "check": "no climate (no sowing date or GPS point)",
+      "variable": "clim_*",
+      "n_records": 80,
+      "action": "left empty"
+    },
+    {
+      "check": "soil added from SoilGrids 2.0",
+      "variable": "soil_*",
+      "n_records": 14777,
+      "action": "topsoil 0-30 cm, 1 km maps"
+    },
+    {
+      "check": "no soil (no GPS point, or no SoilGrids value there)",
+      "variable": "soil_*",
+      "n_records": 435,
+      "action": "left empty"
     }
   ],
   "crops": [
@@ -1290,7 +1454,380 @@
       ],
       "crop_cut": {},
       "stated_constraint": {},
-      "stated_support": {}
+      "stated_support": {},
+      "minimum_sets": {
+        "skipped": false,
+        "sets": [
+          {
+            "set": "top 15",
+            "rank": 1,
+            "variable": "geo_elevation_m",
+            "label": "Elevation",
+            "kind": "site",
+            "importance": 0.5007
+          },
+          {
+            "set": "top 15",
+            "rank": 2,
+            "variable": "clim_srad_mean",
+            "label": "Mean daily solar radiation in the season",
+            "kind": "climate",
+            "importance": 0.4898
+          },
+          {
+            "set": "top 15",
+            "rank": 3,
+            "variable": "irrigations",
+            "label": "Number of irrigations",
+            "kind": "management",
+            "importance": 0.4464
+          },
+          {
+            "set": "top 15",
+            "rank": 4,
+            "variable": "clim_tmax_mean",
+            "label": "Mean daily maximum temperature in the season",
+            "kind": "climate",
+            "importance": 0.2941
+          },
+          {
+            "set": "top 15",
+            "rank": 5,
+            "variable": "geo_population_density",
+            "label": "Population density (2020)",
+            "kind": "site",
+            "importance": 0.2737
+          },
+          {
+            "set": "top 15",
+            "rank": 6,
+            "variable": "soil_sand_pct",
+            "label": "Topsoil sand",
+            "kind": "soil",
+            "importance": 0.2635
+          },
+          {
+            "set": "top 15",
+            "rank": 7,
+            "variable": "seed_rate_kg_ha",
+            "label": "Seed rate (kg/ha)",
+            "kind": "management",
+            "importance": 0.2534
+          },
+          {
+            "set": "top 15",
+            "rank": 8,
+            "variable": "clim_heat_days",
+            "label": "Days above 35 degrees C in the season",
+            "kind": "climate",
+            "importance": 0.2345
+          },
+          {
+            "set": "top 15",
+            "rank": 9,
+            "variable": "clim_tmin_mean",
+            "label": "Mean daily minimum temperature in the season",
+            "kind": "climate",
+            "importance": 0.2094
+          },
+          {
+            "set": "top 15",
+            "rank": 10,
+            "variable": "clim_rain_mm",
+            "label": "Season rainfall, sowing to harvest",
+            "kind": "climate",
+            "importance": 0.2073
+          },
+          {
+            "set": "top 15",
+            "rank": 11,
+            "variable": "c_drought",
+            "label": "Drought stress reported",
+            "kind": "plot and farmer",
+            "importance": 0.2058
+          },
+          {
+            "set": "top 15",
+            "rank": 12,
+            "variable": "soil_ph",
+            "label": "Topsoil pH in water",
+            "kind": "soil",
+            "importance": 0.2036
+          },
+          {
+            "set": "top 15",
+            "rank": 13,
+            "variable": "clim_dry_spell_days",
+            "label": "Longest dry spell in the season (days under 1 mm)",
+            "kind": "climate",
+            "importance": 0.2034
+          },
+          {
+            "set": "top 15",
+            "rank": 14,
+            "variable": "p_rate",
+            "label": "Phosphorus rate (kg P2O5/ha)",
+            "kind": "management",
+            "importance": 0.1822
+          },
+          {
+            "set": "top 15",
+            "rank": 15,
+            "variable": "n_rate",
+            "label": "Nitrogen rate (kg N/ha)",
+            "kind": "management",
+            "importance": 0.1733
+          },
+          {
+            "set": "top 10",
+            "rank": 1,
+            "variable": "geo_elevation_m",
+            "label": "Elevation",
+            "kind": "site",
+            "importance": 0.7623
+          },
+          {
+            "set": "top 10",
+            "rank": 2,
+            "variable": "clim_srad_mean",
+            "label": "Mean daily solar radiation in the season",
+            "kind": "climate",
+            "importance": 0.6529
+          },
+          {
+            "set": "top 10",
+            "rank": 3,
+            "variable": "irrigations",
+            "label": "Number of irrigations",
+            "kind": "management",
+            "importance": 0.6303
+          },
+          {
+            "set": "top 10",
+            "rank": 4,
+            "variable": "soil_sand_pct",
+            "label": "Topsoil sand",
+            "kind": "soil",
+            "importance": 0.4646
+          },
+          {
+            "set": "top 10",
+            "rank": 5,
+            "variable": "clim_tmax_mean",
+            "label": "Mean daily maximum temperature in the season",
+            "kind": "climate",
+            "importance": 0.4333
+          },
+          {
+            "set": "top 10",
+            "rank": 6,
+            "variable": "geo_population_density",
+            "label": "Population density (2020)",
+            "kind": "site",
+            "importance": 0.4214
+          },
+          {
+            "set": "top 10",
+            "rank": 7,
+            "variable": "seed_rate_kg_ha",
+            "label": "Seed rate (kg/ha)",
+            "kind": "management",
+            "importance": 0.3501
+          },
+          {
+            "set": "top 10",
+            "rank": 8,
+            "variable": "clim_heat_days",
+            "label": "Days above 35 degrees C in the season",
+            "kind": "climate",
+            "importance": 0.3392
+          },
+          {
+            "set": "top 10",
+            "rank": 9,
+            "variable": "soil_ph",
+            "label": "Topsoil pH in water",
+            "kind": "soil",
+            "importance": 0.3389
+          },
+          {
+            "set": "top 10",
+            "rank": 10,
+            "variable": "clim_rain_mm",
+            "label": "Season rainfall, sowing to harvest",
+            "kind": "climate",
+            "importance": 0.3212
+          },
+          {
+            "set": "top 5",
+            "rank": 1,
+            "variable": "geo_elevation_m",
+            "label": "Elevation",
+            "kind": "site",
+            "importance": 0.9317
+          },
+          {
+            "set": "top 5",
+            "rank": 2,
+            "variable": "clim_srad_mean",
+            "label": "Mean daily solar radiation in the season",
+            "kind": "climate",
+            "importance": 0.8449
+          },
+          {
+            "set": "top 5",
+            "rank": 3,
+            "variable": "irrigations",
+            "label": "Number of irrigations",
+            "kind": "management",
+            "importance": 0.7263
+          },
+          {
+            "set": "top 5",
+            "rank": 4,
+            "variable": "clim_tmax_mean",
+            "label": "Mean daily maximum temperature in the season",
+            "kind": "climate",
+            "importance": 0.6031
+          },
+          {
+            "set": "top 5",
+            "rank": 5,
+            "variable": "soil_sand_pct",
+            "label": "Topsoil sand",
+            "kind": "soil",
+            "importance": 0.5567
+          }
+        ],
+        "performance": [
+          {
+            "set": "all candidates",
+            "n_vars": 44,
+            "oob_r2": 0.5943,
+            "cv_r2": 0.3429,
+            "cv_rmse_t_ha": 1.1209
+          },
+          {
+            "set": "top 15",
+            "n_vars": 15,
+            "oob_r2": 0.5771,
+            "cv_r2": 0.3113,
+            "cv_rmse_t_ha": 1.1475
+          },
+          {
+            "set": "top 10",
+            "n_vars": 10,
+            "oob_r2": 0.5762,
+            "cv_r2": 0.2652,
+            "cv_rmse_t_ha": 1.1853
+          },
+          {
+            "set": "top 5",
+            "n_vars": 5,
+            "oob_r2": 0.5239,
+            "cv_r2": 0.2136,
+            "cv_rmse_t_ha": 1.2262
+          }
+        ],
+        "path": [
+          {
+            "n_vars": 44,
+            "oob_r2": 0.5943
+          },
+          {
+            "n_vars": 35,
+            "oob_r2": 0.5944
+          },
+          {
+            "n_vars": 28,
+            "oob_r2": 0.5883
+          },
+          {
+            "n_vars": 22,
+            "oob_r2": 0.5862
+          },
+          {
+            "n_vars": 20,
+            "oob_r2": 0.5836
+          },
+          {
+            "n_vars": 19,
+            "oob_r2": 0.5794
+          },
+          {
+            "n_vars": 18,
+            "oob_r2": 0.5802
+          },
+          {
+            "n_vars": 17,
+            "oob_r2": 0.5806
+          },
+          {
+            "n_vars": 16,
+            "oob_r2": 0.5775
+          },
+          {
+            "n_vars": 15,
+            "oob_r2": 0.5771
+          },
+          {
+            "n_vars": 14,
+            "oob_r2": 0.576
+          },
+          {
+            "n_vars": 13,
+            "oob_r2": 0.5748
+          },
+          {
+            "n_vars": 12,
+            "oob_r2": 0.572
+          },
+          {
+            "n_vars": 11,
+            "oob_r2": 0.5746
+          },
+          {
+            "n_vars": 10,
+            "oob_r2": 0.5762
+          },
+          {
+            "n_vars": 9,
+            "oob_r2": 0.573
+          },
+          {
+            "n_vars": 8,
+            "oob_r2": 0.5672
+          },
+          {
+            "n_vars": 7,
+            "oob_r2": 0.5637
+          },
+          {
+            "n_vars": 6,
+            "oob_r2": 0.5548
+          },
+          {
+            "n_vars": 5,
+            "oob_r2": 0.5239
+          }
+        ],
+        "method": {
+          "candidates": 44,
+          "candidates_dropped": [],
+          "left_out": ["latitude", "longitude", "ADM1", "ADM2", "ADM3", "ADM4", "country"],
+          "kinds": {
+            "climate": 9,
+            "management": 16,
+            "plot and farmer": 10,
+            "site": 2,
+            "soil": 7
+          },
+          "selection": "recursive elimination with a random forest (ranger, 300 trees), by permutation importance; a fifth dropped per step above 20 variables, then one at a time",
+          "validation": "5-fold cross-validation holding out whole districts (73 groups)",
+          "importance": "increase in squared prediction error (t/ha squared) when the variable is shuffled, in the model of that set",
+          "note": "Variables were chosen on all the data, so cross-validation scores are slightly optimistic. Associations, not causes."
+        }
+      }
     }
   ]
 }

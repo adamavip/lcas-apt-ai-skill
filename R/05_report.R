@@ -40,7 +40,8 @@ CAVEATS <- c(
   "Expected gain is the model's average predicted change if every plot moved to the best commonly observed level, with all other recorded factors unchanged. It is an upper guide for ranking, not a forecast.",
   "Attainable yield is the 90th percentile of farmer yields in the same area, so the yield gap is relative to the best local farmers, not to a research-station potential.",
   "Constraint yield differences compare plots within the same district. Stress and management can be related, so they should be read as indicative.",
-  "Results describe the surveyed plots. They represent the wider area only as far as the sampling does."
+  "Results describe the surveyed plots. They represent the wider area only as far as the sampling does.",
+  "Minimum variable sets leave location out and are chosen by recursive elimination on all the data, so their cross-validated scores are slightly optimistic. Where two variables carry the same information, which one is kept is partly a matter of chance. Like the driver ranking, they show associations, not causes."
 )
 
 write_crop_outputs <- function(res, out_dir) {
@@ -55,6 +56,12 @@ write_crop_outputs <- function(res, out_dir) {
   save_tab(res$constraints, "constraints")
   save_tab(res$stated_constraint, "stated_constraint")
   save_tab(res$stated_support, "stated_support")
+  ms <- res$minimum_sets
+  if (!is.null(ms) && !isTRUE(ms$skipped)) {
+    save_tab(min_set_membership(ms), "minimum_variables")
+    save_tab(ms$performance, "minimum_variables_fit")
+    plot_minimum_sets(res$crop, ms, file.path(fdir, sprintf("%s_minimum_variables.png", crop)))
+  }
 
   mg <- res$drivers %>% filter(kind == "management", !is.na(expected_gain_t_ha)) %>% slice_max(expected_gain_t_ha, n = 10)
   if (nrow(mg)) {
@@ -92,6 +99,38 @@ write_crop_outputs <- function(res, out_dir) {
   }
 }
 
+# The sets are nested: each variable of the top 15 is listed once, with the
+# smallest set it belongs to and its importance in the top-15 model.
+min_set_membership <- function(ms) {
+  sizes <- sort(unique(as.integer(sub("top ", "", ms$sets$set))))
+  big <- ms$sets %>% filter(set == sprintf("top %d", max(sizes)))
+  in_set <- vapply(big$variable, function(v) {
+    s <- sizes[vapply(sizes, function(k) v %in% ms$sets$variable[ms$sets$set == sprintf("top %d", k)], logical(1))]
+    sprintf("top %d", min(s))
+  }, "")
+  big %>% mutate(smallest_set = unname(in_set)) %>%
+    arrange(as.integer(sub("top ", "", smallest_set)), desc(importance)) %>%
+    mutate(rank = row_number()) %>% select(rank, variable, label, kind, smallest_set, importance)
+}
+
+KIND_COLOURS <- c(management = "#033529", "plot and farmer" = "#A8A07D", site = "#8a94a3", climate = "#2a78d6", soil = "#9a6b3f")
+
+plot_minimum_sets <- function(crop_name, ms, file) {
+  tb <- min_set_membership(ms) %>% mutate(group = factor(smallest_set, levels = unique(smallest_set)),
+                                          label = factor(label, levels = rev(label)))
+  pf <- ms$performance
+  r2 <- paste(sprintf("%s %.2f", pf$set, pf$cv_r2), collapse = ", ")
+  p <- ggplot(tb, aes(importance, label, fill = kind)) + geom_col(width = 0.7) +
+    facet_grid(group ~ ., scales = "free_y", space = "free_y", switch = "y") +
+    scale_fill_manual(values = KIND_COLOURS, name = NULL) +
+    labs(title = sprintf("%s: the variables that explain most of the yield variation, location left out", crop_name),
+         subtitle = paste("R2 with whole districts held out:", r2),
+         x = "Importance in the top-15 model (increase in squared error when shuffled)", y = NULL) +
+    theme_apt() + theme(legend.position = "top", legend.justification = "left", strip.placement = "outside",
+                        strip.text.y.left = element_text(angle = 0, face = "bold", colour = INK))
+  ggsave(file, p, width = 8.5, height = 0.27 * nrow(tb) + 2.2, dpi = 150, bg = "white")
+}
+
 summary_md <- function(meta, qc, results) {
   L <- c("# LCAS-APT run summary", "",
          sprintf("- Input file: `%s`", meta$input_file),
@@ -124,6 +163,14 @@ summary_md <- function(meta, qc, results) {
     }
     if (!is.null(res$stated_constraint)) L <- c(L, "### Main constraint named by farmers", "", md_table(res$stated_constraint, 1), "")
     if (!is.null(res$stated_support)) L <- c(L, "### Support farmers ask for", "", md_table(res$stated_support, 1), "")
+    ms <- res$minimum_sets
+    if (!is.null(ms) && isTRUE(ms$skipped)) L <- c(L, "### Minimum variable sets", "", sprintf("Not computed: %s.", ms$reason), "")
+    if (!is.null(ms) && !isTRUE(ms$skipped)) {
+      L <- c(L, "### Minimum variable sets (location left out)", "",
+             sprintf("%d candidate variables. Left out: %s. Selection: %s. Validation: %s.", ms$method$candidates,
+                     paste(ms$method$left_out, collapse = ", "), ms$method$selection, ms$method$validation), "",
+             md_table(ms$performance, 3), "", md_table(min_set_membership(ms), 3), "")
+    }
   }
   c(L, "## Caveats", "", paste0("- ", CAVEATS))
 }
@@ -135,7 +182,8 @@ lcas_report <- function(meta, qc, results, out_dir) {
   insights <- list(
     meta = meta,
     units = list(yield = "t/ha, self-reported, at farmer-reported moisture", nutrients = "kg/ha of N, P2O5, K2O",
-                 expected_gain_t_ha = "t/ha, model-predicted average change", share = "percent of plots"),
+                 expected_gain_t_ha = "t/ha, model-predicted average change", share = "percent of plots",
+                 r2 = "share of yield variation explained, 0 to 1", importance = "increase in squared prediction error, (t/ha) squared, when a variable is shuffled"),
     caveats = CAVEATS, qc = qc, crops = results
   )
   write_json(insights, file.path(out_dir, "insights.json"), pretty = TRUE, auto_unbox = TRUE, digits = 4, na = "null", dataframe = "rows")

@@ -9,12 +9,14 @@ The standard survey is the site's template. This repository adds the step from a
 - one command that takes an export of the template to ranked agronomy priorities
 - data checks driven by a dictionary, each logged with the number of records it touched
 - yield gap by state and district, management factors ranked by expected yield gain, and stresses with their yield difference
+- optional secondary data for each plot: population and elevation through the toolbox's own `add_secondary_lcas()`, season climate from NASA POWER and topsoil from SoilGrids
+- minimum variable sets: the top 5, 10 and 15 variables that explain yield, with location left out so that climate and soil stand for it
 - `insights.json`, a results file written for AI models
 - an AI skill that runs the pipeline and explains the results
 
-The pipeline works in the template's variable names, so an export needs no renaming. It does not download from survey servers, add climate and soil data or combine surveys. The site's R toolbox does that.
+The pipeline works in the template's variable names, so an export needs no renaming. It does not download from survey servers or combine surveys. The site's R toolbox does that.
 
-It recognises three layouts from the column names:
+It recognizes three layouts from the column names:
 
 | Layout | What it is |
 |---|---|
@@ -28,7 +30,8 @@ File names still say "lean form". That is the rapid form, a 69-question subset o
 
 | Path | What it is |
 |---|---|
-| `run_pipeline.R`, `R/` | The analytics pipeline: import, clean, derive, prioritize, report. |
+| `run_pipeline.R`, `R/` | The analytics pipeline: import, clean, derive, optional secondary data, prioritize, minimum variable sets, report. |
+| `R/lcas_toolbox/` | `add_secondary_lcas()` from the LCAS-APT toolbox (github.com/Systems-Agronomy/lcas), copied unchanged and called by the secondary-data step. |
 | `form/LCAS-APT_data_dictionary.csv` | The variables the pipeline works on: names, labels, choice codes, source module and plausibility limits. |
 | `form/LCAS-APT_standard_template_crosswalk.csv` | The template's 327 variables by module: whether the pipeline reads each one and whether the rapid form asks it. Rebuild with `python form/build_template_crosswalk.py <standard-template.xlsx>`. |
 | `form/LCAS-APT_protocol_v1_crosswalk.csv` | The variables of the Protocol document, matched to the template's names. Rebuild with `python form/build_crosswalk.py`. |
@@ -72,11 +75,27 @@ Calculated variables in `analysis_data.csv` carry the names of the site's R tool
 
 R packages needed: readr, readxl, dplyr, stringr, ranger, ggplot2, jsonlite.
 
+### Secondary data and minimum variable sets
+
+```
+Rscript run_pipeline.R --input my_export.csv --out outputs/my_run --secondary
+```
+
+`--secondary` adds, for each plot with a GPS point:
+
+- population density (GPW v4, 2020) and elevation (WorldClim 2.1), from the toolbox's `add_secondary_lcas()`, called unchanged
+- season climate from NASA POWER daily data, from sowing to harvest: rainfall, rainy days, longest dry spell, mean maximum and minimum temperature, days above 35 degrees C, solar radiation, growing degree days, and rainfall in the 30 days before sowing
+- topsoil (0-30 cm) from SoilGrids 2.0: clay, sand, organic carbon, pH, total nitrogen, cation exchange capacity, bulk density
+
+It needs internet and the R packages httr, terra, geodata, sp, sf and rio. The first run downloads about 330 MB of maps. Downloads stay in `secondary_cache/` (or the folder given with `--cache`), so later runs reuse them. NASA POWER is sent only the centres of half-degree cells, not plot coordinates.
+
+Every run then looks for the smallest sets of variables that explain yield: top 5, top 10 and top 15. Candidates are the management factors, plot and farmer factors, and the secondary data when added. Latitude, longitude, state, district, block and village are left out, so that the environment comes through climate and soil instead of place names. The sets come from recursive elimination with a random forest. Each set is scored by cross-validation that holds out whole districts. Add `--no-minimum` to skip this step.
+
 Each run writes:
 
 - `summary.md`: all result tables, numbers only
 - `insights.json`: the same results with units, method notes and caveats, for the AI skill or any other program
-- `tables/`, `figures/`: one CSV per table and three charts per crop
+- `tables/`, `figures/`: one CSV per table and four charts per crop, including the minimum variable sets
 - `qc_log.csv`: every data check and what was done about it
 - `analysis_data.csv`: the cleaned plot-level data with calculated variables
 

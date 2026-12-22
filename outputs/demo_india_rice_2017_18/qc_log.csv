@@ -30,3 +30,9 @@ rate above 400 kg/ha,n_rate,19,set to missing
 rate above 250 kg/ha,p_rate,23,set to missing
 rate above 250 kg/ha,k_rate,10,set to missing
 sowing more than 90 days from the state median,sowing_dev_days,179,set to missing
+population density and elevation added by the toolbox's add_secondary_lcas(),geo_*,15211,"GPW v4 2020 and WorldClim 2.1 maps, through geodata"
+season end set to the median season length (harvest date missing or implausible),harvest_date,417,127 days after sowing used
+climate added from NASA POWER,clim_*,15132,season weather from sowing to harvest
+no climate (no sowing date or GPS point),clim_*,80,left empty
+soil added from SoilGrids 2.0,soil_*,14777,"topsoil 0-30 cm, 1 km maps"
+"no soil (no GPS point, or no SoilGrids value there)",soil_*,435,left empty

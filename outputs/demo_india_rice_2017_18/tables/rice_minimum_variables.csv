@@ -1,0 +1,16 @@
+rank,variable,label,kind,smallest_set,importance
+1,geo_elevation_m,Elevation,site,top 5,0.5006808375007354
+2,clim_srad_mean,Mean daily solar radiation in the season,climate,top 5,0.4898011769508962
+3,irrigations,Number of irrigations,management,top 5,0.4464407614261656
+4,clim_tmax_mean,Mean daily maximum temperature in the season,climate,top 5,0.2941022830530149
+5,soil_sand_pct,Topsoil sand,soil,top 5,0.26350165581638274
+6,geo_population_density,Population density (2020),site,top 10,0.2736913160785298
+7,seed_rate_kg_ha,Seed rate (kg/ha),management,top 10,0.25341251856280317
+8,clim_heat_days,Days above 35 degrees C in the season,climate,top 10,0.23447059442296564
+9,clim_rain_mm,"Season rainfall, sowing to harvest",climate,top 10,0.20733177772500866
+10,soil_ph,Topsoil pH in water,soil,top 10,0.20359353875239117
+11,clim_tmin_mean,Mean daily minimum temperature in the season,climate,top 15,0.20936899432694758
+12,c_drought,Drought stress reported,plot and farmer,top 15,0.205751160501896
+13,clim_dry_spell_days,Longest dry spell in the season (days under 1 mm),climate,top 15,0.2034013469348893
+14,p_rate,Phosphorus rate (kg P2O5/ha),management,top 15,0.1822284758201791
+15,n_rate,Nitrogen rate (kg N/ha),management,top 15,0.1732701677471249

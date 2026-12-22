@@ -102,10 +102,13 @@ stated_table <- function(d, v) {
     mutate(share_pct = 100 * n / sum(n)) %>% arrange(desc(n))
 }
 
-driver_table <- function(d, seed = 2026, pd_sample = 500) {
-  vars <- PREDICTORS$variable[PREDICTORS$variable %in% names(d)]
+# Plots with a yield and the predictors usable for a model: predictors less than
+# half recorded or constant are dropped, missing numbers take the median and
+# missing categories become "Not recorded". Shared by the driver ranking and
+# the minimum variable sets (04b_minimum.R).
+prep_model_data <- function(d, vars) {
+  vars <- vars[vars %in% names(d)]
   m <- d[!is.na(d$yield_lp_t_ha), c("yield_lp_t_ha", vars)]
-  # drop predictors that are empty or constant
   keep <- vapply(vars, function(v) sum(!is.na(m[[v]])) >= 0.5 * nrow(m) && length(unique(na.omit(m[[v]]))) > 1, logical(1))
   dropped <- vars[!keep]
   vars <- vars[keep]
@@ -122,7 +125,12 @@ driver_table <- function(d, seed = 2026, pd_sample = 500) {
     }
     m[[v]] <- x
   }
-  m <- m[, c("yield_lp_t_ha", vars)]
+  list(m = m[, c("yield_lp_t_ha", vars)], vars = vars, dropped = dropped, imputed = imputed)
+}
+
+driver_table <- function(d, seed = 2026, pd_sample = 500) {
+  pm <- prep_model_data(d, PREDICTORS$variable)
+  m <- pm$m; vars <- pm$vars; dropped <- pm$dropped; imputed <- pm$imputed
   set.seed(seed)
   rf <- ranger(yield_lp_t_ha ~ ., data = m, num.trees = 500, importance = "permutation",
                respect.unordered.factors = "order", min.node.size = 10, seed = seed)
@@ -177,7 +185,7 @@ crop_cut_table <- function(d) {
        note = "Difference is reported minus crop-cut yield on the same plots. All other results use reported yield.")
 }
 
-lcas_prioritize <- function(d, crop, min_n = 100, min_n_area = 30) {
+lcas_prioritize <- function(d, crop, min_n = 100, min_n_area = 30, minimum = TRUE) {
   dc <- d[!is.na(d$crop_name) & d$crop_name == crop, ]
   n_yield <- sum(!is.na(dc$yield_lp_t_ha))
   if (n_yield < min_n) {
@@ -196,6 +204,7 @@ lcas_prioritize <- function(d, crop, min_n = 100, min_n_area = 30) {
     constraints = constraint_table(dc),
     crop_cut = crop_cut_table(dc),
     stated_constraint = stated_table(dc, "apt_main_constraint"),
-    stated_support = stated_table(dc, "apt_support_wanted")
+    stated_support = stated_table(dc, "apt_support_wanted"),
+    minimum_sets = if (minimum) minimum_sets(dc) else NULL
   )
 }

@@ -1,9 +1,9 @@
 # LCAS-APT run summary
 
 - Input file: `india_rice_17_18.csv`
-- Run date: 2026-12-20
+- Run date: 2026-12-22
 - Records received: 15212; kept after checks: 15212
-- Pipeline version: 1.2.0
+- Pipeline version: 1.3.0
 
 This file lists numbers only. Interpretation is left to the analyst or the LCAS-APT skill.
 
@@ -42,6 +42,12 @@ This file lists numbers only. Interpretation is left to the analyst or the LCAS-
 | rate above 250 kg/ha | p_rate | 23 | set to missing |
 | rate above 250 kg/ha | k_rate | 10 | set to missing |
 | sowing more than 90 days from the state median | sowing_dev_days | 179 | set to missing |
+| population density and elevation added by the toolbox's add_secondary_lcas() | geo_* | 15211 | GPW v4 2020 and WorldClim 2.1 maps, through geodata |
+| season end set to the median season length (harvest date missing or implausible) | harvest_date | 417 | 127 days after sowing used |
+| climate added from NASA POWER | clim_* | 15132 | season weather from sowing to harvest |
+| no climate (no sowing date or GPS point) | clim_* | 80 | left empty |
+| soil added from SoilGrids 2.0 | soil_* | 14777 | topsoil 0-30 cm, 1 km maps |
+| no soil (no GPS point, or no SoilGrids value there) | soil_* | 435 | left empty |
 
 ## Rice
 
@@ -111,6 +117,35 @@ Driver model: random forest on 15209 plots, out-of-bag R2 0.60, RMSE 0.87 t/ha.
 | High disease damage | 15208 | 2.75 | -0.01 | 0.06 | 0.00 |
 | High insect damage | 15208 | 5.69 | 0.06 | 0.04 | 0.00 |
 
+### Minimum variable sets (location left out)
+
+44 candidate variables. Left out: latitude, longitude, ADM1, ADM2, ADM3, ADM4, country. Selection: recursive elimination with a random forest (ranger, 300 trees), by permutation importance; a fifth dropped per step above 20 variables, then one at a time. Validation: 5-fold cross-validation holding out whole districts (73 groups).
+
+| set | n_vars | oob_r2 | cv_r2 | cv_rmse_t_ha |
+|---|---|---|---|---|
+| all candidates | 44 | 0.594 | 0.343 | 1.121 |
+| top 15 | 15 | 0.577 | 0.311 | 1.148 |
+| top 10 | 10 | 0.576 | 0.265 | 1.185 |
+| top 5 | 5 | 0.524 | 0.214 | 1.226 |
+
+| rank | variable | label | kind | smallest_set | importance |
+|---|---|---|---|---|---|
+| 1 | geo_elevation_m | Elevation | site | top 5 | 0.501 |
+| 2 | clim_srad_mean | Mean daily solar radiation in the season | climate | top 5 | 0.490 |
+| 3 | irrigations | Number of irrigations | management | top 5 | 0.446 |
+| 4 | clim_tmax_mean | Mean daily maximum temperature in the season | climate | top 5 | 0.294 |
+| 5 | soil_sand_pct | Topsoil sand | soil | top 5 | 0.264 |
+| 6 | geo_population_density | Population density (2020) | site | top 10 | 0.274 |
+| 7 | seed_rate_kg_ha | Seed rate (kg/ha) | management | top 10 | 0.253 |
+| 8 | clim_heat_days | Days above 35 degrees C in the season | climate | top 10 | 0.234 |
+| 9 | clim_rain_mm | Season rainfall, sowing to harvest | climate | top 10 | 0.207 |
+| 10 | soil_ph | Topsoil pH in water | soil | top 10 | 0.204 |
+| 11 | clim_tmin_mean | Mean daily minimum temperature in the season | climate | top 15 | 0.209 |
+| 12 | c_drought | Drought stress reported | plot and farmer | top 15 | 0.206 |
+| 13 | clim_dry_spell_days | Longest dry spell in the season (days under 1 mm) | climate | top 15 | 0.203 |
+| 14 | p_rate | Phosphorus rate (kg P2O5/ha) | management | top 15 | 0.182 |
+| 15 | n_rate | Nitrogen rate (kg N/ha) | management | top 15 | 0.173 |
+
 ## Caveats
 
 - Yields are self-reported by farmers for their largest plot, not measured by crop cut.
@@ -119,3 +154,4 @@ Driver model: random forest on 15209 plots, out-of-bag R2 0.60, RMSE 0.87 t/ha.
 - Attainable yield is the 90th percentile of farmer yields in the same area, so the yield gap is relative to the best local farmers, not to a research-station potential.
 - Constraint yield differences compare plots within the same district. Stress and management can be related, so they should be read as indicative.
 - Results describe the surveyed plots. They represent the wider area only as far as the sampling does.
+- Minimum variable sets leave location out and are chosen by recursive elimination on all the data, so their cross-validated scores are slightly optimistic. Where two variables carry the same information, which one is kept is partly a matter of chance. Like the driver ranking, they show associations, not causes.
